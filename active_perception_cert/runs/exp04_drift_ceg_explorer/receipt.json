@@ -1,0 +1,516 @@
+{
+  "elapsed_seconds": 0.183434,
+  "exp_id": "exp04_drift_ceg_explorer",
+  "gate_checks": [
+    {
+      "check": "verify_module_isolation",
+      "detail": "AST audit confirmed src/verify imports pure stdlib + src.models only",
+      "passed": true
+    },
+    {
+      "check": "probe1_regime_check",
+      "detail": "q0=(Fraction(9, 4), Fraction(3, 4)) (ch1 saturated, ch2=3/4<1), q1=(Fraction(3, 8), Fraction(1, 8)) (ch1=3/8<1)",
+      "passed": true
+    },
+    {
+      "check": "probe1_2step_exact_break_in_separated",
+      "detail": "status=SEPARATED, k1_interval=(Fraction(2, 1), Fraction(2, 1)), width=0, step0_status=SEPARATED",
+      "passed": true
+    },
+    {
+      "check": "probe2_ceg_auto_separated_and_sound",
+      "detail": "status=SEPARATED, T=2, k1_interval=[1.906475, 2.111111], width=0.204636 <= 1.0, LP_calls=96",
+      "passed": true
+    }
+  ],
+  "gate_status": "PASS",
+  "inputs": {
+    "probe1_actions": [
+      {
+        "forces": [
+          "6",
+          "0"
+        ],
+        "forces_float": [
+          6.0,
+          0.0
+        ]
+      },
+      {
+        "forces": [
+          "1",
+          "0"
+        ],
+        "forces_float": [
+          1.0,
+          0.0
+        ]
+      }
+    ],
+    "probe2_delta_noise": "1/50",
+    "probe2_grid_size": 30,
+    "true_world": {
+      "bias": "3/2",
+      "bias_float": 1.5,
+      "gain": "2",
+      "gain_float": 2.0,
+      "stiffnesses": [
+        "2",
+        "5"
+      ],
+      "stiffnesses_float": [
+        2.0,
+        5.0
+      ]
+    },
+    "unified_physics": {
+      "B": "2",
+      "F_bounds": [
+        "1",
+        "6"
+      ],
+      "S": "1",
+      "alpha_bounds": [
+        "0",
+        "1"
+      ],
+      "c": "1/4",
+      "dim": 2,
+      "g_bounds": [
+        "1",
+        "3"
+      ],
+      "k_bounds": [
+        "1",
+        "6"
+      ],
+      "tau": "1/2",
+      "two_tau": "1"
+    }
+  },
+  "lp_calls": 150,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python_version": "3.12.10",
+  "results": {
+    "probe1_noiseless_2step": {
+      "after_step0": {
+        "collision_witness": null,
+        "k1_interval": [
+          "9/5",
+          "9/4"
+        ],
+        "k1_interval_float": [
+          1.8,
+          2.25
+        ],
+        "k1_width": "9/20",
+        "k1_width_float": 0.45,
+        "lp_calls": 34,
+        "report": {
+          "branches_checked": 32,
+          "branches_infeasible": 27,
+          "details": {
+            "k1_interval": [
+              "9/5",
+              "9/4"
+            ],
+            "k1_interval_float": [
+              1.8,
+              2.25
+            ],
+            "k1_width": "9/20",
+            "k1_width_float": 0.45
+          },
+          "exact_max_dual_bound": "9/20",
+          "exact_max_dual_bound_float": 0.45,
+          "exact_task_gap": null,
+          "exact_task_gap_float": null,
+          "reason": "Exact Fraction outer-t verification certified k1 in [9/5, 9/4] (width=9/20, 2*tau=1) across 32 cells (27 pruned)",
+          "status": "SEPARATED"
+        },
+        "status": "SEPARATED",
+        "t_slices_beta_pruned": 8,
+        "t_slices_total": 8
+      },
+      "after_step1": {
+        "collision_witness": null,
+        "k1_interval": [
+          "2",
+          "2"
+        ],
+        "k1_interval_float": [
+          2.0,
+          2.0
+        ],
+        "k1_width": "0",
+        "k1_width_float": 0.0,
+        "lp_calls": 20,
+        "report": {
+          "branches_checked": 32,
+          "branches_infeasible": 30,
+          "details": {
+            "k1_interval": [
+              "2",
+              "2"
+            ],
+            "k1_interval_float": [
+              2.0,
+              2.0
+            ],
+            "k1_width": "0",
+            "k1_width_float": 0.0
+          },
+          "exact_max_dual_bound": "0",
+          "exact_max_dual_bound_float": 0.0,
+          "exact_task_gap": null,
+          "exact_task_gap_float": null,
+          "reason": "Exact Fraction outer-t verification certified k1 in [2, 2] (width=0, 2*tau=1) across 32 cells (30 pruned)",
+          "status": "SEPARATED"
+        },
+        "status": "SEPARATED",
+        "t_slices_beta_pruned": 16,
+        "t_slices_total": 8
+      },
+      "elapsed_seconds": 0.064634,
+      "obs0": {
+        "action": {
+          "forces": [
+            "6",
+            "0"
+          ],
+          "forces_float": [
+            6.0,
+            0.0
+          ]
+        },
+        "y": [
+          "7/2",
+          "3"
+        ],
+        "y_float": [
+          3.5,
+          3.0
+        ]
+      },
+      "obs1": {
+        "action": {
+          "forces": [
+            "1",
+            "0"
+          ],
+          "forces_float": [
+            1.0,
+            0.0
+          ]
+        },
+        "y": [
+          "9/4",
+          "7/4"
+        ],
+        "y_float": [
+          2.25,
+          1.75
+        ]
+      },
+      "q0_true": [
+        "9/4",
+        "3/4"
+      ],
+      "q1_true": [
+        "3/8",
+        "1/8"
+      ]
+    },
+    "probe2_noisy_ceg_explorer": {
+      "ceg_result": {
+        "actions_taken": [
+          {
+            "forces": [
+              "0",
+              "4"
+            ],
+            "forces_float": [
+              0.0,
+              4.0
+            ]
+          },
+          {
+            "forces": [
+              "4",
+              "0"
+            ],
+            "forces_float": [
+              4.0,
+              0.0
+            ]
+          }
+        ],
+        "final_k1_interval": [
+          "265/139",
+          "19/9"
+        ],
+        "final_k1_width_float": 0.20463629096722621,
+        "final_report": {
+          "branches_checked": 32,
+          "branches_infeasible": 30,
+          "details": {
+            "k1_interval": [
+              "265/139",
+              "19/9"
+            ],
+            "k1_interval_float": [
+              1.9064748201438848,
+              2.111111111111111
+            ],
+            "k1_width": "256/1251",
+            "k1_width_float": 0.20463629096722621
+          },
+          "exact_max_dual_bound": "256/1251",
+          "exact_max_dual_bound_float": 0.20463629096722621,
+          "exact_task_gap": null,
+          "exact_task_gap_float": null,
+          "reason": "Exact Fraction outer-t verification certified k1 in [265/139, 19/9] (width=256/1251, 2*tau=1) across 32 cells (30 pruned)",
+          "status": "SEPARATED"
+        },
+        "final_status": "SEPARATED",
+        "num_actions": 2,
+        "steps": [
+          {
+            "action_taken": null,
+            "chosen_action_sep_float": null,
+            "k1_interval": [
+              "1",
+              "6"
+            ],
+            "k1_interval_float": [
+              1.0,
+              6.0
+            ],
+            "k1_width": "5",
+            "k1_width_float": 5.0,
+            "lp_calls_in_step": 24,
+            "observation": null,
+            "step": 0,
+            "verdict": "COLLISION",
+            "worst_witness": {
+              "world_a": {
+                "bias": "-2",
+                "bias_float": -2.0,
+                "gain": "12/5",
+                "gain_float": 2.4,
+                "stiffnesses": [
+                  "1",
+                  "6"
+                ],
+                "stiffnesses_float": [
+                  1.0,
+                  6.0
+                ]
+              },
+              "world_b": {
+                "bias": "-2",
+                "bias_float": -2.0,
+                "gain": "1",
+                "gain_float": 1.0,
+                "stiffnesses": [
+                  "6",
+                  "6"
+                ],
+                "stiffnesses_float": [
+                  6.0,
+                  6.0
+                ]
+              }
+            }
+          },
+          {
+            "action_taken": {
+              "forces": [
+                "0",
+                "4"
+              ],
+              "forces_float": [
+                0.0,
+                4.0
+              ]
+            },
+            "chosen_action_sep_float": 2.0,
+            "k1_interval": [
+              "1",
+              "6"
+            ],
+            "k1_interval_float": [
+              1.0,
+              6.0
+            ],
+            "k1_width": "5",
+            "k1_width_float": 5.0,
+            "lp_calls_in_step": 44,
+            "observation": {
+              "action": {
+                "forces": [
+                  "0",
+                  "4"
+                ],
+                "forces_float": [
+                  0.0,
+                  4.0
+                ]
+              },
+              "y": [
+                "383/200",
+                "269/100"
+              ],
+              "y_float": [
+                1.915,
+                2.69
+              ]
+            },
+            "step": 1,
+            "verdict": "COLLISION",
+            "worst_witness": {
+              "world_a": {
+                "bias": "3740489690510496/2501999792983609",
+                "bias_float": 1.4950000000000003,
+                "gain": "18014398509481984/7505999378950827",
+                "gain_float": 2.4,
+                "stiffnesses": [
+                  "1",
+                  "6"
+                ],
+                "stiffnesses_float": [
+                  1.0,
+                  6.0
+                ]
+              },
+              "world_b": {
+                "bias": "11334059062215748/7505999378950827",
+                "bias_float": 1.5099999999999998,
+                "gain": "9007199254740992/7505999378950827",
+                "gain_float": 1.2,
+                "stiffnesses": [
+                  "6",
+                  "4503599627370496/1595024868027051"
+                ],
+                "stiffnesses_float": [
+                  6.0,
+                  2.823529411764705
+                ]
+              }
+            }
+          },
+          {
+            "action_taken": {
+              "forces": [
+                "4",
+                "0"
+              ],
+              "forces_float": [
+                4.0,
+                0.0
+              ]
+            },
+            "chosen_action_sep_float": 2.185,
+            "k1_interval": [
+              "265/139",
+              "19/9"
+            ],
+            "k1_interval_float": [
+              1.9064748201438848,
+              2.111111111111111
+            ],
+            "k1_width": "256/1251",
+            "k1_width_float": 0.20463629096722621,
+            "lp_calls_in_step": 28,
+            "observation": {
+              "action": {
+                "forces": [
+                  "4",
+                  "0"
+                ],
+                "forces_float": [
+                  4.0,
+                  0.0
+                ]
+              },
+              "y": [
+                "699/200",
+                "251/100"
+              ],
+              "y_float": [
+                3.495,
+                2.51
+              ]
+            },
+            "step": 2,
+            "verdict": "SEPARATED",
+            "worst_witness": null
+          }
+        ],
+        "total_lp_calls": 96
+      },
+      "elapsed_seconds": 0.102571,
+      "noise_log": [
+        {
+          "action": {
+            "forces": [
+              "0",
+              "4"
+            ],
+            "forces_float": [
+              0.0,
+              4.0
+            ]
+          },
+          "noise": [
+            "3/200",
+            "-1/100"
+          ],
+          "y_clean": [
+            "19/10",
+            "27/10"
+          ],
+          "y_noisy": [
+            "383/200",
+            "269/100"
+          ]
+        },
+        {
+          "action": {
+            "forces": [
+              "4",
+              "0"
+            ],
+            "forces_float": [
+              4.0,
+              0.0
+            ]
+          },
+          "noise": [
+            "-1/200",
+            "1/100"
+          ],
+          "y_clean": [
+            "7/2",
+            "5/2"
+          ],
+          "y_noisy": [
+            "699/200",
+            "251/100"
+          ]
+        }
+      ]
+    }
+  },
+  "schema_version": "1.0.0",
+  "seed": 20260404,
+  "solver_versions": {
+    "inversion": "LESSON-AP-02 outer-t splitting + exact beta coupling",
+    "lp_backend": "scipy.optimize.linprog(method='highs')",
+    "numpy": "2.5.4",
+    "planner": "Stage 2.5 CEG-Drift-Explorer",
+    "scipy": "1.18.1",
+    "verifier": "pure_stdlib_fractions.Fraction"
+  },
+  "timestamp_utc": "2026-12-06T03:00:05.607854+00:00"
+}

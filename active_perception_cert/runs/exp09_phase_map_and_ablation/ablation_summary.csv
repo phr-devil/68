@@ -1,0 +1,8 @@
+component,variant,source_exp,coverage_rate,separated_metric,k1_width_metric,solver_calls,elapsed_seconds,unresolved_rate,gain_summary
+Tier0_Analytic_Pruning,No_Tier0_Pruning (90pt Phase Map),exp09_phase_map_and_ablation,1.0,53/90,N/A (90pt scan),3935,8.80212,0.0778,Baseline (runs full CEG on 10 No-Go points)
+Tier0_Analytic_Pruning,With_Tier0_Pruning (AP-T-03),exp09_phase_map_and_ablation,1.0,53/90,N/A (10/10 No-Go pruned in 0 calls),3580,8.42426,0.0778,Saved 355 calls (1.10x) & 377.9ms on No-Go row
+Solver_Architecture,Outer_t_Splitting (seq_drift_inversion),exp05_reparam_milp_bench,1.0,5/5,Exact match (0.00000 to 0.56242),74,0.111858,0.0,Baseline (8 outer-t slices)
+Solver_Architecture,"Reparam_MILP (q=g/k, zero t-grid)",exp05_reparam_milp_bench,1.0,5/5,Exact match (0.00000 to 0.56242),47,0.095729,0.0,"1.574x fewer calls, 1.168x overall speedup (up to 2.56x)"
+Continuum_Mismatch_Envelope,Uninflated (2*delta only),exp06_fem_stress_test,0.3333,7/12 false-empty,mean=0.19604 (broken coverage),N/A,N/A,0.0,UNSOUND: only 33.3% coverage on 2D FEM
+Continuum_Mismatch_Envelope,Global_Constant (2*delta + 2*g_max*rho_hat),exp07_force_dependent_fem_envelope,1.0,0/12,"12spec_mean=1.69457, mech2=4.86446",N/A,N/A,0.0,"100% coverage, 0 empty, conservative on Mech2"
+Continuum_Mismatch_Envelope,Per_Channel_Linear (delta + g*rho_i(p_t)),exp07_force_dependent_fem_envelope,1.0,4/12,"12spec_mean=1.12427, mech2=0.37132",N/A,N/A,0.0,"100% coverage, 13.101x tighter Mech2, 1.507x tighter 12spec mean"

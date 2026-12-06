@@ -1,0 +1,153 @@
+{
+  "elapsed_seconds": 15.430807,
+  "exp_id": "exp08_strong_baselines_comparison",
+  "gate_checks": [
+    {
+      "check": "verify_module_isolation",
+      "detail": "AST audit confirmed src/verify imports pure stdlib + src.models only",
+      "passed": true
+    },
+    {
+      "check": "all_strategies_100pct_true_coverage",
+      "detail": "100% certified coverage verified across all 4 strategies on N=4 and 2D FEM",
+      "passed": true
+    },
+    {
+      "check": "n4_ceg_outperforms_random_and_faster_than_wcd",
+      "detail": "N=4: CEG sep=100.0% w=0.17407 calls=108 | Random sep=100.0% w=0.40205 | WCD sep=100.0% calls=1464 (13.6x more calls)",
+      "passed": true
+    },
+    {
+      "check": "fem_ceg_strong_and_faster_than_wcd",
+      "detail": "2D FEM: CEG sep=100.0% w=0.69001 calls=187 | Random sep=83.3% w=0.8487 | WCD sep=83.3% calls=3620 (19.4x more calls)",
+      "passed": true
+    }
+  ],
+  "gate_status": "PASS",
+  "inputs": {
+    "budget_T_max": 4,
+    "fem_meta": {
+      "c_nominal": "6/47",
+      "per_channel_envelope": {
+        "gamma0": "0",
+        "gamma1_cross": "21/1000",
+        "gamma1_diag": "1/1000",
+        "mode": "per_channel"
+      }
+    },
+    "fem_trials": 6,
+    "n4_trials": 6,
+    "strategies": [
+      "random_uniform",
+      "bayesian_eig_bald",
+      "worst_case_diameter",
+      "ceg_reparam_milp"
+    ]
+  },
+  "lp_calls": 6524,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python_version": "3.12.10",
+  "results": {
+    "benchmark_2D_scikit_fem": {
+      "bayesian_eig_bald": {
+        "coverage_rate": 1.0,
+        "mean_k1_width": 1.53521,
+        "mean_steps": 3.5,
+        "separated_rate": 0.6667,
+        "total_elapsed_seconds": 0.67278,
+        "total_solver_calls": 262,
+        "trials": 6,
+        "unresolved_rate": 0.3333,
+        "worst_k1_width": 5.0
+      },
+      "ceg_reparam_milp": {
+        "coverage_rate": 1.0,
+        "mean_k1_width": 0.69001,
+        "mean_steps": 2.667,
+        "separated_rate": 1.0,
+        "total_elapsed_seconds": 0.3889,
+        "total_solver_calls": 187,
+        "trials": 6,
+        "unresolved_rate": 0.0,
+        "worst_k1_width": 0.86858
+      },
+      "random_uniform": {
+        "coverage_rate": 1.0,
+        "mean_k1_width": 0.8487,
+        "mean_steps": 3.5,
+        "separated_rate": 0.8333,
+        "total_elapsed_seconds": 0.95481,
+        "total_solver_calls": 337,
+        "trials": 6,
+        "unresolved_rate": 0.0,
+        "worst_k1_width": 1.07504
+      },
+      "worst_case_diameter": {
+        "coverage_rate": 1.0,
+        "mean_k1_width": 0.57255,
+        "mean_steps": 3.667,
+        "separated_rate": 0.8333,
+        "total_elapsed_seconds": 8.2394,
+        "total_solver_calls": 3620,
+        "trials": 6,
+        "unresolved_rate": 0.1667,
+        "worst_k1_width": 1.00319
+      }
+    },
+    "benchmark_N4_drift_array": {
+      "bayesian_eig_bald": {
+        "coverage_rate": 1.0,
+        "mean_k1_width": 0.19411,
+        "mean_steps": 2.5,
+        "separated_rate": 1.0,
+        "total_elapsed_seconds": 0.67014,
+        "total_solver_calls": 321,
+        "trials": 6,
+        "unresolved_rate": 0.0,
+        "worst_k1_width": 0.3236
+      },
+      "ceg_reparam_milp": {
+        "coverage_rate": 1.0,
+        "mean_k1_width": 0.17407,
+        "mean_steps": 1.0,
+        "separated_rate": 1.0,
+        "total_elapsed_seconds": 0.25715,
+        "total_solver_calls": 108,
+        "trials": 6,
+        "unresolved_rate": 0.0,
+        "worst_k1_width": 0.27702
+      },
+      "random_uniform": {
+        "coverage_rate": 1.0,
+        "mean_k1_width": 0.40205,
+        "mean_steps": 2.167,
+        "separated_rate": 1.0,
+        "total_elapsed_seconds": 0.47792,
+        "total_solver_calls": 225,
+        "trials": 6,
+        "unresolved_rate": 0.0,
+        "worst_k1_width": 0.98084
+      },
+      "worst_case_diameter": {
+        "coverage_rate": 1.0,
+        "mean_k1_width": 0.17407,
+        "mean_steps": 1.0,
+        "separated_rate": 1.0,
+        "total_elapsed_seconds": 3.29791,
+        "total_solver_calls": 1464,
+        "trials": 6,
+        "unresolved_rate": 0.0,
+        "worst_k1_width": 0.27702
+      }
+    }
+  },
+  "schema_version": "1.0.0",
+  "seed": 20260408,
+  "solver_versions": {
+    "certifier": "reparam_drift_inversion + pure_stdlib_fractions.Fraction",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "skfem": "12.0.2"
+  },
+  "timestamp_utc": "2026-12-06T03:00:29.815896+00:00"
+}

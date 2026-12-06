@@ -1,0 +1,636 @@
+{
+  "elapsed_seconds": 0.489675,
+  "exp_id": "exp02_tier0_exact_alignment",
+  "gate_checks": [
+    {
+      "check": "tier0_pure_fraction_audit",
+      "detail": "AST audit confirmed tier0_interface.py is 100% pure Fraction (zero float/numpy/scipy)",
+      "passed": true
+    },
+    {
+      "check": "caseA_1_static_collision_and_ksat_eq_4",
+      "detail": "static=COLLISION (gap=3), k_sat=4, F0_crit=10/3",
+      "passed": true
+    },
+    {
+      "check": "caseA_2_tier0_optimal_u1_star",
+      "detail": "verdict=SEPARATED, u1*=Action2Taxel(force=Fraction(3, 2), alpha=Fraction(1, 1)), window=[3/2, 9/4]",
+      "passed": true
+    },
+    {
+      "check": "caseA_3_verify_u1_star_separated",
+      "detail": "u1* verdict=SEPARATED, exact_max_dual_bound=1, Consistent with Tier-0 analytic baseline",
+      "passed": true
+    },
+    {
+      "check": "caseA_4_ceg_min_force_ge_3_over_2",
+      "detail": "CEG verdict=SEPARATED, action=Action2Taxel(force=Fraction(3, 2), alpha=Fraction(1, 1)), sub-threshold (5/4, 1) verdict=COLLISION (gap=3602879701896396/3152519739159347)",
+      "passed": true
+    },
+    {
+      "check": "caseB_1_tier0_active_no_go",
+      "detail": "verdict=COLLISION, formula=AP-T-02_ACTIVE_NO_GO, F2_sat_no_go=9",
+      "passed": true
+    },
+    {
+      "check": "caseB_2_verify_unbreakable_witness",
+      "detail": "verdict=COLLISION, gap=11/10, reason=Exact Fraction verification confirmed Active No-Go witness is unbreakable across entire action box (ch0:universal_upper_saturation, ch1:universal_upper_saturation)",
+      "passed": true
+    },
+    {
+      "check": "caseB_3_ceg_no_false_safety",
+      "detail": "CEG verdict=COLLISION, iters=12, Consistent with Tier-0 analytic baseline",
+      "passed": true
+    },
+    {
+      "check": "tier0_not_applicable_branches",
+      "detail": "no_deadlock=NOT_APPLICABLE (AP-T-01_NO_STATIC_DEADLOCK), ch2_slit=NOT_APPLICABLE (AP-T-02_CHANNEL2_RELIEF_SLIT_OR_BOUNDARY)",
+      "passed": true
+    }
+  ],
+  "gate_status": "PASS",
+  "inputs": {
+    "caseA": {
+      "F_bounds": [
+        "1",
+        "5"
+      ],
+      "u0": {
+        "alpha": "1/2",
+        "alpha_float": 0.5,
+        "force": "5",
+        "force_float": 5.0
+      }
+    },
+    "caseB": {
+      "F_bounds": [
+        "10",
+        "12"
+      ],
+      "u0": {
+        "alpha": "1/2",
+        "alpha_float": 0.5,
+        "force": "10",
+        "force_float": 10.0
+      },
+      "witness": {
+        "state_a": {
+          "k1": "1",
+          "k1_float": 1.0,
+          "k2": "1",
+          "k2_float": 1.0
+        },
+        "state_b": {
+          "k1": "21/10",
+          "k1_float": 2.1,
+          "k2": "1",
+          "k2_float": 1.0
+        }
+      }
+    },
+    "unified_physics": {
+      "S": "1",
+      "c": "1/5",
+      "delta": "1/20",
+      "k_max": "5",
+      "k_min": "1",
+      "metric": "k1_abs",
+      "tau": "1/2",
+      "two_tau": "1"
+    }
+  },
+  "lp_calls": 475,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python_version": "3.12.10",
+  "results": {
+    "caseA": {
+      "alignment_deviation": {
+        "ceg_force_minus_f1_low": "0",
+        "k_sat_deviation": "0",
+        "u1_star_force_deviation": "0"
+      },
+      "ceg_explorer": {
+        "final_report": {
+          "branches_checked": 9,
+          "branches_infeasible": 6,
+          "details": {
+            "certified_s1_lower": "1/4",
+            "certified_s2_lower": "1/4"
+          },
+          "exact_max_dual_bound": "1",
+          "exact_max_dual_bound_float": 1.0,
+          "exact_task_gap": null,
+          "exact_task_gap_float": null,
+          "reason": "Exact Fraction Neumaier-Shcherbina dual proof verified across all 9 branches (6 infeasible)",
+          "status": "SEPARATED"
+        },
+        "final_status": "SEPARATED",
+        "num_ceg_iterations": 4,
+        "selected_action": {
+          "alpha": "1",
+          "alpha_float": 1.0,
+          "force": "3/2",
+          "force_float": 1.5
+        },
+        "static_report": {
+          "branches_checked": 0,
+          "branches_infeasible": 0,
+          "details": {
+            "witness": {
+              "state_a": {
+                "k1": "1",
+                "k1_float": 1.0,
+                "k2": "4",
+                "k2_float": 4.0
+              },
+              "state_b": {
+                "k1": "4",
+                "k1_float": 4.0,
+                "k2": "1",
+                "k2_float": 1.0
+              }
+            }
+          },
+          "exact_max_dual_bound": null,
+          "exact_max_dual_bound_float": null,
+          "exact_task_gap": "3",
+          "exact_task_gap_float": 3.0,
+          "reason": "Exact Fraction verification confirmed collision witness on nonlinear model",
+          "status": "COLLISION"
+        },
+        "static_status": "COLLISION",
+        "total_lp_calls": 91,
+        "trace": [
+          {
+            "counterexample_pool_size": 1,
+            "iteration": 1,
+            "lp_calls_in_iter": 19,
+            "min_pool_separation_float": 0.6,
+            "proposed_action": {
+              "alpha": "0",
+              "alpha_float": 0.0,
+              "force": "1",
+              "force_float": 1.0
+            },
+            "verdict": "COLLISION"
+          },
+          {
+            "counterexample_pool_size": 2,
+            "iteration": 2,
+            "lp_calls_in_iter": 19,
+            "min_pool_separation_float": 0.6,
+            "proposed_action": {
+              "alpha": "1",
+              "alpha_float": 1.0,
+              "force": "1",
+              "force_float": 1.0
+            },
+            "verdict": "COLLISION"
+          },
+          {
+            "counterexample_pool_size": 3,
+            "iteration": 3,
+            "lp_calls_in_iter": 23,
+            "min_pool_separation_float": 0.125,
+            "proposed_action": {
+              "alpha": "1",
+              "alpha_float": 1.0,
+              "force": "5/4",
+              "force_float": 1.25
+            },
+            "verdict": "COLLISION"
+          },
+          {
+            "counterexample_pool_size": 4,
+            "iteration": 4,
+            "lp_calls_in_iter": 23,
+            "min_pool_separation_float": 0.12,
+            "proposed_action": {
+              "alpha": "1",
+              "alpha_float": 1.0,
+              "force": "3/2",
+              "force_float": 1.5
+            },
+            "verdict": "SEPARATED"
+          }
+        ]
+      },
+      "static_verification": {
+        "branches_checked": 0,
+        "branches_infeasible": 0,
+        "details": {
+          "witness": {
+            "state_a": {
+              "k1": "1",
+              "k1_float": 1.0,
+              "k2": "4",
+              "k2_float": 4.0
+            },
+            "state_b": {
+              "k1": "4",
+              "k1_float": 4.0,
+              "k2": "1",
+              "k2_float": 1.0
+            }
+          }
+        },
+        "exact_max_dual_bound": null,
+        "exact_max_dual_bound_float": null,
+        "exact_task_gap": "3",
+        "exact_task_gap_float": 3.0,
+        "reason": "Exact Fraction verification confirmed collision witness on nonlinear model",
+        "status": "COLLISION"
+      },
+      "sub_threshold_probe": {
+        "action": {
+          "alpha": "1",
+          "alpha_float": 1.0,
+          "force": "5/4",
+          "force_float": 1.25
+        },
+        "report": {
+          "branches_checked": 0,
+          "branches_infeasible": 0,
+          "details": {
+            "witness": {
+              "state_a": {
+                "k1": "9007199254740992/3152519739159347",
+                "k1_float": 2.857142857142857,
+                "k2": "1",
+                "k2_float": 1.0
+              },
+              "state_b": {
+                "k1": "4",
+                "k1_float": 4.0,
+                "k2": "1",
+                "k2_float": 1.0
+              }
+            }
+          },
+          "exact_max_dual_bound": null,
+          "exact_max_dual_bound_float": null,
+          "exact_task_gap": "3602879701896396/3152519739159347",
+          "exact_task_gap_float": 1.1428571428571426,
+          "reason": "Exact Fraction verification confirmed collision witness on nonlinear model",
+          "status": "COLLISION"
+        }
+      },
+      "tier0": {
+        "analytic_verdict": "SEPARATED",
+        "f0_crit": "10/3",
+        "f1_high": "9/4",
+        "f1_low": "3/2",
+        "f2_sat_no_go": "9",
+        "formula_id": "AP-T-01/02_MAIN_CHANNEL_SEPARABLE",
+        "k_sat": "4",
+        "lower_bound_task_gap": null,
+        "metadata": {},
+        "no_go_witness": null,
+        "notes": "Static deadlock (F0=5 > F0_crit=10/3, k_sat=4) breakable via main channel in [3/2, 9/4]; minimum-force optimal action u1*=(3/2, 1).",
+        "optimal_action": {
+          "alpha": "1",
+          "force": "3/2"
+        },
+        "s1_sat_min": "1/4",
+        "upper_bound_task_gap": "1"
+      },
+      "u1_star_verification": {
+        "branches_checked": 9,
+        "branches_infeasible": 6,
+        "details": {
+          "certified_s1_lower": "1/4",
+          "certified_s2_lower": "1/4"
+        },
+        "exact_max_dual_bound": "1",
+        "exact_max_dual_bound_float": 1.0,
+        "exact_task_gap": null,
+        "exact_task_gap_float": null,
+        "reason": "Exact Fraction Neumaier-Shcherbina dual proof verified across all 9 branches (6 infeasible)",
+        "status": "SEPARATED"
+      }
+    },
+    "caseB": {
+      "ceg_explorer": {
+        "final_report": {
+          "branches_checked": 0,
+          "branches_infeasible": 0,
+          "details": {
+            "witness": {
+              "state_a": {
+                "k1": "1",
+                "k1_float": 1.0,
+                "k2": "18014398509481984/3602879701896397",
+                "k2_float": 5.0
+              },
+              "state_b": {
+                "k1": "18014398509481984/8106479329266893",
+                "k1_float": 2.2222222222222223,
+                "k2": "18014398509481984/3602879701896397",
+                "k2_float": 5.0
+              }
+            }
+          },
+          "exact_max_dual_bound": null,
+          "exact_max_dual_bound_float": null,
+          "exact_task_gap": "9907919180215091/8106479329266893",
+          "exact_task_gap_float": 1.222222222222222,
+          "reason": "Exact Fraction verification confirmed collision witness on nonlinear model",
+          "status": "COLLISION"
+        },
+        "final_status": "COLLISION",
+        "num_ceg_iterations": 12,
+        "selected_action": {
+          "alpha": "1",
+          "alpha_float": 1.0,
+          "force": "10",
+          "force_float": 10.0
+        },
+        "static_report": {
+          "branches_checked": 0,
+          "branches_infeasible": 0,
+          "details": {
+            "witness": {
+              "state_a": {
+                "k1": "1",
+                "k1_float": 1.0,
+                "k2": "18014398509481984/3602879701896397",
+                "k2_float": 5.0
+              },
+              "state_b": {
+                "k1": "18014398509481984/3602879701896397",
+                "k1_float": 5.0,
+                "k2": "18014398509481984/3602879701896397",
+                "k2_float": 5.0
+              }
+            }
+          },
+          "exact_max_dual_bound": null,
+          "exact_max_dual_bound_float": null,
+          "exact_task_gap": "14411518807585587/3602879701896397",
+          "exact_task_gap_float": 3.9999999999999996,
+          "reason": "Exact Fraction verification confirmed collision witness on nonlinear model",
+          "status": "COLLISION"
+        },
+        "static_status": "COLLISION",
+        "total_lp_calls": 331,
+        "trace": [
+          {
+            "counterexample_pool_size": 1,
+            "iteration": 1,
+            "lp_calls_in_iter": 27,
+            "min_pool_separation_float": 0.6,
+            "proposed_action": {
+              "alpha": "1",
+              "alpha_float": 1.0,
+              "force": "10",
+              "force_float": 10.0
+            },
+            "verdict": "COLLISION"
+          },
+          {
+            "counterexample_pool_size": 2,
+            "iteration": 2,
+            "lp_calls_in_iter": 27,
+            "min_pool_separation_float": 0.2,
+            "proposed_action": {
+              "alpha": "1/8",
+              "alpha_float": 0.125,
+              "force": "10",
+              "force_float": 10.0
+            },
+            "verdict": "COLLISION"
+          },
+          {
+            "counterexample_pool_size": 3,
+            "iteration": 3,
+            "lp_calls_in_iter": 27,
+            "min_pool_separation_float": 0.055,
+            "proposed_action": {
+              "alpha": "1",
+              "alpha_float": 1.0,
+              "force": "21/2",
+              "force_float": 10.5
+            },
+            "verdict": "COLLISION"
+          },
+          {
+            "counterexample_pool_size": 4,
+            "iteration": 4,
+            "lp_calls_in_iter": 27,
+            "min_pool_separation_float": 0.0125,
+            "proposed_action": {
+              "alpha": "7/8",
+              "alpha_float": 0.875,
+              "force": "10",
+              "force_float": 10.0
+            },
+            "verdict": "COLLISION"
+          },
+          {
+            "counterexample_pool_size": 5,
+            "iteration": 5,
+            "lp_calls_in_iter": 27,
+            "min_pool_separation_float": 0.01,
+            "proposed_action": {
+              "alpha": "1",
+              "alpha_float": 1.0,
+              "force": "11",
+              "force_float": 11.0
+            },
+            "verdict": "COLLISION"
+          },
+          {
+            "counterexample_pool_size": 6,
+            "iteration": 6,
+            "lp_calls_in_iter": 27,
+            "min_pool_separation_float": 0.0,
+            "proposed_action": {
+              "alpha": "0",
+              "alpha_float": 0.0,
+              "force": "10",
+              "force_float": 10.0
+            },
+            "verdict": "COLLISION"
+          },
+          {
+            "counterexample_pool_size": 7,
+            "iteration": 7,
+            "lp_calls_in_iter": 27,
+            "min_pool_separation_float": 0.0,
+            "proposed_action": {
+              "alpha": "1/4",
+              "alpha_float": 0.25,
+              "force": "10",
+              "force_float": 10.0
+            },
+            "verdict": "COLLISION"
+          },
+          {
+            "counterexample_pool_size": 8,
+            "iteration": 8,
+            "lp_calls_in_iter": 27,
+            "min_pool_separation_float": 0.0,
+            "proposed_action": {
+              "alpha": "3/8",
+              "alpha_float": 0.375,
+              "force": "10",
+              "force_float": 10.0
+            },
+            "verdict": "COLLISION"
+          },
+          {
+            "counterexample_pool_size": 9,
+            "iteration": 9,
+            "lp_calls_in_iter": 27,
+            "min_pool_separation_float": 0.0,
+            "proposed_action": {
+              "alpha": "1/2",
+              "alpha_float": 0.5,
+              "force": "10",
+              "force_float": 10.0
+            },
+            "verdict": "COLLISION"
+          },
+          {
+            "counterexample_pool_size": 10,
+            "iteration": 10,
+            "lp_calls_in_iter": 27,
+            "min_pool_separation_float": 0.0,
+            "proposed_action": {
+              "alpha": "5/8",
+              "alpha_float": 0.625,
+              "force": "10",
+              "force_float": 10.0
+            },
+            "verdict": "COLLISION"
+          },
+          {
+            "counterexample_pool_size": 11,
+            "iteration": 11,
+            "lp_calls_in_iter": 27,
+            "min_pool_separation_float": 0.0,
+            "proposed_action": {
+              "alpha": "3/4",
+              "alpha_float": 0.75,
+              "force": "10",
+              "force_float": 10.0
+            },
+            "verdict": "COLLISION"
+          },
+          {
+            "counterexample_pool_size": 12,
+            "iteration": 12,
+            "lp_calls_in_iter": 27,
+            "min_pool_separation_float": 0.0,
+            "proposed_action": {
+              "alpha": "0",
+              "alpha_float": 0.0,
+              "force": "21/2",
+              "force_float": 10.5
+            },
+            "verdict": "COLLISION"
+          }
+        ]
+      },
+      "tier0": {
+        "analytic_verdict": "COLLISION",
+        "f0_crit": "10/3",
+        "f1_high": "9/4",
+        "f1_low": "5/2",
+        "f2_sat_no_go": "9",
+        "formula_id": "AP-T-02_ACTIVE_NO_GO",
+        "k_sat": "5",
+        "lower_bound_task_gap": "10/9",
+        "metadata": {},
+        "no_go_witness": {
+          "state_a": {
+            "k1": "1",
+            "k2": "1"
+          },
+          "state_b": {
+            "k1": "19/9",
+            "k2": "1"
+          }
+        },
+        "notes": "ACTIVE_NO_GO: F_min=10 > F2_sat_no_go=9 and main-channel window [5/2, 9/4] infeasible in [10, 12].",
+        "optimal_action": null,
+        "s1_sat_min": "1/5",
+        "upper_bound_task_gap": null
+      },
+      "universal_witness_verification": {
+        "branches_checked": 0,
+        "branches_infeasible": 0,
+        "details": {
+          "channel_proofs": [
+            "ch0:universal_upper_saturation",
+            "ch1:universal_upper_saturation"
+          ],
+          "witness": {
+            "state_a": {
+              "k1": "1",
+              "k1_float": 1.0,
+              "k2": "1",
+              "k2_float": 1.0
+            },
+            "state_b": {
+              "k1": "21/10",
+              "k1_float": 2.1,
+              "k2": "1",
+              "k2_float": 1.0
+            }
+          }
+        },
+        "exact_max_dual_bound": null,
+        "exact_max_dual_bound_float": null,
+        "exact_task_gap": "11/10",
+        "exact_task_gap_float": 1.1,
+        "reason": "Exact Fraction verification confirmed Active No-Go witness is unbreakable across entire action box (ch0:universal_upper_saturation, ch1:universal_upper_saturation)",
+        "status": "COLLISION"
+      }
+    },
+    "tier0_not_applicable_checks": {
+      "channel2_relief_slit": {
+        "analytic_verdict": "NOT_APPLICABLE",
+        "f0_crit": "10/3",
+        "f1_high": "9/4",
+        "f1_low": "3/2",
+        "f2_sat_no_go": "9",
+        "formula_id": "AP-T-02_CHANNEL2_RELIEF_SLIT_OR_BOUNDARY",
+        "k_sat": "4",
+        "lower_bound_task_gap": null,
+        "metadata": {},
+        "no_go_witness": null,
+        "notes": "Main-channel window [3/2, 9/4] does not intersect [3, 5], but F_min=3 <= F2_sat_no_go=9; deferring to LP/CEG solver.",
+        "optimal_action": null,
+        "s1_sat_min": "1/4",
+        "upper_bound_task_gap": null
+      },
+      "no_deadlock": {
+        "analytic_verdict": "NOT_APPLICABLE",
+        "f0_crit": "10/3",
+        "f1_high": null,
+        "f1_low": null,
+        "f2_sat_no_go": null,
+        "formula_id": "AP-T-01_NO_STATIC_DEADLOCK",
+        "k_sat": null,
+        "lower_bound_task_gap": null,
+        "metadata": {},
+        "no_go_witness": null,
+        "notes": "Initial force F0=3 <= F0_crit=10/3: full-saturation deadlock not triggered",
+        "optimal_action": null,
+        "s1_sat_min": null,
+        "upper_bound_task_gap": null
+      }
+    }
+  },
+  "schema_version": "1.0.0",
+  "seed": 20260402,
+  "solver_versions": {
+    "lp_backend": "scipy.optimize.linprog(method='highs')",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "tier0": "pure_stdlib_fractions.Fraction (AP-T-01/AP-T-02)",
+    "verifier": "pure_stdlib_fractions.Fraction"
+  },
+  "timestamp_utc": "2026-12-06T03:00:03.006708+00:00"
+}

@@ -1,0 +1,112 @@
+{
+  "elapsed_seconds": 2.943902,
+  "exp_id": "exp13_high_dim_and_soft_sat",
+  "gate_checks": [
+    {
+      "check": "verify_module_isolation",
+      "detail": "AST audit confirmed src/verify imports pure stdlib + src.models only",
+      "passed": true
+    },
+    {
+      "check": "high_dim_N8_N16_N32_sparse_scaling",
+      "detail": "N=8: SEPARATED w=0.1451 calls=15 t=0.02425s; N=16: SEPARATED w=0.14397 calls=15 t=0.02224s; N=32: SEPARATED w=0.13975 calls=15 t=0.04641s",
+      "passed": true
+    },
+    {
+      "check": "soft_rational_survival_verified",
+      "detail": "low-force=COLLISION (w=2.222468) vs variable-load=SEPARATED (w=0.72408)",
+      "passed": true
+    }
+  ],
+  "gate_status": "PASS",
+  "inputs": {
+    "bandwidth": 1,
+    "c": "1/8",
+    "dims": [
+      8,
+      16,
+      32
+    ],
+    "soft_sat_mode": "soft_rational"
+  },
+  "lp_calls": 2095,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python_version": "3.12.10",
+  "results": {
+    "high_dim_scaling": [
+      {
+        "N": 8,
+        "covers_true_k1": true,
+        "elapsed_seconds": 0.02425,
+        "k1_width": 0.1451,
+        "num_vars_qgb": 10,
+        "solver_calls": 15,
+        "status": "SEPARATED",
+        "steps_taken": 1,
+        "unresolved": false
+      },
+      {
+        "N": 16,
+        "covers_true_k1": true,
+        "elapsed_seconds": 0.02224,
+        "k1_width": 0.14397,
+        "num_vars_qgb": 18,
+        "solver_calls": 15,
+        "status": "SEPARATED",
+        "steps_taken": 1,
+        "unresolved": false
+      },
+      {
+        "N": 32,
+        "covers_true_k1": true,
+        "elapsed_seconds": 0.04641,
+        "k1_width": 0.13975,
+        "num_vars_qgb": 34,
+        "solver_calls": 15,
+        "status": "SEPARATED",
+        "steps_taken": 1,
+        "unresolved": false
+      }
+    ],
+    "soft_rational_test": {
+      "low_force_regime": {
+        "k1_interval": [
+          "1",
+          "1838588625/570552932"
+        ],
+        "k1_interval_float": [
+          1.0,
+          3.2224681039760217
+        ],
+        "k1_width_float": 2.222468,
+        "lp_calls": 18,
+        "reason": "Exact Fraction soft_rational tangent+secant envelope: k1 in [1, 1838588625/570552932] (width=2.2225)",
+        "status": "COLLISION"
+      },
+      "variable_load_regime": {
+        "k1_interval": [
+          "68094426365841899520/39316334281097790079",
+          "159783571467448017223680/65057321957300593390391"
+        ],
+        "k1_interval_float": [
+          1.7319627480779616,
+          2.4560428658947813
+        ],
+        "k1_width_float": 0.72408,
+        "lp_calls": 2032,
+        "reason": "Exact Fraction soft_rational tangent+secant envelope: k1 in [68094426365841899520/39316334281097790079, 159783571467448017223680/65057321957300593390391] (width=0.7241)",
+        "status": "SEPARATED"
+      }
+    }
+  },
+  "schema_version": "1.0.0",
+  "seed": 20260413,
+  "solver_versions": {
+    "high_dim_solver": "ceg_reparam_milp (w=1 banded sparse coupling)",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "soft_sat_solver": "soft_sat_inversion (exact Fraction tangent+secant outer envelope)",
+    "verifier": "pure_stdlib_fractions.Fraction"
+  },
+  "timestamp_utc": "2026-12-06T03:11:31.762384+00:00"
+}

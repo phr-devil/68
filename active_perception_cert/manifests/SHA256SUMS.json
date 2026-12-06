@@ -1,0 +1,221 @@
+{
+  "files": {
+    "runs/exp01_2taxel_analytic_bench.py": {
+      "bytes": 12558,
+      "sha256": "c4f1789f4cb3a0881dcde20182c1b7338f3610410e336e36d61d54f8afc6a940",
+      "updated_utc": "2026-12-06T03:00:01.703112+00:00"
+    },
+    "runs/exp01_2taxel_analytic_bench/receipt.json": {
+      "bytes": 9238,
+      "sha256": "0ef84a63f902190ec8c1899aa4a96325e3f62a4e438c0afa37410c0f087e46bd",
+      "updated_utc": "2026-12-06T03:00:01.703112+00:00"
+    },
+    "runs/exp02_tier0_exact_alignment.py": {
+      "bytes": 15912,
+      "sha256": "f582ab05813fe685cc8c8193a1602aa2d39f0d022e8b983bba5e439aef5f41eb",
+      "updated_utc": "2026-12-06T03:00:03.346209+00:00"
+    },
+    "runs/exp02_tier0_exact_alignment/receipt.json": {
+      "bytes": 20208,
+      "sha256": "6e0d6098f3715200a8bcccda84c9a1ffc77b85ff052208afc37c5890850a20ea",
+      "updated_utc": "2026-12-06T03:00:03.346209+00:00"
+    },
+    "runs/exp03_stage2_drift_and_sat_break.py": {
+      "bytes": 15594,
+      "sha256": "7d399162afeb380dbe384e13853887b5203badbddfe335ad49e4aca3ea488912",
+      "updated_utc": "2026-12-06T03:00:04.609528+00:00"
+    },
+    "runs/exp03_stage2_drift_and_sat_break/receipt.json": {
+      "bytes": 15083,
+      "sha256": "33810c1e1dba9b4bf3a0c4cff8d18c34232ba3e79d918c4a6d3149322f62aacc",
+      "updated_utc": "2026-12-06T03:00:04.609528+00:00"
+    },
+    "runs/exp04_drift_ceg_explorer.py": {
+      "bytes": 11917,
+      "sha256": "7f4ebd5b6a44184adddca9e2b596dcc77c8ebd59530ca0cf50499fa985ad4bda",
+      "updated_utc": "2026-12-06T03:00:05.948304+00:00"
+    },
+    "runs/exp04_drift_ceg_explorer/receipt.json": {
+      "bytes": 12850,
+      "sha256": "16f24aaf77150861cc8e660748f1b793ebe571169292ce52fac886966d5ded1a",
+      "updated_utc": "2026-12-06T03:00:05.948304+00:00"
+    },
+    "runs/exp05_reparam_milp_bench.py": {
+      "bytes": 14507,
+      "sha256": "42eb39952a155674f42dfaffe4b18420d495bef6140f559d01da98896a004d67",
+      "updated_utc": "2026-12-06T03:00:07.328911+00:00"
+    },
+    "runs/exp05_reparam_milp_bench/receipt.json": {
+      "bytes": 7188,
+      "sha256": "c851b3aaa7a36fc81de2324e1180977ac52352237c42fba0e29e3b56933b2764",
+      "updated_utc": "2026-12-06T03:00:07.328911+00:00"
+    },
+    "runs/exp06_fem_stress_test.py": {
+      "bytes": 19796,
+      "sha256": "7505064ea84a0da5fead1efbf363e50d1063bf0976fc2a9a7da22740b8e90ef4",
+      "updated_utc": "2026-12-06T03:00:10.162369+00:00"
+    },
+    "runs/exp06_fem_stress_test/receipt.json": {
+      "bytes": 12353,
+      "sha256": "4cd31e5a6bfb3db1b603a83e9513de4c5f42690f7fbed459eab372d51e2a0734",
+      "updated_utc": "2026-12-06T03:00:10.162369+00:00"
+    },
+    "runs/exp07_force_dependent_fem_envelope.py": {
+      "bytes": 15873,
+      "sha256": "a5cdcc9e1de59e3fc82ff9f205f512d1ea4117fd6ed00411ad9b79e14211919b",
+      "updated_utc": "2026-12-06T03:00:13.514400+00:00"
+    },
+    "runs/exp07_force_dependent_fem_envelope/receipt.json": {
+      "bytes": 10232,
+      "sha256": "55145472852dd47f7c6aed5d2bebcc4b5e686743a1f33c80211bd724bc3195bf",
+      "updated_utc": "2026-12-06T03:00:13.514400+00:00"
+    },
+    "runs/exp08_strong_baselines_comparison.py": {
+      "bytes": 16845,
+      "sha256": "028f4452e180802e935ba3618536961f12234d4a8b05c2cba6b87478a828719e",
+      "updated_utc": "2026-12-06T03:00:30.158624+00:00"
+    },
+    "runs/exp08_strong_baselines_comparison/receipt.json": {
+      "bytes": 4586,
+      "sha256": "c9664d63d1ce85b9e2636bd37081181e54cb920d7a8a98f50bfbf3c9588a6efe",
+      "updated_utc": "2026-12-06T03:00:30.158624+00:00"
+    },
+    "runs/exp09_phase_map_and_ablation.py": {
+      "bytes": 19639,
+      "sha256": "d68d56dcd5bd648cd21752f641cddda8eb3ca19fbdd1ab74309fc3aab918ee29",
+      "updated_utc": "2026-12-06T03:00:40.202705+00:00"
+    },
+    "runs/exp09_phase_map_and_ablation/ablation_summary.csv": {
+      "bytes": 1504,
+      "sha256": "89a9dce0f0f8952654d764d8a630d9e6a64c14af07ac0f737cd0775f6feba2c7",
+      "updated_utc": "2026-12-06T03:00:40.202705+00:00"
+    },
+    "runs/exp09_phase_map_and_ablation/phase_map_c_vs_Fmax.csv": {
+      "bytes": 6162,
+      "sha256": "6b167a612ff1e6cc929312ac59e5d87990f9305587e3659f54827eb1419666c5",
+      "updated_utc": "2026-12-06T03:00:40.202705+00:00"
+    },
+    "runs/exp09_phase_map_and_ablation/receipt.json": {
+      "bytes": 6235,
+      "sha256": "8ed2c095a16e5e3ed68c91eaf6127e8c97b5e1edbf7cef3d1c076ac0d6c7f21d",
+      "updated_utc": "2026-12-06T03:00:40.202705+00:00"
+    },
+    "runs/exp10_cert_completeness_and_fair_wcd.py": {
+      "bytes": 20673,
+      "sha256": "c9d0bc88ff4ab450964b033a6049fab805bab86214cc90f1ac295f61686bbf69",
+      "updated_utc": "2026-12-06T02:59:49.825313+00:00"
+    },
+    "runs/exp10_cert_completeness_and_fair_wcd/receipt.json": {
+      "bytes": 5189,
+      "sha256": "5ec3c506e54548c843a321ae17f9aa565fdab14a19b5bbbafc323720222d5db5",
+      "updated_utc": "2026-12-06T02:59:49.825313+00:00"
+    },
+    "runs/exp11_independent_fem_holdout.py": {
+      "bytes": 16410,
+      "sha256": "d7c3245ea69253fab24df74b79be0c4e37a8f9e84fe550b409bf9ac032e833c3",
+      "updated_utc": "2026-12-06T02:58:55.253994+00:00"
+    },
+    "runs/exp11_independent_fem_holdout/receipt.json": {
+      "bytes": 2834,
+      "sha256": "2408fb1fcfd76099042bce24b3233b3cb145ff8889b696e3a8261804e6068f0b",
+      "updated_utc": "2026-12-06T02:58:55.253994+00:00"
+    },
+    "runs/exp12_pmin_codesign_pareto.py": {
+      "bytes": 13505,
+      "sha256": "1d397cd011aa2c1dfbe3026776cc6fec1348062366fb007b8ee27dd05b96df51",
+      "updated_utc": "2026-12-06T03:09:46.030103+00:00"
+    },
+    "runs/exp12_pmin_codesign_pareto/pareto_c_S_energy.csv": {
+      "bytes": 3514,
+      "sha256": "bf2eade774e5a36dadca77ec31da98ffb423e0984e975599a4878330706709c8",
+      "updated_utc": "2026-12-06T03:09:46.030103+00:00"
+    },
+    "runs/exp12_pmin_codesign_pareto/receipt.json": {
+      "bytes": 4396,
+      "sha256": "4bfabd378657a3654f1beac00ec65b570aa729de8c085174b18ec99c3d43a99f",
+      "updated_utc": "2026-12-06T03:09:46.030103+00:00"
+    },
+    "runs/exp13_high_dim_and_soft_sat.py": {
+      "bytes": 11912,
+      "sha256": "a435242a068b0e1a158fd075858cca2459e6c001e597e74eb6f03b69c4f07df5",
+      "updated_utc": "2026-12-06T03:11:32.105701+00:00"
+    },
+    "runs/exp13_high_dim_and_soft_sat/receipt.json": {
+      "bytes": 3338,
+      "sha256": "77415e617b969b68e520523d0b603d5469400dcf4a4c0d7a43279f2ddb88802d",
+      "updated_utc": "2026-12-06T03:11:32.105701+00:00"
+    },
+    "src/models/drift_array.py": {
+      "bytes": 11109,
+      "sha256": "79bdef6419969c48646fb9616af1357742b748084cd113b343b90481378a828e",
+      "updated_utc": "2026-12-06T03:00:13.514400+00:00"
+    },
+    "src/models/fem_continuum.py": {
+      "bytes": 14264,
+      "sha256": "f41b463ff5477448779db861c9d06ad46fb17877c7b8236054a4ce4c320656c7",
+      "updated_utc": "2026-12-06T03:00:13.514400+00:00"
+    },
+    "src/models/operators.py": {
+      "bytes": 7464,
+      "sha256": "7e7b1150835be8ce8d36c07f9cf320ada771345b140a41dd97cf3d2cc3dba3ab",
+      "updated_utc": "2026-12-06T03:00:05.948304+00:00"
+    },
+    "src/models/taxel2_press.py": {
+      "bytes": 11678,
+      "sha256": "9954c902093f172099052f3e41d6326b53f87f554df43cfb2f8ca53da591ad53",
+      "updated_utc": "2026-12-06T03:00:05.948304+00:00"
+    },
+    "src/solvers/baselines_drift.py": {
+      "bytes": 11493,
+      "sha256": "177f148afbabc49cfaeaf4a581aaea5996264cb849a3dbfb9469e085f44644b1",
+      "updated_utc": "2026-12-06T03:00:30.158624+00:00"
+    },
+    "src/solvers/ceg_drift_explorer.py": {
+      "bytes": 11469,
+      "sha256": "ea91a8dc1dc98f59b25a06f41239ede5d59fc1e0e7917da4710cea04f9749aa9",
+      "updated_utc": "2026-12-06T03:00:05.948304+00:00"
+    },
+    "src/solvers/ceg_explorer.py": {
+      "bytes": 9082,
+      "sha256": "82e3a95f227f2a24f9c9e2b4def625f65ffbd4120e311b00dfd3558d0d500aa6",
+      "updated_utc": "2026-12-06T03:00:05.948304+00:00"
+    },
+    "src/solvers/reparam_drift_inversion.py": {
+      "bytes": 20333,
+      "sha256": "db52fe559be083ede3a9aed6a19647cf955ae7e170ab3567b05bfc4722d1dcad",
+      "updated_utc": "2026-12-06T03:00:13.514400+00:00"
+    },
+    "src/solvers/seq_drift_inversion.py": {
+      "bytes": 11987,
+      "sha256": "c3306a1583262df6293a3341f230c3935f4a7fcbdb4913931a1e1e7eb65872ab",
+      "updated_utc": "2026-12-06T03:00:13.514400+00:00"
+    },
+    "src/solvers/set_inversion.py": {
+      "bytes": 15691,
+      "sha256": "823686d55e6bcb86bbcfb77314ed6c2fe22d82460489036ed4a1962217eecce6",
+      "updated_utc": "2026-12-06T03:00:05.948304+00:00"
+    },
+    "src/solvers/soft_sat_inversion.py": {
+      "bytes": 10478,
+      "sha256": "ccbe47b36a4e27f43b3547ddb61a69ddf4936228b671ab29fb5915df01a2a091",
+      "updated_utc": "2026-12-06T03:11:32.105701+00:00"
+    },
+    "src/solvers/tier0_interface.py": {
+      "bytes": 19066,
+      "sha256": "52a4790b6db8a9484806c68e9d90cb53883fd5a672f08a174b53ae08c6d4da44",
+      "updated_utc": "2026-12-06T03:00:05.948304+00:00"
+    },
+    "src/verify/certificates.py": {
+      "bytes": 60538,
+      "sha256": "3f572153f8f166a5dafed60e54cf76a9c5081d1eae288c814953961d43582f84",
+      "updated_utc": "2026-12-06T03:00:13.514400+00:00"
+    },
+    "src/verify/integrity.py": {
+      "bytes": 4469,
+      "sha256": "d4870a80c14e03d8a774b8984b05613c8141f328c93dfc7ae2ee0e139b4f8cca",
+      "updated_utc": "2026-12-06T03:00:05.948304+00:00"
+    }
+  },
+  "schema_version": "1.0.0",
+  "updated_utc": "2026-12-06T03:11:32.105701+00:00"
+}

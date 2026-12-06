@@ -1,0 +1,190 @@
+{
+  "elapsed_seconds": 8.828696,
+  "exp_id": "exp09_phase_map_and_ablation",
+  "gate_checks": [
+    {
+      "check": "verify_module_isolation",
+      "detail": "AST audit confirmed src/verify imports pure stdlib + src.models only",
+      "passed": true
+    },
+    {
+      "check": "phase_map_90pts_sound_and_transition_captured",
+      "detail": "90 pts scanned: ACTIVE_NO_GO=10, SEPARATED_T2=38, SEPARATED_T3+=15, COLLISION=20, UNRESOLVED=7, all_sound=True",
+      "passed": true
+    },
+    {
+      "check": "tier0_pruning_saves_nogo_compute",
+      "detail": "Tier-0 pruned 10/10 Active No-Go points in 0 solver calls, saving 355 solver calls (377.9ms)",
+      "passed": true
+    },
+    {
+      "check": "csv_artifacts_generated",
+      "detail": "Wrote phase_map_c_vs_Fmax.csv (90 rows) and ablation_summary.csv (7 rows)",
+      "passed": true
+    }
+  ],
+  "gate_status": "PASS",
+  "inputs": {
+    "B": "2",
+    "S": "1",
+    "c_grid": [
+      "0",
+      "1/20",
+      "1/10",
+      "3/20",
+      "1/5",
+      "1/4",
+      "3/10",
+      "7/20",
+      "2/5",
+      "9/20"
+    ],
+    "delta_noise": "1/50",
+    "fmax_grid": [
+      "4/5",
+      "1",
+      "3/2",
+      "2",
+      "5/2",
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "grid_size": 90,
+    "true_world": {
+      "bias": "3/2",
+      "bias_float": 1.5,
+      "gain": "2",
+      "gain_float": 2.0,
+      "stiffnesses": [
+        "2",
+        "5"
+      ],
+      "stiffnesses_float": [
+        2.0,
+        5.0
+      ]
+    },
+    "two_tau": "1"
+  },
+  "lp_calls": 3935,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python_version": "3.12.10",
+  "results": {
+    "ablation_summary": {
+      "csv_path": "runs/exp09_phase_map_and_ablation/ablation_summary.csv",
+      "rows": [
+        {
+          "component": "Tier0_Analytic_Pruning",
+          "coverage_rate": 1.0,
+          "elapsed_seconds": 8.80212,
+          "gain_summary": "Baseline (runs full CEG on 10 No-Go points)",
+          "k1_width_metric": "N/A (90pt scan)",
+          "separated_metric": "53/90",
+          "solver_calls": 3935,
+          "source_exp": "exp09_phase_map_and_ablation",
+          "unresolved_rate": 0.0778,
+          "variant": "No_Tier0_Pruning (90pt Phase Map)"
+        },
+        {
+          "component": "Tier0_Analytic_Pruning",
+          "coverage_rate": 1.0,
+          "elapsed_seconds": 8.42426,
+          "gain_summary": "Saved 355 calls (1.10x) & 377.9ms on No-Go row",
+          "k1_width_metric": "N/A (10/10 No-Go pruned in 0 calls)",
+          "separated_metric": "53/90",
+          "solver_calls": 3580,
+          "source_exp": "exp09_phase_map_and_ablation",
+          "unresolved_rate": 0.0778,
+          "variant": "With_Tier0_Pruning (AP-T-03)"
+        },
+        {
+          "component": "Solver_Architecture",
+          "coverage_rate": 1.0,
+          "elapsed_seconds": 0.111858,
+          "gain_summary": "Baseline (8 outer-t slices)",
+          "k1_width_metric": "Exact match (0.00000 to 0.56242)",
+          "separated_metric": "5/5",
+          "solver_calls": 74,
+          "source_exp": "exp05_reparam_milp_bench",
+          "unresolved_rate": 0.0,
+          "variant": "Outer_t_Splitting (seq_drift_inversion)"
+        },
+        {
+          "component": "Solver_Architecture",
+          "coverage_rate": 1.0,
+          "elapsed_seconds": 0.095729,
+          "gain_summary": "1.574x fewer calls, 1.168x overall speedup (up to 2.56x)",
+          "k1_width_metric": "Exact match (0.00000 to 0.56242)",
+          "separated_metric": "5/5",
+          "solver_calls": 47,
+          "source_exp": "exp05_reparam_milp_bench",
+          "unresolved_rate": 0.0,
+          "variant": "Reparam_MILP (q=g/k, zero t-grid)"
+        },
+        {
+          "component": "Continuum_Mismatch_Envelope",
+          "coverage_rate": 0.3333,
+          "elapsed_seconds": "N/A",
+          "gain_summary": "UNSOUND: only 33.3% coverage on 2D FEM",
+          "k1_width_metric": "mean=0.19604 (broken coverage)",
+          "separated_metric": "7/12 false-empty",
+          "solver_calls": "N/A",
+          "source_exp": "exp06_fem_stress_test",
+          "unresolved_rate": 0.0,
+          "variant": "Uninflated (2*delta only)"
+        },
+        {
+          "component": "Continuum_Mismatch_Envelope",
+          "coverage_rate": 1.0,
+          "elapsed_seconds": "N/A",
+          "gain_summary": "100% coverage, 0 empty, conservative on Mech2",
+          "k1_width_metric": "12spec_mean=1.69457, mech2=4.86446",
+          "separated_metric": "0/12",
+          "solver_calls": "N/A",
+          "source_exp": "exp07_force_dependent_fem_envelope",
+          "unresolved_rate": 0.0,
+          "variant": "Global_Constant (2*delta + 2*g_max*rho_hat)"
+        },
+        {
+          "component": "Continuum_Mismatch_Envelope",
+          "coverage_rate": 1.0,
+          "elapsed_seconds": "N/A",
+          "gain_summary": "100% coverage, 13.101x tighter Mech2, 1.507x tighter 12spec mean",
+          "k1_width_metric": "12spec_mean=1.12427, mech2=0.37132",
+          "separated_metric": "4/12",
+          "solver_calls": "N/A",
+          "source_exp": "exp07_force_dependent_fem_envelope",
+          "unresolved_rate": 0.0,
+          "variant": "Per_Channel_Linear (delta + g*rho_i(p_t))"
+        }
+      ]
+    },
+    "phase_map_summary": {
+      "calls_with_tier0": 3580,
+      "calls_without_tier0": 3935,
+      "csv_path": "runs/exp09_phase_map_and_ablation/phase_map_c_vs_Fmax.csv",
+      "status_counts": {
+        "ACTIVE_NO_GO": 10,
+        "COLLISION": 20,
+        "SEPARATED_T2": 38,
+        "SEPARATED_T3+": 15,
+        "UNRESOLVED": 7
+      },
+      "tier0_pruned_points": 10,
+      "time_with_tier0_seconds": 8.42426,
+      "time_without_tier0_seconds": 8.80212
+    }
+  },
+  "schema_version": "1.0.0",
+  "seed": 20260409,
+  "solver_versions": {
+    "numpy": "2.5.4",
+    "planner": "ceg_reparam_milp + AP-T-03 Tier-0 pruning",
+    "scipy": "1.18.1",
+    "skfem": "12.0.2",
+    "verifier": "pure_stdlib_fractions.Fraction"
+  },
+  "timestamp_utc": "2026-12-06T03:00:39.856762+00:00"
+}

@@ -1,0 +1,88 @@
+{
+  "elapsed_seconds": 3.161927,
+  "exp_id": "exp11_independent_fem_holdout",
+  "gate_checks": [
+    {
+      "check": "verify_module_isolation",
+      "detail": "AST audit confirmed src/verify imports pure stdlib + src.models only",
+      "passed": true
+    },
+    {
+      "check": "holdout_60_high_coverage_and_95pct_lcb",
+      "detail": "Hold-out (n=60 unseen): coverage=60/60 (100.0%), 95%_LCB=95.13%, empty=0/60, SEPARATED=21/60, mean_w=1.06388",
+      "passed": true
+    },
+    {
+      "check": "ood_20_honest_boundary_reported",
+      "detail": "OOD (n=20 extreme): coverage=8/20 (40.0%), 95%_LCB=21.71%, empty/abstention=7/20, mean_w=1.30481",
+      "passed": true
+    }
+  ],
+  "gate_status": "PASS",
+  "inputs": {
+    "c_nominal_fraction": "6/47",
+    "calibrated_envelope_from_fit_only": {
+      "gamma0": "0",
+      "gamma1_cross": "31/1000",
+      "gamma1_diag": "1/1000",
+      "mode": "per_channel"
+    },
+    "ground_truth_definition": {
+      "boundary_conditions": "bottom y=0 clamped, sides free, top uniform patch tractions at x=0.72,1.28 (hw=0.14)",
+      "effective_stiffness_formula": "k_{j,eff} = (1 - c_nom) / C_norm_{jj}",
+      "normalization": "C_norm = C_FEM / norm_scale calibrated at homogeneous E1=E2=E_bg",
+      "pde": "2D plane-stress Navier-Cauchy -div(sigma(u))=0 on [0,2]x[0,1], nu=0.35, E_bg=1.5"
+    },
+    "split_sizes": {
+      "fit": 20,
+      "holdout": 60,
+      "ood": 20
+    }
+  },
+  "lp_calls": 1015,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python_version": "3.12.10",
+  "results": {
+    "level1_nominal_math_cert": {
+      "holdout_decided_rate": 0.4833,
+      "ood_decided_rate": 0.6
+    },
+    "level2_holdout_test_set_60": {
+      "clopper_pearson_95_lower_bound": 0.9513,
+      "covered": 60,
+      "empirical_coverage_rate": 1.0,
+      "empty_infeasible": 0,
+      "empty_rate": 0.0,
+      "math_verifier_decided_rate": 0.4833,
+      "max_k1_width": 1.52164,
+      "mean_k1_width": 1.06388,
+      "n_specimens": 60,
+      "separated": 21,
+      "separated_rate": 0.35,
+      "unresolved": 31
+    },
+    "level3_ood_challenge_set_20": {
+      "clopper_pearson_95_lower_bound": 0.2171,
+      "covered": 8,
+      "empirical_coverage_rate": 0.4,
+      "empty_infeasible": 7,
+      "empty_rate": 0.35,
+      "math_verifier_decided_rate": 0.6,
+      "max_k1_width": 2.00657,
+      "mean_k1_width": 1.30481,
+      "n_specimens": 20,
+      "separated": 4,
+      "separated_rate": 0.2,
+      "unresolved": 8
+    }
+  },
+  "schema_version": "1.0.0",
+  "seed": 20260411,
+  "solver_versions": {
+    "certifier": "reparam_drift_inversion + pure_stdlib_fractions.Fraction",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "skfem": "12.0.2"
+  },
+  "timestamp_utc": "2026-12-06T02:58:54.907797+00:00"
+}

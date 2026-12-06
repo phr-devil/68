@@ -1,0 +1,389 @@
+{
+  "elapsed_seconds": 2.118708,
+  "exp_id": "exp07_force_dependent_fem_envelope",
+  "gate_checks": [
+    {
+      "check": "verify_module_isolation",
+      "detail": "AST audit confirmed src/verify imports pure stdlib + src.models only",
+      "passed": true
+    },
+    {
+      "check": "mechanism2_coupled_attenuator_width_reduction",
+      "detail": "Mechanism 2 E=(2.0,3.0) k1_eff=1.9760: exp06_global w=4.8645 -> isotropic w=1.0383 (4.68x tighter) -> per_channel w=0.3713 (13.10x tighter, verdict=SEPARATED, covers=True)",
+      "passed": true
+    },
+    {
+      "check": "coverage_100pct_and_tight_width_12_specimens",
+      "detail": "12-specimen audit: global_const cov=12/12 mean_w=1.6946 SEP=0/12 | isotropic cov=12/12 mean_w=2.2468 SEP=0/12 | per_channel cov=12/12 mean_w=1.1243 (1.51x tighter, SEP=4/12)",
+      "passed": true
+    }
+  ],
+  "gate_status": "PASS",
+  "inputs": {
+    "c_nominal_fraction": "6/47",
+    "delta_sensor": "1/50",
+    "isotropic_envelope": {
+      "gamma0": "0",
+      "gamma1_cross": "1/40",
+      "gamma1_diag": "1/40",
+      "mode": "isotropic"
+    },
+    "num_specimens": 12,
+    "per_channel_envelope": {
+      "gamma0": "0",
+      "gamma1_cross": "1/40",
+      "gamma1_diag": "1/1000",
+      "mode": "per_channel"
+    }
+  },
+  "lp_calls": 455,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python_version": "3.12.10",
+  "results": {
+    "audit_12_specimens": {
+      "global_const": {
+        "coverage": "12/12",
+        "empty": 0,
+        "mean_width": 1.69457,
+        "separated": 0
+      },
+      "isotropic_linear": {
+        "coverage": "12/12",
+        "empty": 0,
+        "mean_width": 2.24679,
+        "separated": 0
+      },
+      "per_channel_linear": {
+        "coverage": "12/12",
+        "empty": 0,
+        "mean_width": 1.12427,
+        "reduction_vs_global": 1.507,
+        "separated": 4
+      },
+      "per_specimen": [
+        {
+          "E": [
+            1.5,
+            1.5
+          ],
+          "global_const": {
+            "covered": true,
+            "empty": false,
+            "status": "UNRESOLVED",
+            "width": 1.18827
+          },
+          "isotropic_linear": {
+            "covered": true,
+            "empty": false,
+            "status": "UNRESOLVED",
+            "width": 1.62864
+          },
+          "k1_eff": 1.5,
+          "per_channel_linear": {
+            "covered": true,
+            "empty": false,
+            "status": "SEPARATED",
+            "width": 0.97383
+          }
+        },
+        {
+          "E": [
+            1.5,
+            2.5
+          ],
+          "global_const": {
+            "covered": true,
+            "empty": false,
+            "status": "UNRESOLVED",
+            "width": 1.23641
+          },
+          "isotropic_linear": {
+            "covered": true,
+            "empty": false,
+            "status": "COLLISION",
+            "width": 1.65503
+          },
+          "k1_eff": 1.5449,
+          "per_channel_linear": {
+            "covered": true,
+            "empty": false,
+            "status": "SEPARATED",
+            "width": 0.96915
+          }
+        },
+        {
+          "E": [
+            1.5,
+            4.0
+          ],
+          "global_const": {
+            "covered": true,
+            "empty": false,
+            "status": "UNRESOLVED",
+            "width": 1.13333
+          },
+          "isotropic_linear": {
+            "covered": true,
+            "empty": false,
+            "status": "UNRESOLVED",
+            "width": 1.38286
+          },
+          "k1_eff": 1.5836,
+          "per_channel_linear": {
+            "covered": true,
+            "empty": false,
+            "status": "SEPARATED",
+            "width": 0.71702
+          }
+        },
+        {
+          "E": [
+            2.0,
+            1.5
+          ],
+          "global_const": {
+            "covered": true,
+            "empty": false,
+            "status": "UNRESOLVED",
+            "width": 1.3893
+          },
+          "isotropic_linear": {
+            "covered": true,
+            "empty": false,
+            "status": "UNRESOLVED",
+            "width": 2.03003
+          },
+          "k1_eff": 1.8982,
+          "per_channel_linear": {
+            "covered": true,
+            "empty": false,
+            "status": "UNRESOLVED",
+            "width": 1.28438
+          }
+        },
+        {
+          "E": [
+            2.0,
+            3.0
+          ],
+          "global_const": {
+            "covered": true,
+            "empty": false,
+            "status": "COLLISION",
+            "width": 1.46667
+          },
+          "isotropic_linear": {
+            "covered": true,
+            "empty": false,
+            "status": "COLLISION",
+            "width": 1.99821
+          },
+          "k1_eff": 1.976,
+          "per_channel_linear": {
+            "covered": true,
+            "empty": false,
+            "status": "UNRESOLVED",
+            "width": 1.20797
+          }
+        },
+        {
+          "E": [
+            2.0,
+            4.5
+          ],
+          "global_const": {
+            "covered": true,
+            "empty": false,
+            "status": "UNRESOLVED",
+            "width": 1.4398
+          },
+          "isotropic_linear": {
+            "covered": true,
+            "empty": false,
+            "status": "UNRESOLVED",
+            "width": 1.84588
+          },
+          "k1_eff": 2.0182,
+          "per_channel_linear": {
+            "covered": true,
+            "empty": false,
+            "status": "UNRESOLVED",
+            "width": 1.05203
+          }
+        },
+        {
+          "E": [
+            3.0,
+            1.5
+          ],
+          "global_const": {
+            "covered": true,
+            "empty": false,
+            "status": "UNRESOLVED",
+            "width": 1.28839
+          },
+          "isotropic_linear": {
+            "covered": true,
+            "empty": false,
+            "status": "COLLISION",
+            "width": 2.43884
+          },
+          "k1_eff": 2.614,
+          "per_channel_linear": {
+            "covered": true,
+            "empty": false,
+            "status": "SEPARATED",
+            "width": 0.99084
+          }
+        },
+        {
+          "E": [
+            3.0,
+            3.0
+          ],
+          "global_const": {
+            "covered": true,
+            "empty": false,
+            "status": "UNRESOLVED",
+            "width": 1.40733
+          },
+          "isotropic_linear": {
+            "covered": true,
+            "empty": false,
+            "status": "COLLISION",
+            "width": 2.41277
+          },
+          "k1_eff": 2.7248,
+          "per_channel_linear": {
+            "covered": true,
+            "empty": false,
+            "status": "COLLISION",
+            "width": 1.06421
+          }
+        },
+        {
+          "E": [
+            3.0,
+            4.5
+          ],
+          "global_const": {
+            "covered": true,
+            "empty": false,
+            "status": "UNRESOLVED",
+            "width": 1.34914
+          },
+          "isotropic_linear": {
+            "covered": true,
+            "empty": false,
+            "status": "COLLISION",
+            "width": 2.22674
+          },
+          "k1_eff": 2.7847,
+          "per_channel_linear": {
+            "covered": true,
+            "empty": false,
+            "status": "UNRESOLVED",
+            "width": 1.03236
+          }
+        },
+        {
+          "E": [
+            4.0,
+            1.5
+          ],
+          "global_const": {
+            "covered": true,
+            "empty": false,
+            "status": "COLLISION",
+            "width": 1.6894
+          },
+          "isotropic_linear": {
+            "covered": true,
+            "empty": false,
+            "status": "UNRESOLVED",
+            "width": 2.35239
+          },
+          "k1_eff": 3.2448,
+          "per_channel_linear": {
+            "covered": true,
+            "empty": false,
+            "status": "UNRESOLVED",
+            "width": 1.22819
+          }
+        },
+        {
+          "E": [
+            4.0,
+            3.0
+          ],
+          "global_const": {
+            "covered": true,
+            "empty": false,
+            "status": "UNRESOLVED",
+            "width": 3.3421
+          },
+          "isotropic_linear": {
+            "covered": true,
+            "empty": false,
+            "status": "UNRESOLVED",
+            "width": 3.50555
+          },
+          "k1_eff": 3.387,
+          "per_channel_linear": {
+            "covered": true,
+            "empty": false,
+            "status": "UNRESOLVED",
+            "width": 1.39746
+          }
+        },
+        {
+          "E": [
+            4.5,
+            4.5
+          ],
+          "global_const": {
+            "covered": true,
+            "empty": false,
+            "status": "UNRESOLVED",
+            "width": 3.40468
+          },
+          "isotropic_linear": {
+            "covered": true,
+            "empty": false,
+            "status": "COLLISION",
+            "width": 3.48457
+          },
+          "k1_eff": 3.7755,
+          "per_channel_linear": {
+            "covered": true,
+            "empty": false,
+            "status": "UNRESOLVED",
+            "width": 1.57383
+          }
+        }
+      ]
+    },
+    "mechanism2_coupled_attenuator": {
+      "global_const_width": 4.86446,
+      "isotropic_linear_width": 1.03835,
+      "k1_eff": 1.976,
+      "per_channel_linear_width": 0.37132,
+      "per_channel_status": "SEPARATED",
+      "reduction_vs_global": 13.101,
+      "specimen_E": [
+        2.0,
+        3.0
+      ]
+    }
+  },
+  "schema_version": "1.0.0",
+  "seed": 20260407,
+  "solver_versions": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "skfem": "12.0.2",
+    "solver": "reparam_drift_inversion (linear g*rho_i(p) in (q,g,b))",
+    "verifier": "pure_stdlib_fractions.Fraction"
+  },
+  "timestamp_utc": "2026-12-06T03:00:13.168545+00:00"
+}

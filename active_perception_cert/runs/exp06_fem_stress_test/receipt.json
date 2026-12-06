@@ -1,0 +1,504 @@
+{
+  "elapsed_seconds": 1.618669,
+  "exp_id": "exp06_fem_stress_test",
+  "gate_checks": [
+    {
+      "check": "verify_module_isolation",
+      "detail": "AST audit confirmed src/verify imports pure stdlib + src.models only (zero skfem/scipy)",
+      "passed": true
+    },
+    {
+      "check": "fem_heterogeneity_confirmed",
+      "detail": "c_nom=0.1275 (6/47), rho_hat(sat_break)=0.04889 -> delta_rob=0.1670; rho_hat(coupled_attenuator)=0.09778 -> delta_rob=0.3140",
+      "passed": true
+    },
+    {
+      "check": "mechanism1_saturation_break_in_fem",
+      "detail": "Inclusion E=(3.0,1.5), k1_eff=2.6140: linear-only w=4.0656 vs sat-break w=1.3871 (2.93x tighter, covers_true=True, verdict=COLLISION)",
+      "passed": true
+    },
+    {
+      "check": "mechanism2_coupled_attenuator_fem",
+      "detail": "No-zero-anchor (F_min=1, B=2) E=(2.0,3.0), k1_eff=1.9760: local-mismatch(rho=0.0028) w=0.2852 (covers=True) | global-inflation(rho=0.0978) w=4.8645",
+      "passed": true
+    },
+    {
+      "check": "robust_coverage_audit_12_specimens",
+      "detail": "Uninflated (2*delta): coverage=4/12 (33.3%, empty=7, mean_w=0.196) | Robust (2*delta+2*rho_y): coverage=12/12 (100.0%, empty=0, mean_w=1.7044, SEPARATED=0/12)",
+      "passed": true
+    }
+  ],
+  "gate_status": "PASS",
+  "inputs": {
+    "c_nominal_float": 0.127524,
+    "c_nominal_fraction": "6/47",
+    "delta_robust_coupled": "157/500",
+    "delta_robust_sat_break": "167/1000",
+    "delta_sensor": "1/50",
+    "fem_config": {
+      "e_bg": 1.5,
+      "inclusion_y_min": 0.2,
+      "lx": 2.0,
+      "ly": 1.0,
+      "nu": 0.35,
+      "nx": 24,
+      "ny": 12,
+      "patch1_center": 0.72,
+      "patch2_center": 1.28,
+      "patch_half_width": 0.14
+    },
+    "num_specimens": 12,
+    "rho_hat_coupled_float": 0.097776,
+    "rho_hat_sat_break_float": 0.048888
+  },
+  "lp_calls": 264,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python_version": "3.12.10",
+  "results": {
+    "coverage_audit": {
+      "per_specimen": [
+        {
+          "E": [
+            1.5,
+            1.5
+          ],
+          "b_true": -1.0,
+          "g_true": 1.5,
+          "k1_eff": 1.5,
+          "robust_inflated": {
+            "covered": true,
+            "empty": false,
+            "status": "UNRESOLVED",
+            "width": 1.21052
+          },
+          "uninflated": {
+            "covered": true,
+            "empty": false,
+            "status": "SEPARATED",
+            "width": 0.35023
+          }
+        },
+        {
+          "E": [
+            1.5,
+            2.5
+          ],
+          "b_true": -0.8,
+          "g_true": 1.6,
+          "k1_eff": 1.5449,
+          "robust_inflated": {
+            "covered": true,
+            "empty": false,
+            "status": "UNRESOLVED",
+            "width": 1.18254
+          },
+          "uninflated": {
+            "covered": true,
+            "empty": false,
+            "status": "SEPARATED",
+            "width": 0.37705
+          }
+        },
+        {
+          "E": [
+            1.5,
+            4.0
+          ],
+          "b_true": -0.6,
+          "g_true": 1.7,
+          "k1_eff": 1.5836,
+          "robust_inflated": {
+            "covered": true,
+            "empty": false,
+            "status": "COLLISION",
+            "width": 1.13852
+          },
+          "uninflated": {
+            "covered": false,
+            "empty": false,
+            "status": "SEPARATED",
+            "width": 0.07561
+          }
+        },
+        {
+          "E": [
+            2.0,
+            1.5
+          ],
+          "b_true": -0.4,
+          "g_true": 1.8,
+          "k1_eff": 1.8982,
+          "robust_inflated": {
+            "covered": true,
+            "empty": false,
+            "status": "UNRESOLVED",
+            "width": 1.34028
+          },
+          "uninflated": {
+            "covered": false,
+            "empty": true,
+            "status": "SEPARATED",
+            "width": null
+          }
+        },
+        {
+          "E": [
+            2.0,
+            3.0
+          ],
+          "b_true": -0.2,
+          "g_true": 1.9,
+          "k1_eff": 1.976,
+          "robust_inflated": {
+            "covered": true,
+            "empty": false,
+            "status": "COLLISION",
+            "width": 1.49913
+          },
+          "uninflated": {
+            "covered": true,
+            "empty": false,
+            "status": "SEPARATED",
+            "width": 0.09135
+          }
+        },
+        {
+          "E": [
+            2.0,
+            4.5
+          ],
+          "b_true": 0.0,
+          "g_true": 2.0,
+          "k1_eff": 2.0182,
+          "robust_inflated": {
+            "covered": true,
+            "empty": false,
+            "status": "COLLISION",
+            "width": 1.5351
+          },
+          "uninflated": {
+            "covered": true,
+            "empty": false,
+            "status": "SEPARATED",
+            "width": 0.08593
+          }
+        },
+        {
+          "E": [
+            3.0,
+            1.5
+          ],
+          "b_true": 0.2,
+          "g_true": 2.1,
+          "k1_eff": 2.614,
+          "robust_inflated": {
+            "covered": true,
+            "empty": false,
+            "status": "COLLISION",
+            "width": 1.25925
+          },
+          "uninflated": {
+            "covered": false,
+            "empty": true,
+            "status": "SEPARATED",
+            "width": null
+          }
+        },
+        {
+          "E": [
+            3.0,
+            3.0
+          ],
+          "b_true": 0.4,
+          "g_true": 2.2,
+          "k1_eff": 2.7248,
+          "robust_inflated": {
+            "covered": true,
+            "empty": false,
+            "status": "UNRESOLVED",
+            "width": 1.37935
+          },
+          "uninflated": {
+            "covered": false,
+            "empty": true,
+            "status": "SEPARATED",
+            "width": null
+          }
+        },
+        {
+          "E": [
+            3.0,
+            4.5
+          ],
+          "b_true": 0.6,
+          "g_true": 2.3,
+          "k1_eff": 2.7847,
+          "robust_inflated": {
+            "covered": true,
+            "empty": false,
+            "status": "UNRESOLVED",
+            "width": 1.33111
+          },
+          "uninflated": {
+            "covered": false,
+            "empty": true,
+            "status": "SEPARATED",
+            "width": null
+          }
+        },
+        {
+          "E": [
+            4.0,
+            1.5
+          ],
+          "b_true": 0.8,
+          "g_true": 2.4,
+          "k1_eff": 3.2448,
+          "robust_inflated": {
+            "covered": true,
+            "empty": false,
+            "status": "UNRESOLVED",
+            "width": 1.8106
+          },
+          "uninflated": {
+            "covered": false,
+            "empty": true,
+            "status": "SEPARATED",
+            "width": null
+          }
+        },
+        {
+          "E": [
+            4.0,
+            3.0
+          ],
+          "b_true": -1.0,
+          "g_true": 1.5,
+          "k1_eff": 3.387,
+          "robust_inflated": {
+            "covered": true,
+            "empty": false,
+            "status": "UNRESOLVED",
+            "width": 3.35923
+          },
+          "uninflated": {
+            "covered": false,
+            "empty": true,
+            "status": "SEPARATED",
+            "width": null
+          }
+        },
+        {
+          "E": [
+            4.5,
+            4.5
+          ],
+          "b_true": -0.8,
+          "g_true": 1.6,
+          "k1_eff": 3.7755,
+          "robust_inflated": {
+            "covered": true,
+            "empty": false,
+            "status": "UNRESOLVED",
+            "width": 3.40774
+          },
+          "uninflated": {
+            "covered": false,
+            "empty": true,
+            "status": "SEPARATED",
+            "width": null
+          }
+        }
+      ],
+      "robust_coverage_rate": 1.0,
+      "robust_covered": 12,
+      "robust_empty": 0,
+      "robust_mean_width": 1.70445,
+      "robust_separated_count": 0,
+      "uninflated_coverage_rate": 0.3333,
+      "uninflated_covered": 4,
+      "uninflated_empty": 7,
+      "uninflated_mean_width": 0.19604
+    },
+    "mechanism1_saturation_break_in": {
+      "contraction_factor": 2.931,
+      "covers_true_k1_eff": true,
+      "k1_eff": 2.614,
+      "linear_only_width": 4.06558,
+      "sat_break_width": 1.38707,
+      "specimen_E": [
+        3.0,
+        1.5
+      ],
+      "verdict": "COLLISION"
+    },
+    "mechanism2_coupled_attenuator": {
+      "global_rho": 0.097776,
+      "global_width": 4.86446,
+      "k1_eff": 1.976,
+      "local_covers_true": true,
+      "local_rho": 0.002793,
+      "local_width": 0.28519,
+      "specimen_E": [
+        2.0,
+        3.0
+      ]
+    },
+    "mismatch_calibration": [
+      {
+        "E": [
+          1.5,
+          1.5
+        ],
+        "err_coupled_attenuator_protocol": 0.000363,
+        "err_sat_break_protocol": 0.000181,
+        "k_eff": [
+          1.5,
+          1.5
+        ]
+      },
+      {
+        "E": [
+          1.5,
+          2.5
+        ],
+        "err_coupled_attenuator_protocol": 0.03924,
+        "err_sat_break_protocol": 0.01962,
+        "k_eff": [
+          1.5449,
+          2.2681
+        ]
+      },
+      {
+        "E": [
+          1.5,
+          4.0
+        ],
+        "err_coupled_attenuator_protocol": 0.067303,
+        "err_sat_break_protocol": 0.033651,
+        "k_eff": [
+          1.5836,
+          3.2448
+        ]
+      },
+      {
+        "E": [
+          2.0,
+          1.5
+        ],
+        "err_coupled_attenuator_protocol": 0.042397,
+        "err_sat_break_protocol": 0.021199,
+        "k_eff": [
+          1.8982,
+          1.5256
+        ]
+      },
+      {
+        "E": [
+          2.0,
+          3.0
+        ],
+        "err_coupled_attenuator_protocol": 0.002793,
+        "err_sat_break_protocol": 0.001396,
+        "k_eff": [
+          1.976,
+          2.6611
+        ]
+      },
+      {
+        "E": [
+          2.0,
+          4.5
+        ],
+        "err_coupled_attenuator_protocol": 0.022808,
+        "err_sat_break_protocol": 0.011404,
+        "k_eff": [
+          2.0182,
+          3.6008
+        ]
+      },
+      {
+        "E": [
+          3.0,
+          1.5
+        ],
+        "err_coupled_attenuator_protocol": 0.080927,
+        "err_sat_break_protocol": 0.040463,
+        "k_eff": [
+          2.614,
+          1.5603
+        ]
+      },
+      {
+        "E": [
+          3.0,
+          3.0
+        ],
+        "err_coupled_attenuator_protocol": 0.042331,
+        "err_sat_break_protocol": 0.021165,
+        "k_eff": [
+          2.7248,
+          2.7248
+        ]
+      },
+      {
+        "E": [
+          3.0,
+          4.5
+        ],
+        "err_coupled_attenuator_protocol": 0.024807,
+        "err_sat_break_protocol": 0.012403,
+        "k_eff": [
+          2.7847,
+          3.6912
+        ]
+      },
+      {
+        "E": [
+          4.0,
+          1.5
+        ],
+        "err_coupled_attenuator_protocol": 0.097776,
+        "err_sat_break_protocol": 0.048888,
+        "k_eff": [
+          3.2448,
+          1.5836
+        ]
+      },
+      {
+        "E": [
+          4.0,
+          3.0
+        ],
+        "err_coupled_attenuator_protocol": 0.063214,
+        "err_sat_break_protocol": 0.031607,
+        "k_eff": [
+          3.387,
+          2.7678
+        ]
+      },
+      {
+        "E": [
+          4.5,
+          4.5
+        ],
+        "err_coupled_attenuator_protocol": 0.054298,
+        "err_sat_break_protocol": 0.027149,
+        "k_eff": [
+          3.7755,
+          3.7755
+        ]
+      }
+    ]
+  },
+  "schema_version": "1.0.0",
+  "seed": 20260406,
+  "solver_versions": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "skfem": "12.0.2",
+    "solver": "reparam_drift_inversion (q=g/k MILP + exact Fraction mode duals)",
+    "verifier": "pure_stdlib_fractions.Fraction"
+  },
+  "timestamp_utc": "2026-12-06T03:00:09.827028+00:00"
+}

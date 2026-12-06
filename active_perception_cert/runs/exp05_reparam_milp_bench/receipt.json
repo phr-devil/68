@@ -1,0 +1,234 @@
+{
+  "elapsed_seconds": 0.223324,
+  "exp_id": "exp05_reparam_milp_bench",
+  "gate_checks": [
+    {
+      "check": "verify_module_isolation",
+      "detail": "AST audit confirmed src/verify imports pure stdlib + src.models only",
+      "passed": true
+    },
+    {
+      "check": "case_exp03_D2_N2_sound_and_separated",
+      "detail": "A(outer-t): SEPARATED w=0.56242 calls=6 t=14.54ms | B(reparam): SEPARATED w=0.56242 calls=8 (milp=0, lp=8) t=8.40ms",
+      "passed": true
+    },
+    {
+      "check": "case_exp04_probe1_N2_noiseless_sound_and_separated",
+      "detail": "A(outer-t): SEPARATED w=0.00000 calls=20 t=24.46ms | B(reparam): SEPARATED w=0.00000 calls=10 (milp=4, lp=6) t=9.16ms",
+      "passed": true
+    },
+    {
+      "check": "case_exp04_probe2_N2_noisy_sound_and_separated",
+      "detail": "A(outer-t): SEPARATED w=0.20464 calls=28 t=35.14ms | B(reparam): SEPARATED w=0.20464 calls=10 (milp=4, lp=6) t=23.80ms",
+      "passed": true
+    },
+    {
+      "check": "case_N4_dual_anchor_delta_004_sound_and_separated",
+      "detail": "A(outer-t): SEPARATED w=0.25705 calls=4 t=9.85ms | B(reparam): SEPARATED w=0.25705 calls=8 (milp=0, lp=8) t=10.57ms",
+      "passed": true
+    },
+    {
+      "check": "case_N4_coupled_attenuator_delta_002_sound_and_separated",
+      "detail": "A(outer-t): SEPARATED w=0.13348 calls=16 t=27.87ms | B(reparam): SEPARATED w=0.13348 calls=11 (milp=5, lp=6) t=43.80ms",
+      "passed": true
+    },
+    {
+      "check": "utility_gate_reparam_beats_baseline",
+      "detail": "Total calls A=74 vs B=47 (1.57x fewer calls), Total time A=111.86ms vs B=95.73ms (1.17x speedup), UNRESOLVED rate A=0/5, B=0/5",
+      "passed": true
+    }
+  ],
+  "gate_status": "PASS",
+  "inputs": {
+    "case_names": [
+      "exp03_D2_N2",
+      "exp04_probe1_N2_noiseless",
+      "exp04_probe2_N2_noisy",
+      "N4_dual_anchor_delta_004",
+      "N4_coupled_attenuator_delta_002"
+    ],
+    "num_cases": 5
+  },
+  "lp_calls": 121,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python_version": "3.12.10",
+  "results": {
+    "ab_comparison": [
+      {
+        "baseline_outer_t": {
+          "elapsed_seconds": 0.014541,
+          "k1_interval": [
+            "58/33",
+            "58/25"
+          ],
+          "k1_width_float": 0.5624242424242424,
+          "lp_calls": 6,
+          "status": "SEPARATED"
+        },
+        "call_reduction_ratio": 0.75,
+        "candidate_reparam_milp": {
+          "elapsed_seconds": 0.008405,
+          "k1_interval": [
+            "58/33",
+            "58/25"
+          ],
+          "k1_width_float": 0.5624242424242424,
+          "lp_calls": 8,
+          "milp_calls": 0,
+          "num_binary_vars": 0,
+          "num_sat_modes": 1,
+          "status": "SEPARATED",
+          "total_solver_calls": 8
+        },
+        "case_name": "exp03_D2_N2",
+        "dim": 2,
+        "speedup_time": 1.73,
+        "true_k1": "2"
+      },
+      {
+        "baseline_outer_t": {
+          "elapsed_seconds": 0.024456,
+          "k1_interval": [
+            "2",
+            "2"
+          ],
+          "k1_width_float": 0.0,
+          "lp_calls": 20,
+          "status": "SEPARATED"
+        },
+        "call_reduction_ratio": 2.0,
+        "candidate_reparam_milp": {
+          "elapsed_seconds": 0.009157,
+          "k1_interval": [
+            "2",
+            "2"
+          ],
+          "k1_width_float": 0.0,
+          "lp_calls": 6,
+          "milp_calls": 4,
+          "num_binary_vars": 2,
+          "num_sat_modes": 4,
+          "status": "SEPARATED",
+          "total_solver_calls": 10
+        },
+        "case_name": "exp04_probe1_N2_noiseless",
+        "dim": 2,
+        "speedup_time": 2.671,
+        "true_k1": "2"
+      },
+      {
+        "baseline_outer_t": {
+          "elapsed_seconds": 0.035143,
+          "k1_interval": [
+            "265/139",
+            "19/9"
+          ],
+          "k1_width_float": 0.20463629096722621,
+          "lp_calls": 28,
+          "status": "SEPARATED"
+        },
+        "call_reduction_ratio": 2.8,
+        "candidate_reparam_milp": {
+          "elapsed_seconds": 0.023804,
+          "k1_interval": [
+            "49677/26057",
+            "19/9"
+          ],
+          "k1_width_float": 0.20463684316008068,
+          "lp_calls": 6,
+          "milp_calls": 4,
+          "num_binary_vars": 2,
+          "num_sat_modes": 4,
+          "status": "SEPARATED",
+          "total_solver_calls": 10
+        },
+        "case_name": "exp04_probe2_N2_noisy",
+        "dim": 2,
+        "speedup_time": 1.476,
+        "true_k1": "2"
+      },
+      {
+        "baseline_outer_t": {
+          "elapsed_seconds": 0.009846,
+          "k1_interval": [
+            "250/133",
+            "250/117"
+          ],
+          "k1_width_float": 0.257052888631836,
+          "lp_calls": 4,
+          "status": "SEPARATED"
+        },
+        "call_reduction_ratio": 0.5,
+        "candidate_reparam_milp": {
+          "elapsed_seconds": 0.010565,
+          "k1_interval": [
+            "250/133",
+            "250/117"
+          ],
+          "k1_width_float": 0.257052888631836,
+          "lp_calls": 8,
+          "milp_calls": 0,
+          "num_binary_vars": 0,
+          "num_sat_modes": 1,
+          "status": "SEPARATED",
+          "total_solver_calls": 8
+        },
+        "case_name": "N4_dual_anchor_delta_004",
+        "dim": 4,
+        "speedup_time": 0.932,
+        "true_k1": "2"
+      },
+      {
+        "baseline_outer_t": {
+          "elapsed_seconds": 0.027872,
+          "k1_interval": [
+            "60/31",
+            "60/29"
+          ],
+          "k1_width_float": 0.13348164627363737,
+          "lp_calls": 16,
+          "status": "SEPARATED"
+        },
+        "call_reduction_ratio": 1.455,
+        "candidate_reparam_milp": {
+          "elapsed_seconds": 0.043798,
+          "k1_interval": [
+            "60/31",
+            "60/29"
+          ],
+          "k1_width_float": 0.13348164627363737,
+          "lp_calls": 6,
+          "milp_calls": 5,
+          "num_binary_vars": 2,
+          "num_sat_modes": 4,
+          "status": "SEPARATED",
+          "total_solver_calls": 11
+        },
+        "case_name": "N4_coupled_attenuator_delta_002",
+        "dim": 4,
+        "speedup_time": 0.636,
+        "true_k1": "2"
+      }
+    ],
+    "aggregate": {
+      "baseline_total_calls": 74,
+      "baseline_total_seconds": 0.111858,
+      "baseline_unresolved_rate": 0.0,
+      "call_reduction_factor": 1.574,
+      "candidate_total_calls": 47,
+      "candidate_total_seconds": 0.095729,
+      "candidate_unresolved_rate": 0.0,
+      "time_speedup_factor": 1.168
+    }
+  },
+  "schema_version": "1.0.0",
+  "seed": 20260405,
+  "solver_versions": {
+    "baseline_A": "seq_drift_inversion (outer-t splitting, 8 slices)",
+    "candidate_B": "reparam_drift_inversion (q=g/k Dinkelbach MILP + exact Fraction mode duals)",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "verifier": "pure_stdlib_fractions.Fraction"
+  },
+  "timestamp_utc": "2026-12-06T03:00:06.990586+00:00"
+}

@@ -1,0 +1,298 @@
+{
+  "elapsed_seconds": 0.071412,
+  "exp_id": "exp01_2taxel_analytic_bench",
+  "gate_checks": [
+    {
+      "check": "verify_module_isolation",
+      "detail": "AST audit confirmed src/verify imports pure stdlib + src.models only",
+      "passed": true
+    },
+    {
+      "check": "tier0_consistency_static",
+      "detail": "Consistent with Tier-0 analytic baseline",
+      "passed": true
+    },
+    {
+      "check": "tier0_consistency_step2",
+      "detail": "Consistent with Tier-0 analytic baseline",
+      "passed": true
+    },
+    {
+      "check": "case1_static_collision_detected",
+      "detail": "Static verdict=COLLISION, exact_gap=11789423024537804/4073255662977075",
+      "passed": true
+    },
+    {
+      "check": "case1_active_step2_separated",
+      "detail": "Step2 verdict=SEPARATED, action=Action2Taxel(force=Fraction(13, 4), alpha=Fraction(1, 8)), exact_max_dual_bound=1211/4420",
+      "passed": true
+    },
+    {
+      "check": "case2a_reject_forged_collision_witness",
+      "detail": "Forged witness verdict=UNRESOLVED (Witness task gap 0 <= delta 1/2 (AP-T requires strict > 2*tau))",
+      "passed": true
+    },
+    {
+      "check": "case2b_reject_forged_separation_cert",
+      "detail": "Forged separation cert verdict=UNRESOLVED (Branch () invalid proof for 's1_a_minus_b': Dual multiplier length 0 != num rows 6)",
+      "passed": true
+    },
+    {
+      "check": "case3_blind_sensor_tier0_alignment",
+      "detail": "Tier0=COLLISION, Solver=COLLISION, Consistent with Tier-0 analytic baseline",
+      "passed": true
+    }
+  ],
+  "gate_status": "PASS",
+  "inputs": {
+    "case1_step1_observation": {
+      "action": {
+        "alpha": "5/6",
+        "alpha_float": 0.8333333333333334,
+        "force": "6",
+        "force_float": 6.0
+      },
+      "y": [
+        "2",
+        "173/150"
+      ],
+      "y_float": [
+        2.0,
+        1.1533333333333333
+      ]
+    },
+    "case1_true_state": {
+      "k1": "6/5",
+      "k1_float": 1.2,
+      "k2": "5/2",
+      "k2_float": 2.5
+    },
+    "ceg_config": {
+      "max_iterations": 12,
+      "num_alphas": 9,
+      "num_forces": 9
+    },
+    "model": {
+      "action_bounds": {
+        "alpha_max": "1",
+        "alpha_min": "0",
+        "f_max": "6",
+        "f_min": "1/2"
+      },
+      "coupling": {
+        "c": "1/5",
+        "mode": "row_stochastic"
+      },
+      "domain": {
+        "k1_max": "4",
+        "k1_min": "1",
+        "k2_max": "4",
+        "k2_min": "1"
+      },
+      "noise": {
+        "eps": [
+          "1/50",
+          "1/50"
+        ]
+      },
+      "saturation": {
+        "mode": "hard",
+        "s_max": "2",
+        "s_min": "0"
+      },
+      "task": {
+        "delta": "1/2",
+        "metric": "stiffness_linf"
+      }
+    }
+  },
+  "lp_calls": 42,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python_version": "3.12.10",
+  "results": {
+    "case1_ceg_explorer": {
+      "final_report": {
+        "branches_checked": 9,
+        "branches_infeasible": 7,
+        "details": {
+          "certified_s1_lower": "506/1125",
+          "certified_s2_lower": "1/4"
+        },
+        "exact_max_dual_bound": "1211/4420",
+        "exact_max_dual_bound_float": 0.2739819004524887,
+        "exact_task_gap": null,
+        "exact_task_gap_float": null,
+        "reason": "Exact Fraction Neumaier-Shcherbina dual proof verified across all 9 branches (7 infeasible)",
+        "status": "SEPARATED"
+      },
+      "final_status": "SEPARATED",
+      "num_ceg_iterations": 1,
+      "selected_action": {
+        "alpha": "1/8",
+        "alpha_float": 0.125,
+        "force": "13/4",
+        "force_float": 3.25
+      },
+      "static_report": {
+        "branches_checked": 0,
+        "branches_infeasible": 0,
+        "details": {
+          "witness": {
+            "state_a": {
+              "k1": "2251799813685248/1012809516199771",
+              "k1_float": 2.2233201581027533,
+              "k2": "4503599627370496/4073255662977075",
+              "k2_float": 1.1056511056511709
+            },
+            "state_b": {
+              "k1": "4503599627370496/4383503637307103",
+              "k1_float": 1.0273972602740147,
+              "k2": "4",
+              "k2_float": 4.0
+            }
+          }
+        },
+        "exact_max_dual_bound": null,
+        "exact_max_dual_bound_float": null,
+        "exact_task_gap": "11789423024537804/4073255662977075",
+        "exact_task_gap_float": 2.894348894348829,
+        "reason": "Exact Fraction verification confirmed collision witness on nonlinear model",
+        "status": "COLLISION"
+      },
+      "static_status": "COLLISION",
+      "total_lp_calls": 38,
+      "trace": [
+        {
+          "counterexample_pool_size": 1,
+          "iteration": 1,
+          "lp_calls_in_iter": 27,
+          "min_pool_separation_float": 1.352167,
+          "proposed_action": {
+            "alpha": "1/8",
+            "alpha_float": 0.125,
+            "force": "13/4",
+            "force_float": 3.25
+          },
+          "verdict": "SEPARATED"
+        }
+      ]
+    },
+    "case1_tier0_static": {
+      "analytic_verdict": "NOT_APPLICABLE",
+      "f0_crit": null,
+      "f1_high": null,
+      "f1_low": null,
+      "f2_sat_no_go": null,
+      "formula_id": "AP-T-01/02_PRECONDITION_NOT_MET",
+      "k_sat": null,
+      "lower_bound_task_gap": null,
+      "metadata": {
+        "metric": "stiffness_linf",
+        "num_history_steps": 1,
+        "num_planned_actions": 0
+      },
+      "no_go_witness": null,
+      "notes": "AP-T-01/02 closed-form baseline requires metric='k1_abs', row_stochastic coupling, hard saturation [0, S], symmetric domain, uniform noise, and symmetric initial action u0=(F0, 1/2).",
+      "optimal_action": null,
+      "s1_sat_min": null,
+      "upper_bound_task_gap": null
+    },
+    "case1_tier0_step2": {
+      "analytic_verdict": "NOT_APPLICABLE",
+      "f0_crit": null,
+      "f1_high": null,
+      "f1_low": null,
+      "f2_sat_no_go": null,
+      "formula_id": "AP-T-01/02_PRECONDITION_NOT_MET",
+      "k_sat": null,
+      "lower_bound_task_gap": null,
+      "metadata": {
+        "metric": "stiffness_linf",
+        "num_history_steps": 1,
+        "num_planned_actions": 1
+      },
+      "no_go_witness": null,
+      "notes": "AP-T-01/02 closed-form baseline requires metric='k1_abs', row_stochastic coupling, hard saturation [0, S], symmetric domain, uniform noise, and symmetric initial action u0=(F0, 1/2).",
+      "optimal_action": null,
+      "s1_sat_min": null,
+      "upper_bound_task_gap": null
+    },
+    "case2_tamper_resistance": {
+      "forged_collision_witness": {
+        "branches_checked": 0,
+        "branches_infeasible": 0,
+        "details": {},
+        "exact_max_dual_bound": null,
+        "exact_max_dual_bound_float": null,
+        "exact_task_gap": "0",
+        "exact_task_gap_float": 0.0,
+        "reason": "Witness task gap 0 <= delta 1/2 (AP-T requires strict > 2*tau)",
+        "status": "UNRESOLVED"
+      },
+      "forged_separation_certificate": {
+        "branches_checked": 0,
+        "branches_infeasible": 0,
+        "details": {},
+        "exact_max_dual_bound": null,
+        "exact_max_dual_bound_float": null,
+        "exact_task_gap": null,
+        "exact_task_gap_float": null,
+        "reason": "Branch () invalid proof for 's1_a_minus_b': Dual multiplier length 0 != num rows 6",
+        "status": "UNRESOLVED"
+      }
+    },
+    "case3_blind_sensor_alignment": {
+      "solver": {
+        "branches_checked": 0,
+        "branches_infeasible": 0,
+        "details": {
+          "witness": {
+            "state_a": {
+              "k1": "1",
+              "k1_float": 1.0,
+              "k2": "4",
+              "k2_float": 4.0
+            },
+            "state_b": {
+              "k1": "4",
+              "k1_float": 4.0,
+              "k2": "4",
+              "k2_float": 4.0
+            }
+          }
+        },
+        "exact_max_dual_bound": null,
+        "exact_max_dual_bound_float": null,
+        "exact_task_gap": "3",
+        "exact_task_gap_float": 3.0,
+        "reason": "Exact Fraction verification confirmed collision witness on nonlinear model",
+        "status": "COLLISION"
+      },
+      "tier0": {
+        "analytic_verdict": "COLLISION",
+        "f0_crit": null,
+        "f1_high": null,
+        "f1_low": null,
+        "f2_sat_no_go": null,
+        "formula_id": "AP-T-00_TRIVIAL_BLIND_SENSOR",
+        "k_sat": null,
+        "lower_bound_task_gap": "3",
+        "metadata": {},
+        "no_go_witness": null,
+        "notes": "2*delta >= S_max - S_min: sensor completely blinded by noise box",
+        "optimal_action": null,
+        "s1_sat_min": null,
+        "upper_bound_task_gap": "3"
+      }
+    }
+  },
+  "schema_version": "1.0.0",
+  "seed": 20260401,
+  "solver_versions": {
+    "lp_backend": "scipy.optimize.linprog(method='highs')",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "verifier": "pure_stdlib_fractions.Fraction"
+  },
+  "timestamp_utc": "2026-12-06T03:00:01.357102+00:00"
+}

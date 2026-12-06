@@ -1,0 +1,160 @@
+{
+  "elapsed_seconds": 22.536445,
+  "exp_id": "exp10_cert_completeness_and_fair_wcd",
+  "gate_checks": [
+    {
+      "check": "verify_module_isolation",
+      "detail": "AST audit confirmed src/verify imports pure stdlib + src.models only",
+      "passed": true
+    },
+    {
+      "check": "audit1_full_branch_coverage",
+      "detail": "Enumerated 4 modes; dropping 1 mode rejected as UNRESOLVED (Missing ReparamModeProof for modes=('L', 'L', 'L', 'L'))",
+      "passed": true
+    },
+    {
+      "check": "audit2_dinkelbach_strictness_no_pseudo_bounds",
+      "detail": "Certified interval [251/129, 249/121] (SEPARATED); unverified over-tight proposal [25229/12900, 25021/12100] rejected as UNRESOLVED",
+      "passed": true
+    },
+    {
+      "check": "audit3_ap_t_10_rev_heterogeneous_gain_threshold",
+      "detail": "Threshold 2*delta+(g+g')*rho=6/25: accepted=COLLISION; insufficient thresh=1/5 rejected=UNRESOLVED",
+      "passed": true
+    },
+    {
+      "check": "fair_wcd_n4_policy_gain_verified",
+      "detail": "N4: solver_gain=2.633x calls (1.488x time), policy_gain=13.556x calls (12.829x time), total=35.685x calls (19.095x time)",
+      "passed": true
+    },
+    {
+      "check": "fair_wcd_fem_policy_gain_verified",
+      "detail": "FEM: CEG SEP=100.0% vs WCD_reparam SEP=83.3%; policy_gain=19.358x calls (20.465x time)",
+      "passed": true
+    }
+  ],
+  "gate_status": "PASS",
+  "inputs": {
+    "seed": 20260410,
+    "strategies": [
+      "wcd_outer_t",
+      "wcd_reparam_milp",
+      "ceg_reparam_milp"
+    ]
+  },
+  "lp_calls": 13952,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python_version": "3.12.10",
+  "results": {
+    "benchmark_FEM": {
+      "FEM_2D_continuum": {
+        "ceg_reparam_milp": {
+          "coverage_rate": 1.0,
+          "mean_k1_width": 0.69001,
+          "mean_steps": 2.667,
+          "separated_rate": 1.0,
+          "total_elapsed_seconds": 0.38664,
+          "total_solver_calls": 187,
+          "trials": 6,
+          "unresolved_rate": 0.0,
+          "worst_k1_width": 0.86858
+        },
+        "wcd_outer_t": {
+          "coverage_rate": 0.3333,
+          "mean_k1_width": 0.3331,
+          "mean_steps": 2.0,
+          "separated_rate": 1.0,
+          "total_elapsed_seconds": 5.41401,
+          "total_solver_calls": 4719,
+          "trials": 6,
+          "unresolved_rate": 0.0,
+          "worst_k1_width": 0.46174
+        },
+        "wcd_reparam_milp": {
+          "coverage_rate": 1.0,
+          "mean_k1_width": 0.57255,
+          "mean_steps": 3.667,
+          "separated_rate": 0.8333,
+          "total_elapsed_seconds": 7.91244,
+          "total_solver_calls": 3620,
+          "trials": 6,
+          "unresolved_rate": 0.1667,
+          "worst_k1_width": 1.00319
+        }
+      },
+      "FEM_decomposition": {
+        "policy_call_reduction": 19.358,
+        "policy_time_speedup_reparam": 20.465,
+        "solver_call_reduction": 1.304,
+        "solver_time_speedup_wcd": 0.684,
+        "total_call_reduction": 25.235,
+        "total_time_speedup": 14.003
+      }
+    },
+    "benchmark_N4": {
+      "N4_decomposition": {
+        "policy_call_reduction": 13.556,
+        "policy_time_speedup_reparam": 12.829,
+        "solver_call_reduction": 2.633,
+        "solver_time_speedup_wcd": 1.488,
+        "total_call_reduction": 35.685,
+        "total_time_speedup": 19.095
+      },
+      "N4_drift_array": {
+        "ceg_reparam_milp": {
+          "coverage_rate": 1.0,
+          "mean_k1_width": 0.17407,
+          "mean_steps": 1.0,
+          "separated_rate": 1.0,
+          "total_elapsed_seconds": 0.25324,
+          "total_solver_calls": 108,
+          "trials": 6,
+          "unresolved_rate": 0.0,
+          "worst_k1_width": 0.27702
+        },
+        "wcd_outer_t": {
+          "coverage_rate": 1.0,
+          "mean_k1_width": 0.17407,
+          "mean_steps": 1.0,
+          "separated_rate": 1.0,
+          "total_elapsed_seconds": 4.83559,
+          "total_solver_calls": 3854,
+          "trials": 6,
+          "unresolved_rate": 0.0,
+          "worst_k1_width": 0.27702
+        },
+        "wcd_reparam_milp": {
+          "coverage_rate": 1.0,
+          "mean_k1_width": 0.17407,
+          "mean_steps": 1.0,
+          "separated_rate": 1.0,
+          "total_elapsed_seconds": 3.24876,
+          "total_solver_calls": 1464,
+          "trials": 6,
+          "unresolved_rate": 0.0,
+          "worst_k1_width": 0.27702
+        }
+      }
+    },
+    "completeness_audits": {
+      "audit1_missing_mode_status": "UNRESOLVED",
+      "audit1_total_modes": 4,
+      "audit2_certified_interval": [
+        "251/129",
+        "249/121"
+      ],
+      "audit2_overtight_rejected_status": "UNRESOLVED",
+      "audit3_accept_status": "COLLISION",
+      "audit3_reject_status": "UNRESOLVED"
+    }
+  },
+  "schema_version": "1.0.0",
+  "seed": 20260410,
+  "solver_versions": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "skfem": "12.0.2",
+    "verifier": "pure_stdlib_fractions.Fraction (AP-T-10-rev)"
+  },
+  "timestamp_utc": "2026-12-06T02:59:49.485772+00:00"
+}

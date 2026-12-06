@@ -1,0 +1,525 @@
+{
+  "elapsed_seconds": 0.110238,
+  "exp_id": "exp03_stage2_drift_and_sat_break",
+  "gate_checks": [
+    {
+      "check": "isolation_and_zero_float_audit",
+      "detail": "AST audit confirmed src/verify pure stdlib and tier0_interface pure Fraction",
+      "passed": true
+    },
+    {
+      "check": "caseD1_1_tier0_active_no_go",
+      "detail": "verdict=COLLISION, reason=FORCE_BELOW_SATURATION_ACTIVE_NO_GO, P_sat_min=1",
+      "passed": true
+    },
+    {
+      "check": "caseD1_2_verify_universal_scale_collision",
+      "detail": "verdict=COLLISION, gap=2, reason=Exact Fraction verification confirmed AP-T-03 scale-invariant Active No-Go witness is unbreakable across entire [0, p_max]^N action space",
+      "passed": true
+    },
+    {
+      "check": "caseD1_3_seq_inversion_no_false_safety",
+      "detail": "seq_inversion verdict=COLLISION, k1_interval=(Fraction(1, 1), Fraction(216, 43))",
+      "passed": true
+    },
+    {
+      "check": "caseD2_1_tier0_dual_anchor_gain_interval",
+      "detail": "verdict=NOT_APPLICABLE, reason=GAIN_BOUNDED_BY_DUAL_ANCHOR, gain_interval=(Fraction(27, 10), Fraction(31, 10)) (width=2/5)",
+      "passed": true
+    },
+    {
+      "check": "caseD2_2_tier0_inconsistent_check",
+      "detail": "verdict=INCONSISTENT, reason=INCONSISTENT_DUAL_ANCHOR_GAIN_INTERVAL",
+      "passed": true
+    },
+    {
+      "check": "caseD2_3_anchors_only_not_separated",
+      "detail": "anchors_only verdict=COLLISION, k1_interval=(Fraction(1, 1), Fraction(6, 1)), width=5",
+      "passed": true
+    },
+    {
+      "check": "caseD2_4_after_linear_press_k1_contracted_and_separated",
+      "detail": "after_press verdict=SEPARATED, k1_interval=[1.7575757575757576, 2.32], width=0.562424 <= 1.0, beta_pruned=0/10",
+      "passed": true
+    }
+  ],
+  "gate_status": "PASS",
+  "inputs": {
+    "caseD1_model": {
+      "bias_bound": "2",
+      "coupling_matrix": [
+        [
+          "4/5",
+          "1/5"
+        ],
+        [
+          "1/5",
+          "4/5"
+        ]
+      ],
+      "delta_noise": "1/10",
+      "dim": 2,
+      "g_max": "4",
+      "g_min": "1",
+      "k_max": "6",
+      "k_min": "1",
+      "kappa_bar": "1",
+      "p_max": "9/10",
+      "s_max": "1",
+      "task_metric": "k1_abs",
+      "two_tau": "1"
+    },
+    "caseD1_witness": {
+      "world_a": {
+        "bias": "0",
+        "bias_float": 0.0,
+        "gain": "1",
+        "gain_float": 1.0,
+        "stiffnesses": [
+          "1",
+          "2"
+        ],
+        "stiffnesses_float": [
+          1.0,
+          2.0
+        ]
+      },
+      "world_b": {
+        "bias": "0",
+        "bias_float": 0.0,
+        "gain": "3",
+        "gain_float": 3.0,
+        "stiffnesses": [
+          "3",
+          "6"
+        ],
+        "stiffnesses_float": [
+          3.0,
+          6.0
+        ]
+      }
+    },
+    "caseD2_model": {
+      "bias_bound": "2",
+      "coupling_matrix": [
+        [
+          "4/5",
+          "1/5"
+        ],
+        [
+          "1/5",
+          "4/5"
+        ]
+      ],
+      "delta_noise": "1/10",
+      "dim": 2,
+      "g_max": "4",
+      "g_min": "1",
+      "k_max": "6",
+      "k_min": "1",
+      "kappa_bar": "1",
+      "p_max": "6",
+      "s_max": "1",
+      "task_metric": "k1_abs",
+      "two_tau": "1"
+    },
+    "caseD2_observations": [
+      {
+        "action": {
+          "forces": [
+            "0",
+            "0"
+          ],
+          "forces_float": [
+            0.0,
+            0.0
+          ]
+        },
+        "y": [
+          "-3/10",
+          "-3/10"
+        ],
+        "y_float": [
+          -0.3,
+          -0.3
+        ]
+      },
+      {
+        "action": {
+          "forces": [
+            "6",
+            "6"
+          ],
+          "forces_float": [
+            6.0,
+            6.0
+          ]
+        },
+        "y": [
+          "13/5",
+          "13/5"
+        ],
+        "y_float": [
+          2.6,
+          2.6
+        ]
+      },
+      {
+        "action": {
+          "forces": [
+            "5/4",
+            "0"
+          ],
+          "forces_float": [
+            1.25,
+            0.0
+          ]
+        },
+        "y": [
+          "23/20",
+          "1/16"
+        ],
+        "y_float": [
+          1.15,
+          0.0625
+        ]
+      }
+    ],
+    "caseD2_true_world": {
+      "bias": "-3/10",
+      "bias_float": -0.3,
+      "gain": "29/10",
+      "gain_float": 2.9,
+      "stiffnesses": [
+        "2",
+        "3"
+      ],
+      "stiffnesses_float": [
+        2.0,
+        3.0
+      ]
+    }
+  },
+  "lp_calls": 78,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python_version": "3.12.10",
+  "results": {
+    "caseD1": {
+      "seq_inversion_linear_traj": {
+        "collision_witness": {
+          "world_a": {
+            "bias": "-6305039478306085/63050394783186944",
+            "bias_float": -0.09999999999980001,
+            "gain": "8/7",
+            "gain_float": 1.1428571428571428,
+            "stiffnesses": [
+              "9007199254740992/9007199254738115",
+              "18014398509481984/7318349394474117"
+            ],
+            "stiffnesses_float": [
+              1.0000000000003195,
+              2.46153846153945
+            ]
+          },
+          "world_b": {
+            "bias": "-5404319552835007/54043195528433752",
+            "bias_float": -0.09999999999984516,
+            "gain": "18014398509481984/6755399441054219",
+            "gain_float": 2.6666666666672687,
+            "stiffnesses": [
+              "9007199254740992/4362862139012645",
+              "6"
+            ],
+            "stiffnesses_float": [
+              2.064516129033452,
+              6.0
+            ]
+          }
+        },
+        "k1_interval": [
+          "1",
+          "216/43"
+        ],
+        "k1_interval_float": [
+          1.0,
+          5.023255813953488
+        ],
+        "k1_width": "173/43",
+        "k1_width_float": 4.023255813953488,
+        "lp_calls": 18,
+        "report": {
+          "branches_checked": 0,
+          "branches_infeasible": 0,
+          "details": {
+            "witness": {
+              "world_a": {
+                "bias": "-6305039478306085/63050394783186944",
+                "bias_float": -0.09999999999980001,
+                "gain": "8/7",
+                "gain_float": 1.1428571428571428,
+                "stiffnesses": [
+                  "9007199254740992/9007199254738115",
+                  "18014398509481984/7318349394474117"
+                ],
+                "stiffnesses_float": [
+                  1.0000000000003195,
+                  2.46153846153945
+                ]
+              },
+              "world_b": {
+                "bias": "-5404319552835007/54043195528433752",
+                "bias_float": -0.09999999999984516,
+                "gain": "18014398509481984/6755399441054219",
+                "gain_float": 2.6666666666672687,
+                "stiffnesses": [
+                  "9007199254740992/4362862139012645",
+                  "6"
+                ],
+                "stiffnesses_float": [
+                  2.064516129033452,
+                  6.0
+                ]
+              }
+            }
+          },
+          "exact_max_dual_bound": null,
+          "exact_max_dual_bound_float": null,
+          "exact_task_gap": "8366493961505676340171005493248/7859433721407966865660829692835",
+          "exact_task_gap_float": 1.0645161290331326,
+          "reason": "Exact Fraction verification confirmed Stage 2 dual-world collision witness",
+          "status": "COLLISION"
+        },
+        "status": "COLLISION",
+        "t_slices_beta_pruned": 0,
+        "t_slices_total": 6
+      },
+      "tier0": {
+        "analytic_verdict": "COLLISION",
+        "delta_y": null,
+        "formula_id": "AP-T-03_FORCE_BELOW_SATURATION_ACTIVE_NO_GO",
+        "gain_interval": null,
+        "gain_interval_width": null,
+        "max_action_force": "9/10",
+        "notes": "max_j p_{t,j} = 9/10 < P_sat_min = 1: cannot enter saturation; AP-T-03 scale-invariance blind spot.",
+        "p_sat_min": "1",
+        "reason": "FORCE_BELOW_SATURATION_ACTIVE_NO_GO"
+      },
+      "universal_scale_collision": {
+        "branches_checked": 0,
+        "branches_infeasible": 0,
+        "details": {
+          "qa_at_p_max": [
+            "81/100",
+            "27/50"
+          ],
+          "qb_at_p_max": [
+            "27/100",
+            "9/50"
+          ],
+          "witness": {
+            "world_a": {
+              "bias": "0",
+              "bias_float": 0.0,
+              "gain": "1",
+              "gain_float": 1.0,
+              "stiffnesses": [
+                "1",
+                "2"
+              ],
+              "stiffnesses_float": [
+                1.0,
+                2.0
+              ]
+            },
+            "world_b": {
+              "bias": "0",
+              "bias_float": 0.0,
+              "gain": "3",
+              "gain_float": 3.0,
+              "stiffnesses": [
+                "3",
+                "6"
+              ],
+              "stiffnesses_float": [
+                3.0,
+                6.0
+              ]
+            }
+          }
+        },
+        "exact_max_dual_bound": null,
+        "exact_max_dual_bound_float": null,
+        "exact_task_gap": "2",
+        "exact_task_gap_float": 2.0,
+        "reason": "Exact Fraction verification confirmed AP-T-03 scale-invariant Active No-Go witness is unbreakable across entire [0, p_max]^N action space",
+        "status": "COLLISION"
+      }
+    },
+    "caseD2": {
+      "contraction_ratio": 0.11248484848484848,
+      "seq_inversion_after_linear_press": {
+        "collision_witness": null,
+        "k1_interval": [
+          "58/33",
+          "58/25"
+        ],
+        "k1_interval_float": [
+          1.7575757575757576,
+          2.32
+        ],
+        "k1_width": "464/825",
+        "k1_width_float": 0.5624242424242424,
+        "lp_calls": 30,
+        "report": {
+          "branches_checked": 10,
+          "branches_infeasible": 0,
+          "details": {
+            "k1_interval": [
+              "58/33",
+              "58/25"
+            ],
+            "k1_interval_float": [
+              1.7575757575757576,
+              2.32
+            ],
+            "k1_width": "464/825",
+            "k1_width_float": 0.5624242424242424
+          },
+          "exact_max_dual_bound": "464/825",
+          "exact_max_dual_bound_float": 0.5624242424242424,
+          "exact_task_gap": null,
+          "exact_task_gap_float": null,
+          "reason": "Exact Fraction outer-t verification certified k1 in [58/33, 58/25] (width=464/825, 2*tau=1) across 10 cells (0 pruned)",
+          "status": "SEPARATED"
+        },
+        "status": "SEPARATED",
+        "t_slices_beta_pruned": 0,
+        "t_slices_total": 10
+      },
+      "seq_inversion_anchors_only": {
+        "collision_witness": {
+          "world_a": {
+            "bias": "-4251398048237748447/21256990241188741120",
+            "bias_float": -0.2,
+            "gain": "837/295",
+            "gain_float": 2.8372881355932202,
+            "stiffnesses": [
+              "1",
+              "6"
+            ],
+            "stiffnesses_float": [
+              1.0,
+              6.0
+            ]
+          },
+          "world_b": {
+            "bias": "-1/5",
+            "bias_float": -0.2,
+            "gain": "18014398509481984/6564386553634415",
+            "gain_float": 2.7442622950819673,
+            "stiffnesses": [
+              "6",
+              "6"
+            ],
+            "stiffnesses_float": [
+              6.0,
+              6.0
+            ]
+          }
+        },
+        "k1_interval": [
+          "1",
+          "6"
+        ],
+        "k1_interval_float": [
+          1.0,
+          6.0
+        ],
+        "k1_width": "5",
+        "k1_width_float": 5.0,
+        "lp_calls": 30,
+        "report": {
+          "branches_checked": 0,
+          "branches_infeasible": 0,
+          "details": {
+            "witness": {
+              "world_a": {
+                "bias": "-4251398048237748447/21256990241188741120",
+                "bias_float": -0.2,
+                "gain": "837/295",
+                "gain_float": 2.8372881355932202,
+                "stiffnesses": [
+                  "1",
+                  "6"
+                ],
+                "stiffnesses_float": [
+                  1.0,
+                  6.0
+                ]
+              },
+              "world_b": {
+                "bias": "-1/5",
+                "bias_float": -0.2,
+                "gain": "18014398509481984/6564386553634415",
+                "gain_float": 2.7442622950819673,
+                "stiffnesses": [
+                  "6",
+                  "6"
+                ],
+                "stiffnesses_float": [
+                  6.0,
+                  6.0
+                ]
+              }
+            }
+          },
+          "exact_max_dual_bound": null,
+          "exact_max_dual_bound_float": null,
+          "exact_task_gap": "5",
+          "exact_task_gap_float": 5.0,
+          "reason": "Exact Fraction verification confirmed Stage 2 dual-world collision witness",
+          "status": "COLLISION"
+        },
+        "status": "COLLISION",
+        "t_slices_beta_pruned": 0,
+        "t_slices_total": 10
+      },
+      "tier0_dual_anchor": {
+        "analytic_verdict": "NOT_APPLICABLE",
+        "delta_y": "29/10",
+        "formula_id": "AP-T-03_DUAL_ANCHOR_GAIN_BOUND",
+        "gain_interval": [
+          "27/10",
+          "31/10"
+        ],
+        "gain_interval_width": "2/5",
+        "max_action_force": "6",
+        "notes": "Dual-anchor bounds gain to [27/10, 31/10] (width=2/5); deferring task certification |k_1 - k_1'| <= 2*tau to sequential set inversion.",
+        "p_sat_min": "1",
+        "reason": "GAIN_BOUNDED_BY_DUAL_ANCHOR"
+      },
+      "tier0_inconsistent_check": {
+        "analytic_verdict": "INCONSISTENT",
+        "delta_y": "0",
+        "formula_id": "AP-T-03_DUAL_ANCHOR_INCONSISTENT",
+        "gain_interval": null,
+        "gain_interval_width": null,
+        "max_action_force": "6",
+        "notes": "Dual-anchor gain bounds empty: low=1 > high=1/5 for delta_y=0, 2*delta=1/5, S=1.",
+        "p_sat_min": "1",
+        "reason": "INCONSISTENT_DUAL_ANCHOR_GAIN_INTERVAL"
+      }
+    }
+  },
+  "schema_version": "1.0.0",
+  "seed": 20260403,
+  "solver_versions": {
+    "inversion": "LESSON-AP-02 outer-t splitting + exact beta coupling",
+    "lp_backend": "scipy.optimize.linprog(method='highs')",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "tier0": "pure_stdlib_fractions.Fraction (AP-T-03 Stage 2)",
+    "verifier": "pure_stdlib_fractions.Fraction"
+  },
+  "timestamp_utc": "2026-12-06T03:00:04.267584+00:00"
+}
