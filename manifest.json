@@ -1,0 +1,690 @@
+{
+  "schema_version": "g13-handoff/2",
+  "project_id": "68-active-perception-cert",
+  "manuscript_id": "NOT_ASSIGNED",
+  "mode": "GITHUB_HANDOFF",
+  "repository": "https://github.com/phr-devil/68.git",
+  "source_commit": "2149b396012dc95d8c3569c9ed7cb1a370ecfbe6",
+  "source_tag": "v2.0-final",
+  "delivery_id": "ap-v2.0-g13-handoff-20261206",
+  "scope": {
+    "goal": "Self-contained engineering implementation, pure-stdlib Fraction verification, and independent 2D continuum FEM benchmarking for Embodied Active Perception Certification Algorithms (AP-A / AP-v2.0).",
+    "included_claims": [
+      "CLM-01",
+      "CLM-02",
+      "CLM-03",
+      "CLM-04",
+      "CLM-05",
+      "CLM-06"
+    ],
+    "included_experiments": [
+      "exp01",
+      "exp02",
+      "exp03",
+      "exp04",
+      "exp05",
+      "exp06",
+      "exp07",
+      "exp08",
+      "exp09",
+      "exp10",
+      "exp11",
+      "exp12",
+      "exp13"
+    ],
+    "included_modules": [
+      "active_perception_cert/src/models/",
+      "active_perception_cert/src/solvers/",
+      "active_perception_cert/src/verify/"
+    ],
+    "exclusions": [
+      "No physical hardware or real-robot sensor experiments",
+      "No time-varying / jump calibration drift within an episode",
+      "No dense simultaneous multi-taxel saturation subgraph solver for large N"
+    ]
+  },
+  "documents": {
+    "readme": "README.md",
+    "agents": "AGENTS.md",
+    "theory": "active_perception_cert/handoff/02_THEORY_COMPENDIUM.md",
+    "algorithm": "ALGORITHM.md",
+    "results": "active_perception_cert/handoff/03_EXPERIMENTS_EVIDENCE.md",
+    "reproduction": "REPRODUCE.md",
+    "handoff": "HANDOFF.md"
+  },
+  "required_artifacts": [
+    {
+      "path": ".gitignore",
+      "role": "project_config",
+      "status": "AVAILABLE",
+      "bytes": 107,
+      "sha256": "bc6f4451922696bf16987b426000f6ae6ddf47fd9fc94da86db1a5e703851e7e"
+    },
+    {
+      "path": "ALGORITHM.md",
+      "role": "algorithm",
+      "status": "AVAILABLE",
+      "bytes": 4206,
+      "sha256": "66c8545119ec9ba234d71d0bc068421c7c475c3dd98440568ee3cf99c947c365"
+    },
+    {
+      "path": "HANDOFF.md",
+      "role": "handoff",
+      "status": "AVAILABLE",
+      "bytes": 2213,
+      "sha256": "c0a56590241d11c1eb3a9b2c3f6525f64302485688c8a721fc4d2f5c136b5ceb"
+    },
+    {
+      "path": "README.md",
+      "role": "readme",
+      "status": "AVAILABLE",
+      "bytes": 4434,
+      "sha256": "84723eec2cd9302efadebda014db277406e74d6052804b0976caadd9d365245b"
+    },
+    {
+      "path": "REPRODUCE.md",
+      "role": "reproduction",
+      "status": "AVAILABLE",
+      "bytes": 1682,
+      "sha256": "8f1e1e72f16bcdaeeb4bd69ffb72c773bb3e184b043a3b6c98b166a80acb2702"
+    },
+    {
+      "path": "active_perception_cert/FREEZE_MANIFEST_v1.0.md",
+      "role": "governance_record",
+      "status": "AVAILABLE",
+      "bytes": 5321,
+      "sha256": "48e8b65e13cbe241db34098f646ce648ee0fb0da996f25b9f6b0f2406bec1a86"
+    },
+    {
+      "path": "active_perception_cert/FREEZE_MANIFEST_v2.0.md",
+      "role": "governance_record",
+      "status": "AVAILABLE",
+      "bytes": 3848,
+      "sha256": "722464c0a6e0425903ac34bb5295544545b644f25da3cbe69c714f6c64a738fd"
+    },
+    {
+      "path": "active_perception_cert/LESSONS.md",
+      "role": "governance_record",
+      "status": "AVAILABLE",
+      "bytes": 15316,
+      "sha256": "280ed34c32d4c71bfe7e7c3042406f74821be81cdabe0e24727a449d596cebfe"
+    },
+    {
+      "path": "active_perception_cert/README.md",
+      "role": "project_config",
+      "status": "AVAILABLE",
+      "bytes": 3469,
+      "sha256": "01b48183240d63c3d593a94a6d040767293da7ff0073e7648e87e31654170f46"
+    },
+    {
+      "path": "active_perception_cert/handoff/01_PAPER_WRITING_BRIEF.md",
+      "role": "handoff",
+      "status": "AVAILABLE",
+      "bytes": 5405,
+      "sha256": "5c0336cc6a8e6ad80236bf10541b3dcaa90c136eb20b2b61f9b6752d8ee29b23"
+    },
+    {
+      "path": "active_perception_cert/handoff/02_THEORY_COMPENDIUM.md",
+      "role": "theory",
+      "status": "AVAILABLE",
+      "bytes": 26414,
+      "sha256": "6a38ae44ce59cd3230f1dcec704fef304a86a0391445c3544da3426534625a36"
+    },
+    {
+      "path": "active_perception_cert/handoff/03_EXPERIMENTS_EVIDENCE.md",
+      "role": "results",
+      "status": "AVAILABLE",
+      "bytes": 9121,
+      "sha256": "2e85ec945c40e4a5756cb20368e7c4df73f4f54ef8b44141f233bd2a7e594c79"
+    },
+    {
+      "path": "active_perception_cert/manifests/SHA256SUMS.json",
+      "role": "integrity_manifest",
+      "status": "AVAILABLE",
+      "bytes": 9647,
+      "sha256": "21b489e18f1170e6dbe7d862a621035a2891d112756f0c34ce7db3cf51e8f82e"
+    },
+    {
+      "path": "active_perception_cert/pyproject.toml",
+      "role": "project_config",
+      "status": "AVAILABLE",
+      "bytes": 424,
+      "sha256": "73adf606782345823f6cce98454476d64010b257fd6b4d7615aa5adb2221a9b5"
+    },
+    {
+      "path": "active_perception_cert/runs/exp01_2taxel_analytic_bench.py",
+      "role": "experiment_script",
+      "status": "AVAILABLE",
+      "bytes": 12558,
+      "sha256": "c4f1789f4cb3a0881dcde20182c1b7338f3610410e336e36d61d54f8afc6a940"
+    },
+    {
+      "path": "active_perception_cert/runs/exp01_2taxel_analytic_bench/receipt.json",
+      "role": "run_receipt",
+      "status": "AVAILABLE",
+      "bytes": 9238,
+      "sha256": "0ef84a63f902190ec8c1899aa4a96325e3f62a4e438c0afa37410c0f087e46bd"
+    },
+    {
+      "path": "active_perception_cert/runs/exp02_tier0_exact_alignment.py",
+      "role": "experiment_script",
+      "status": "AVAILABLE",
+      "bytes": 15912,
+      "sha256": "f582ab05813fe685cc8c8193a1602aa2d39f0d022e8b983bba5e439aef5f41eb"
+    },
+    {
+      "path": "active_perception_cert/runs/exp02_tier0_exact_alignment/receipt.json",
+      "role": "run_receipt",
+      "status": "AVAILABLE",
+      "bytes": 20208,
+      "sha256": "6e0d6098f3715200a8bcccda84c9a1ffc77b85ff052208afc37c5890850a20ea"
+    },
+    {
+      "path": "active_perception_cert/runs/exp03_stage2_drift_and_sat_break.py",
+      "role": "experiment_script",
+      "status": "AVAILABLE",
+      "bytes": 15594,
+      "sha256": "7d399162afeb380dbe384e13853887b5203badbddfe335ad49e4aca3ea488912"
+    },
+    {
+      "path": "active_perception_cert/runs/exp03_stage2_drift_and_sat_break/receipt.json",
+      "role": "run_receipt",
+      "status": "AVAILABLE",
+      "bytes": 15083,
+      "sha256": "33810c1e1dba9b4bf3a0c4cff8d18c34232ba3e79d918c4a6d3149322f62aacc"
+    },
+    {
+      "path": "active_perception_cert/runs/exp04_drift_ceg_explorer.py",
+      "role": "experiment_script",
+      "status": "AVAILABLE",
+      "bytes": 11917,
+      "sha256": "7f4ebd5b6a44184adddca9e2b596dcc77c8ebd59530ca0cf50499fa985ad4bda"
+    },
+    {
+      "path": "active_perception_cert/runs/exp04_drift_ceg_explorer/receipt.json",
+      "role": "run_receipt",
+      "status": "AVAILABLE",
+      "bytes": 12850,
+      "sha256": "16f24aaf77150861cc8e660748f1b793ebe571169292ce52fac886966d5ded1a"
+    },
+    {
+      "path": "active_perception_cert/runs/exp05_reparam_milp_bench.py",
+      "role": "experiment_script",
+      "status": "AVAILABLE",
+      "bytes": 14507,
+      "sha256": "42eb39952a155674f42dfaffe4b18420d495bef6140f559d01da98896a004d67"
+    },
+    {
+      "path": "active_perception_cert/runs/exp05_reparam_milp_bench/receipt.json",
+      "role": "run_receipt",
+      "status": "AVAILABLE",
+      "bytes": 7188,
+      "sha256": "c851b3aaa7a36fc81de2324e1180977ac52352237c42fba0e29e3b56933b2764"
+    },
+    {
+      "path": "active_perception_cert/runs/exp06_fem_stress_test.py",
+      "role": "experiment_script",
+      "status": "AVAILABLE",
+      "bytes": 19796,
+      "sha256": "7505064ea84a0da5fead1efbf363e50d1063bf0976fc2a9a7da22740b8e90ef4"
+    },
+    {
+      "path": "active_perception_cert/runs/exp06_fem_stress_test/receipt.json",
+      "role": "run_receipt",
+      "status": "AVAILABLE",
+      "bytes": 12353,
+      "sha256": "4cd31e5a6bfb3db1b603a83e9513de4c5f42690f7fbed459eab372d51e2a0734"
+    },
+    {
+      "path": "active_perception_cert/runs/exp07_force_dependent_fem_envelope.py",
+      "role": "experiment_script",
+      "status": "AVAILABLE",
+      "bytes": 15873,
+      "sha256": "a5cdcc9e1de59e3fc82ff9f205f512d1ea4117fd6ed00411ad9b79e14211919b"
+    },
+    {
+      "path": "active_perception_cert/runs/exp07_force_dependent_fem_envelope/receipt.json",
+      "role": "run_receipt",
+      "status": "AVAILABLE",
+      "bytes": 10232,
+      "sha256": "55145472852dd47f7c6aed5d2bebcc4b5e686743a1f33c80211bd724bc3195bf"
+    },
+    {
+      "path": "active_perception_cert/runs/exp08_strong_baselines_comparison.py",
+      "role": "experiment_script",
+      "status": "AVAILABLE",
+      "bytes": 16845,
+      "sha256": "028f4452e180802e935ba3618536961f12234d4a8b05c2cba6b87478a828719e"
+    },
+    {
+      "path": "active_perception_cert/runs/exp08_strong_baselines_comparison/receipt.json",
+      "role": "run_receipt",
+      "status": "AVAILABLE",
+      "bytes": 4586,
+      "sha256": "c9664d63d1ce85b9e2636bd37081181e54cb920d7a8a98f50bfbf3c9588a6efe"
+    },
+    {
+      "path": "active_perception_cert/runs/exp09_phase_map_and_ablation.py",
+      "role": "experiment_script",
+      "status": "AVAILABLE",
+      "bytes": 19639,
+      "sha256": "d68d56dcd5bd648cd21752f641cddda8eb3ca19fbdd1ab74309fc3aab918ee29"
+    },
+    {
+      "path": "active_perception_cert/runs/exp09_phase_map_and_ablation/ablation_summary.csv",
+      "role": "dataset_csv",
+      "status": "AVAILABLE",
+      "bytes": 1504,
+      "sha256": "89a9dce0f0f8952654d764d8a630d9e6a64c14af07ac0f737cd0775f6feba2c7"
+    },
+    {
+      "path": "active_perception_cert/runs/exp09_phase_map_and_ablation/phase_map_c_vs_Fmax.csv",
+      "role": "dataset_csv",
+      "status": "AVAILABLE",
+      "bytes": 6162,
+      "sha256": "6b167a612ff1e6cc929312ac59e5d87990f9305587e3659f54827eb1419666c5"
+    },
+    {
+      "path": "active_perception_cert/runs/exp09_phase_map_and_ablation/receipt.json",
+      "role": "run_receipt",
+      "status": "AVAILABLE",
+      "bytes": 6235,
+      "sha256": "8ed2c095a16e5e3ed68c91eaf6127e8c97b5e1edbf7cef3d1c076ac0d6c7f21d"
+    },
+    {
+      "path": "active_perception_cert/runs/exp10_cert_completeness_and_fair_wcd.py",
+      "role": "experiment_script",
+      "status": "AVAILABLE",
+      "bytes": 20673,
+      "sha256": "c9d0bc88ff4ab450964b033a6049fab805bab86214cc90f1ac295f61686bbf69"
+    },
+    {
+      "path": "active_perception_cert/runs/exp10_cert_completeness_and_fair_wcd/receipt.json",
+      "role": "run_receipt",
+      "status": "AVAILABLE",
+      "bytes": 5189,
+      "sha256": "5ec3c506e54548c843a321ae17f9aa565fdab14a19b5bbbafc323720222d5db5"
+    },
+    {
+      "path": "active_perception_cert/runs/exp11_independent_fem_holdout.py",
+      "role": "experiment_script",
+      "status": "AVAILABLE",
+      "bytes": 16410,
+      "sha256": "d7c3245ea69253fab24df74b79be0c4e37a8f9e84fe550b409bf9ac032e833c3"
+    },
+    {
+      "path": "active_perception_cert/runs/exp11_independent_fem_holdout/receipt.json",
+      "role": "run_receipt",
+      "status": "AVAILABLE",
+      "bytes": 2834,
+      "sha256": "2408fb1fcfd76099042bce24b3233b3cb145ff8889b696e3a8261804e6068f0b"
+    },
+    {
+      "path": "active_perception_cert/runs/exp12_pmin_codesign_pareto.py",
+      "role": "experiment_script",
+      "status": "AVAILABLE",
+      "bytes": 13505,
+      "sha256": "1d397cd011aa2c1dfbe3026776cc6fec1348062366fb007b8ee27dd05b96df51"
+    },
+    {
+      "path": "active_perception_cert/runs/exp12_pmin_codesign_pareto/pareto_c_S_energy.csv",
+      "role": "dataset_csv",
+      "status": "AVAILABLE",
+      "bytes": 3514,
+      "sha256": "bf2eade774e5a36dadca77ec31da98ffb423e0984e975599a4878330706709c8"
+    },
+    {
+      "path": "active_perception_cert/runs/exp12_pmin_codesign_pareto/receipt.json",
+      "role": "run_receipt",
+      "status": "AVAILABLE",
+      "bytes": 4396,
+      "sha256": "4bfabd378657a3654f1beac00ec65b570aa729de8c085174b18ec99c3d43a99f"
+    },
+    {
+      "path": "active_perception_cert/runs/exp13_high_dim_and_soft_sat.py",
+      "role": "experiment_script",
+      "status": "AVAILABLE",
+      "bytes": 11912,
+      "sha256": "a435242a068b0e1a158fd075858cca2459e6c001e597e74eb6f03b69c4f07df5"
+    },
+    {
+      "path": "active_perception_cert/runs/exp13_high_dim_and_soft_sat/receipt.json",
+      "role": "run_receipt",
+      "status": "AVAILABLE",
+      "bytes": 3338,
+      "sha256": "77415e617b969b68e520523d0b603d5469400dcf4a4c0d7a43279f2ddb88802d"
+    },
+    {
+      "path": "active_perception_cert/src/__init__.py",
+      "role": "source_code",
+      "status": "AVAILABLE",
+      "bytes": 59,
+      "sha256": "5be0a06e996877eec6bf7ad70d3064f95f27ff709a41bd43d9ef5b709ef73a81"
+    },
+    {
+      "path": "active_perception_cert/src/models/__init__.py",
+      "role": "source_code",
+      "status": "AVAILABLE",
+      "bytes": 1041,
+      "sha256": "13715a5beb81ff759517e92090d213d525c706d1d9039f8250b9de6986736958"
+    },
+    {
+      "path": "active_perception_cert/src/models/drift_array.py",
+      "role": "source_code",
+      "status": "AVAILABLE",
+      "bytes": 11109,
+      "sha256": "79bdef6419969c48646fb9616af1357742b748084cd113b343b90481378a828e"
+    },
+    {
+      "path": "active_perception_cert/src/models/fem_continuum.py",
+      "role": "source_code",
+      "status": "AVAILABLE",
+      "bytes": 14264,
+      "sha256": "f41b463ff5477448779db861c9d06ad46fb17877c7b8236054a4ce4c320656c7"
+    },
+    {
+      "path": "active_perception_cert/src/models/operators.py",
+      "role": "source_code",
+      "status": "AVAILABLE",
+      "bytes": 7464,
+      "sha256": "7e7b1150835be8ce8d36c07f9cf320ada771345b140a41dd97cf3d2cc3dba3ab"
+    },
+    {
+      "path": "active_perception_cert/src/models/taxel2_press.py",
+      "role": "source_code",
+      "status": "AVAILABLE",
+      "bytes": 11678,
+      "sha256": "9954c902093f172099052f3e41d6326b53f87f554df43cfb2f8ca53da591ad53"
+    },
+    {
+      "path": "active_perception_cert/src/solvers/__init__.py",
+      "role": "source_code",
+      "status": "AVAILABLE",
+      "bytes": 1782,
+      "sha256": "367147f60af7cc2ca07e6371173f9989f457669da902290411a8fe941e270619"
+    },
+    {
+      "path": "active_perception_cert/src/solvers/baselines_drift.py",
+      "role": "source_code",
+      "status": "AVAILABLE",
+      "bytes": 11493,
+      "sha256": "177f148afbabc49cfaeaf4a581aaea5996264cb849a3dbfb9469e085f44644b1"
+    },
+    {
+      "path": "active_perception_cert/src/solvers/ceg_drift_explorer.py",
+      "role": "source_code",
+      "status": "AVAILABLE",
+      "bytes": 11469,
+      "sha256": "ea91a8dc1dc98f59b25a06f41239ede5d59fc1e0e7917da4710cea04f9749aa9"
+    },
+    {
+      "path": "active_perception_cert/src/solvers/ceg_explorer.py",
+      "role": "source_code",
+      "status": "AVAILABLE",
+      "bytes": 9082,
+      "sha256": "82e3a95f227f2a24f9c9e2b4def625f65ffbd4120e311b00dfd3558d0d500aa6"
+    },
+    {
+      "path": "active_perception_cert/src/solvers/reparam_drift_inversion.py",
+      "role": "source_code",
+      "status": "AVAILABLE",
+      "bytes": 20333,
+      "sha256": "db52fe559be083ede3a9aed6a19647cf955ae7e170ab3567b05bfc4722d1dcad"
+    },
+    {
+      "path": "active_perception_cert/src/solvers/seq_drift_inversion.py",
+      "role": "source_code",
+      "status": "AVAILABLE",
+      "bytes": 11987,
+      "sha256": "c3306a1583262df6293a3341f230c3935f4a7fcbdb4913931a1e1e7eb65872ab"
+    },
+    {
+      "path": "active_perception_cert/src/solvers/set_inversion.py",
+      "role": "source_code",
+      "status": "AVAILABLE",
+      "bytes": 15691,
+      "sha256": "823686d55e6bcb86bbcfb77314ed6c2fe22d82460489036ed4a1962217eecce6"
+    },
+    {
+      "path": "active_perception_cert/src/solvers/soft_sat_inversion.py",
+      "role": "source_code",
+      "status": "AVAILABLE",
+      "bytes": 10478,
+      "sha256": "ccbe47b36a4e27f43b3547ddb61a69ddf4936228b671ab29fb5915df01a2a091"
+    },
+    {
+      "path": "active_perception_cert/src/solvers/tier0_interface.py",
+      "role": "source_code",
+      "status": "AVAILABLE",
+      "bytes": 19066,
+      "sha256": "52a4790b6db8a9484806c68e9d90cb53883fd5a672f08a174b53ae08c6d4da44"
+    },
+    {
+      "path": "active_perception_cert/src/verify/__init__.py",
+      "role": "source_code",
+      "status": "AVAILABLE",
+      "bytes": 2282,
+      "sha256": "e52bd318018f31d0543b4cbffc01e00045efdb2390c0c149283af016e8a8e96c"
+    },
+    {
+      "path": "active_perception_cert/src/verify/certificates.py",
+      "role": "source_code",
+      "status": "AVAILABLE",
+      "bytes": 60538,
+      "sha256": "3f572153f8f166a5dafed60e54cf76a9c5081d1eae288c814953961d43582f84"
+    },
+    {
+      "path": "active_perception_cert/src/verify/integrity.py",
+      "role": "source_code",
+      "status": "AVAILABLE",
+      "bytes": 4469,
+      "sha256": "d4870a80c14e03d8a774b8984b05613c8141f328c93dfc7ae2ee0e139b4f8cca"
+    }
+  ],
+  "evidence_indexes": [
+    {
+      "claim_id": "CLM-01",
+      "claim": "Zero-False-Safety pure-stdlib Fraction verification aligns with closed-form Stage 1 bounds (AP-T-01/02) with zero deviation and rejects tampered certificates.",
+      "theorems": [
+        "AP-T-01",
+        "AP-T-02"
+      ],
+      "code_entries": [
+        "active_perception_cert/src/verify/certificates.py",
+        "active_perception_cert/src/solvers/tier0_interface.py"
+      ],
+      "runs": [
+        "active_perception_cert/runs/exp01_2taxel_analytic_bench/receipt.json",
+        "active_perception_cert/runs/exp02_tier0_exact_alignment/receipt.json"
+      ],
+      "figures_tables": [
+        "active_perception_cert/handoff/03_EXPERIMENTS_EVIDENCE.md#1-master-benchmark-index-exp01exp13"
+      ],
+      "assumption_scope": "Known calibration (g=1, b=0), hard clip [0, S], row-stochastic K(c), k1_abs metric.",
+      "counterexamples_negative_results": "Active No-Go when F_min > F2_sat (exp02 Case B: F in [10,12]); forged witnesses rejected as UNRESOLVED (exp01 Case 2a/2b).",
+      "audit_status": "VERIFIED_PASS"
+    },
+    {
+      "claim_id": "CLM-02",
+      "claim": "Under unknown static drift (g, b), linear-regime actions suffer scale-invariance Active No-Go (AP-T-03), whereas saturation break-in + mechanical coupling (coupled attenuator) certify SEPARATED in T<=2 steps even without a zero-force anchor.",
+      "theorems": [
+        "AP-T-03",
+        "AP-T-04",
+        "AP-T-05",
+        "AP-T-06-rev",
+        "AP-T-07-rev",
+        "AP-T-08-rev"
+      ],
+      "code_entries": [
+        "active_perception_cert/src/models/drift_array.py",
+        "active_perception_cert/src/solvers/seq_drift_inversion.py",
+        "active_perception_cert/src/solvers/ceg_drift_explorer.py"
+      ],
+      "runs": [
+        "active_perception_cert/runs/exp03_stage2_drift_and_sat_break/receipt.json",
+        "active_perception_cert/runs/exp04_drift_ceg_explorer/receipt.json",
+        "active_perception_cert/runs/exp09_phase_map_and_ablation/receipt.json"
+      ],
+      "figures_tables": [
+        "active_perception_cert/runs/exp09_phase_map_and_ablation/phase_map_c_vs_Fmax.csv"
+      ],
+      "assumption_scope": "Static (g, b) across T-step episode, bounded l_inf noise delta.",
+      "counterexamples_negative_results": "10/90 phase-map points at F_max=0.8 < P_sat_min=1 are ACTIVE_NO_GO; 7/90 boundary points at F_max in [1.0, 2.0] remain UNRESOLVED within T_max=4.",
+      "audit_status": "VERIFIED_PASS"
+    },
+    {
+      "claim_id": "CLM-03",
+      "claim": "q_i = g / k_i piecewise-linear MILP reparameterization eliminates outer-t grids, satisfies P0 completeness audits, and CEG+Reparam outperforms Random/BALD/WCD under shared-solver fair comparison.",
+      "theorems": [
+        "AP-T-07",
+        "AP-T-09"
+      ],
+      "code_entries": [
+        "active_perception_cert/src/solvers/reparam_drift_inversion.py",
+        "active_perception_cert/src/solvers/baselines_drift.py",
+        "active_perception_cert/src/verify/certificates.py"
+      ],
+      "runs": [
+        "active_perception_cert/runs/exp05_reparam_milp_bench/receipt.json",
+        "active_perception_cert/runs/exp08_strong_baselines_comparison/receipt.json",
+        "active_perception_cert/runs/exp10_cert_completeness_and_fair_wcd/receipt.json"
+      ],
+      "figures_tables": [
+        "active_perception_cert/runs/exp09_phase_map_and_ablation/ablation_summary.csv",
+        "active_perception_cert/handoff/03_EXPERIMENTS_EVIDENCE.md#3-strong-baselines--fair-wcd-attribution-exp08--exp10"
+      ],
+      "assumption_scope": "Hard saturation [0, S]; exact Fraction dual verification over all unpruned saturation modes.",
+      "counterexamples_negative_results": "Premature over-tight Dinkelbach proposals & missing-mode certificates strictly rejected as UNRESOLVED (exp10).",
+      "audit_status": "VERIFIED_PASS"
+    },
+    {
+      "claim_id": "CLM-04",
+      "claim": "Per-channel force-dependent linear mismatch envelopes rho_i(p_t) restore 100% empirical coverage on 60 unseen 2D scikit-fem inclusions (95% Clopper-Pearson LCB = 95.13%) while remaining 13.10x tighter than global constant inflation on Mechanism 2.",
+      "theorems": [
+        "AP-T-10-rev",
+        "Corollary AP-T-10.1"
+      ],
+      "code_entries": [
+        "active_perception_cert/src/models/fem_continuum.py",
+        "active_perception_cert/src/verify/certificates.py"
+      ],
+      "runs": [
+        "active_perception_cert/runs/exp06_fem_stress_test/receipt.json",
+        "active_perception_cert/runs/exp07_force_dependent_fem_envelope/receipt.json",
+        "active_perception_cert/runs/exp11_independent_fem_holdout/receipt.json"
+      ],
+      "figures_tables": [
+        "active_perception_cert/handoff/03_EXPERIMENTS_EVIDENCE.md#5-independent-3-split-2d-fem-hold-out--ood-exp11_independent_fem_holdout"
+      ],
+      "assumption_scope": "2D plane-stress linear-elasticity slab; envelope calibrated on 20 independent Fit specimens.",
+      "counterexamples_negative_results": "Uninflated nominal model fails on 2D FEM (33.3% coverage, 7/12 empty in exp06); 20 extreme OOD specimens drop to 40.0% coverage with 7/20 empty abstentions (exp11).",
+      "audit_status": "VERIFIED_PASS"
+    },
+    {
+      "claim_id": "CLM-05",
+      "claim": "Under nonzero preload p_min > 0, uncoupled arrays (c=0) suffer exact structural collisions (AP-T-11 Case H1), whereas coupling c*>0 breaks degeneracy and forms a (c, S, pi) co-design Pareto front.",
+      "theorems": [
+        "AP-T-11",
+        "AP-T-12"
+      ],
+      "code_entries": [
+        "active_perception_cert/runs/exp12_pmin_codesign_pareto.py"
+      ],
+      "runs": [
+        "active_perception_cert/runs/exp12_pmin_codesign_pareto/receipt.json"
+      ],
+      "figures_tables": [
+        "active_perception_cert/runs/exp12_pmin_codesign_pareto/pareto_c_S_energy.csv"
+      ],
+      "assumption_scope": "Uniform preload p_{t,i} >= p_min > 0, delta=1/50, 60 (c, S) designs.",
+      "counterexamples_negative_results": "8/60 (c, S) designs fail to reach SEPARATED within T=4 budget.",
+      "audit_status": "VERIFIED_PASS"
+    },
+    {
+      "claim_id": "CLM-06",
+      "claim": "Banded sparse arrays (w=1) scale to N=8, 16, 32 in <50ms under localized probing, and smooth soft_rational saturation breaks (k, g) scaling symmetry via variable-load pressing.",
+      "theorems": [
+        "AP-T-13"
+      ],
+      "code_entries": [
+        "active_perception_cert/src/solvers/soft_sat_inversion.py",
+        "active_perception_cert/runs/exp13_high_dim_and_soft_sat.py"
+      ],
+      "runs": [
+        "active_perception_cert/runs/exp13_high_dim_and_soft_sat/receipt.json"
+      ],
+      "figures_tables": [
+        "active_perception_cert/handoff/03_EXPERIMENTS_EVIDENCE.md#62-exp13-high-dimensional-banded-scaling-w1-c18--soft_rational"
+      ],
+      "assumption_scope": "w=1 banded coupling with localized probing; soft_rational with delta=1/100.",
+      "counterexamples_negative_results": "Low-force soft_rational (p_max=1/5) remains COLLISION (w=2.2225); dense simultaneous saturation across all N channels incurs exponential mode growth.",
+      "audit_status": "VERIFIED_PASS"
+    }
+  ],
+  "external_dependencies": {
+    "python": "3.12.10",
+    "os_tested": "Windows-11-10.0.26300-SP0",
+    "packages": [
+      {
+        "name": "scipy",
+        "version": "1.18.1",
+        "purpose": "HiGHS LP/MILP proposal backend & Clopper-Pearson beta quantile"
+      },
+      {
+        "name": "numpy",
+        "version": "2.5.4",
+        "purpose": "Array assembly for LP/MILP & FEM"
+      },
+      {
+        "name": "scikit-fem",
+        "version": "12.0.2",
+        "purpose": "Independent 2D plane-stress FEM continuum oracle (exp06-exp11)"
+      }
+    ],
+    "verifier_dependencies": "Python standard library only (fractions.Fraction, ast, hashlib, json)"
+  },
+  "known_gaps": [
+    {
+      "gap_id": "GAP-01",
+      "description": "Dense simultaneous multi-taxel saturation across large N causes exponential saturation-mode growth without subgraph decomposition.",
+      "affected_scope": "N >= 8 dense-load regimes (exp13)",
+      "severity": "MEDIUM",
+      "resolution_condition": "Implement connected-component / graph-coloring mode decomposition in reparam_drift_inversion.py."
+    },
+    {
+      "gap_id": "GAP-02",
+      "description": "No physical hardware or real tactile sensor experiments have been performed.",
+      "affected_scope": "All claims (exp01-exp13 are exact-rational or 2D scikit-fem simulations)",
+      "severity": "HIGH",
+      "resolution_condition": "Calibrate rho_i(p_t) on physical tactile array hardware under controlled drift and run closed-loop validation."
+    },
+    {
+      "gap_id": "GAP-03",
+      "description": "Static calibration drift (g, b) assumed constant within each T-step episode.",
+      "affected_scope": "Stage 2-7 solvers (AP-T-03 to AP-T-13)",
+      "severity": "MEDIUM",
+      "resolution_condition": "Extend constraints to bounded-rate time-varying drift |g_t - g_{t-1}| <= Delta_g."
+    },
+    {
+      "gap_id": "GAP-04",
+      "description": "Out-of-distribution (OOD) extreme FEM inclusions exceed fit-calibrated rho_i(p_t), yielding 40.0% coverage and 7/20 empty abstentions.",
+      "affected_scope": "exp11 OOD challenge split",
+      "severity": "MEDIUM",
+      "resolution_condition": "Online residual-triggered envelope widening or OOD detector before certification."
+    }
+  ],
+  "validation": {
+    "local": {
+      "status": "PASS",
+      "details": "43-file SHA256SUMS.json verified (0 missing, 0 mismatches); secret & local-path scan clean (0 hits); exp01-exp13 all GATE=PASS."
+    },
+    "remote": {
+      "status": "NOT_RUN",
+      "details": "Remote push to origin/main executed after this manifest snapshot is committed; verify post-push via git ls-remote origin."
+    },
+    "cold_read": {
+      "status": "NOT_RUN",
+      "details": "Cold-read verification by an independent zero-context reader has not been executed yet."
+    }
+  }
+}
