@@ -1,0 +1,4 @@
+num_t_slices,num_z_pieces,num_tangents,low_force_width,low_force_status,low_force_calls,var_load_width,var_load_status,var_load_calls,true_active_gain_ratio
+6,1,4,2.222468,AMBIGUOUS_NOW,18,2.585911,AMBIGUOUS_NOW,10,0.859
+12,3,4,2.222468,AMBIGUOUS_NOW,36,1.140205,AMBIGUOUS_NOW,344,1.949
+16,5,4,2.222468,AMBIGUOUS_NOW,48,0.72408,POSTERIOR_CERTIFIED,2032,3.069

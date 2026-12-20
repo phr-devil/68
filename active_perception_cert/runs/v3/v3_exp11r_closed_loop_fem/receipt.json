@@ -1,0 +1,115 @@
+{
+  "elapsed_seconds": 7.846088,
+  "exp_id": "v3_exp11r_closed_loop_fem",
+  "gate_checks": [
+    {
+      "check": "holdout_60_closed_loop_ceg_certified_and_safe",
+      "detail": "Hold-Out (60): CL-CEG cov=60/60 (95%LCB=95.13%), CERT=57/60 (95.0% vs Fixed 31.7%), FalseCertRate=0.0 (95%UCB=5.12%), mean_w=0.7226, steps=3.033",
+      "passed": true
+    },
+    {
+      "check": "ood_20_false_cert_and_unintercepted_reported",
+      "detail": "OOD (20): CL-CEG cov=8/20, empty=2/20, unintercepted_miss=10/20, CERT=16/20, FalseCert=2/16 (95%UCB=34.38%)",
+      "passed": true
+    }
+  ],
+  "gate_status": "PASS",
+  "inputs": {
+    "fitted_env": {
+      "gamma0": "0",
+      "gamma1_cross": "31/1000",
+      "gamma1_diag": "1/1000",
+      "mode": "per_channel"
+    },
+    "split_sizes": {
+      "fit": 20,
+      "holdout": 60,
+      "ood": 20
+    }
+  },
+  "lp_calls": 3732,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python_version": "3.12.10",
+  "results": {
+    "holdout_60": {
+      "closed_loop_ceg": {
+        "coverage_95_lcb": 0.9513,
+        "coverage_rate": 1.0,
+        "covered": 60,
+        "empty_inconsistent": 0,
+        "false_cert_95_ucb": 0.0512,
+        "false_cert_count": 0,
+        "false_cert_rate": 0.0,
+        "mean_steps": 3.033,
+        "mean_width": 0.7226,
+        "n": 60,
+        "ood_unintercepted_miss": 0,
+        "p_miss_given_certified": 0.0,
+        "posterior_certified": 57,
+        "posterior_certified_rate": 0.95,
+        "total_calls": 2062
+      },
+      "fixed_action_baseline": {
+        "coverage_95_lcb": 0.9513,
+        "coverage_rate": 1.0,
+        "covered": 60,
+        "empty_inconsistent": 0,
+        "false_cert_95_ucb": 0.1459,
+        "false_cert_count": 0,
+        "false_cert_rate": 0.0,
+        "mean_steps": 4,
+        "mean_width": 1.06509,
+        "n": 60,
+        "ood_unintercepted_miss": 0,
+        "p_miss_given_certified": 0.0,
+        "posterior_certified": 19,
+        "posterior_certified_rate": 0.3167,
+        "total_calls": null
+      }
+    },
+    "ood_20": {
+      "closed_loop_ceg": {
+        "coverage_95_lcb": 0.2171,
+        "coverage_rate": 0.4,
+        "covered": 8,
+        "empty_inconsistent": 2,
+        "false_cert_95_ucb": 0.3438,
+        "false_cert_count": 2,
+        "false_cert_rate": 0.125,
+        "mean_steps": 2.95,
+        "mean_width": 0.58405,
+        "n": 20,
+        "ood_unintercepted_miss": 10,
+        "p_miss_given_certified": 0.625,
+        "posterior_certified": 16,
+        "posterior_certified_rate": 0.8,
+        "total_calls": 653
+      },
+      "fixed_action_baseline": {
+        "coverage_95_lcb": 0.2171,
+        "coverage_rate": 0.4,
+        "covered": 8,
+        "empty_inconsistent": 7,
+        "false_cert_95_ucb": 1.0,
+        "false_cert_count": 4,
+        "false_cert_rate": 1.0,
+        "mean_steps": 4,
+        "mean_width": 1.32473,
+        "n": 20,
+        "ood_unintercepted_miss": 5,
+        "p_miss_given_certified": 1.0,
+        "posterior_certified": 4,
+        "posterior_certified_rate": 0.2,
+        "total_calls": null
+      }
+    }
+  },
+  "schema_version": "1.0.0",
+  "seed": 20260416,
+  "solver_versions": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "skfem": "12.0.2"
+  },
+  "timestamp_utc": "2026-12-20T13:00:45.724450+00:00"
+}

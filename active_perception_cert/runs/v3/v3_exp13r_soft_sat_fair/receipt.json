@@ -1,0 +1,82 @@
+{
+  "elapsed_seconds": 3.357581,
+  "exp_id": "v3_exp13r_soft_sat_fair",
+  "gate_checks": [
+    {
+      "check": "equal_precision_var_load_beats_low_force_at_converged_tier",
+      "detail": "Tier (6,1): low=2.222468 vs var=2.585911 (0.859x); Tier (12,3): low=2.222468 vs var=1.140205 (1.949x); Tier (16,5): low=2.222468 vs var=0.72408 (3.069x, POSTERIOR_CERTIFIED); relax_bonus(var)=3.57x, relax_bonus(low)=1.00x",
+      "passed": true
+    }
+  ],
+  "gate_status": "PASS",
+  "inputs": {
+    "delta_noise": "1/100",
+    "tiers": [
+      [
+        6,
+        1
+      ],
+      [
+        12,
+        3
+      ],
+      [
+        16,
+        5
+      ]
+    ]
+  },
+  "lp_calls": 2488,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python_version": "3.12.10",
+  "results": {
+    "csv_path": "runs/v3/v3_exp13r_soft_sat_fair/exp13r_fair_precision.csv",
+    "relaxation_bonus_low_6_1_to_16_5": 1.0,
+    "relaxation_bonus_var_6_1_to_16_5": 3.571,
+    "tiers": [
+      {
+        "low_force_calls": 18,
+        "low_force_status": "AMBIGUOUS_NOW",
+        "low_force_width": 2.222468,
+        "num_t_slices": 6,
+        "num_tangents": 4,
+        "num_z_pieces": 1,
+        "true_active_gain_ratio": 0.859,
+        "var_load_calls": 10,
+        "var_load_status": "AMBIGUOUS_NOW",
+        "var_load_width": 2.585911
+      },
+      {
+        "low_force_calls": 36,
+        "low_force_status": "AMBIGUOUS_NOW",
+        "low_force_width": 2.222468,
+        "num_t_slices": 12,
+        "num_tangents": 4,
+        "num_z_pieces": 3,
+        "true_active_gain_ratio": 1.949,
+        "var_load_calls": 344,
+        "var_load_status": "AMBIGUOUS_NOW",
+        "var_load_width": 1.140205
+      },
+      {
+        "low_force_calls": 48,
+        "low_force_status": "AMBIGUOUS_NOW",
+        "low_force_width": 2.222468,
+        "num_t_slices": 16,
+        "num_tangents": 4,
+        "num_z_pieces": 5,
+        "true_active_gain_ratio": 3.069,
+        "var_load_calls": 2032,
+        "var_load_status": "POSTERIOR_CERTIFIED",
+        "var_load_width": 0.72408
+      }
+    ]
+  },
+  "schema_version": "1.0.0",
+  "seed": 20260415,
+  "solver_versions": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1"
+  },
+  "timestamp_utc": "2026-12-20T13:00:36.216573+00:00"
+}

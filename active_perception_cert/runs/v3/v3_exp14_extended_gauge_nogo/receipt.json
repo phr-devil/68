@@ -1,0 +1,156 @@
+{
+  "elapsed_seconds": 0.170873,
+  "exp_id": "v3_exp14_extended_gauge_nogo",
+  "gate_checks": [
+    {
+      "check": "v3_t1_gauge_active_nogo_hard_and_soft",
+      "detail": "hard=ACTIVE_NO_GO (gap=2), soft_rational=ACTIVE_NO_GO (gap=2)",
+      "passed": true
+    },
+    {
+      "check": "s_ratio_scan_respects_theoretical_gauge_lb",
+      "detail": "S_ratio=1.0: emp_hw=0.10127 >= theo_lb=0.0 (POSTERIOR_CERTIFIED); S_ratio=1.25: emp_hw=0.49023 >= theo_lb=0.4 (POSTERIOR_CERTIFIED); S_ratio=1.5: emp_hw=0.74185 >= theo_lb=0.66667 (AMBIGUOUS_NOW); S_ratio=2.0: emp_hw=1.05639 >= theo_lb=1.0 (AMBIGUOUS_NOW); S_ratio=4.0: emp_hw=1.06015 >= theo_lb=1.0 (AMBIGUOUS_NOW); S_ratio=inf: emp_hw=1.5 >= theo_lb=1.5 (ACTIVE_NO_GO)",
+      "passed": true
+    }
+  ],
+  "gate_status": "PASS",
+  "inputs": {
+    "g_bounds": [
+      1,
+      2
+    ],
+    "k_bounds": [
+      1,
+      4
+    ],
+    "ratios": [
+      "1",
+      "5/4",
+      "3/2",
+      "2",
+      "4",
+      "None"
+    ]
+  },
+  "lp_calls": 48,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python_version": "3.12.10",
+  "results": {
+    "csv_path": "runs/v3/v3_exp14_extended_gauge_nogo/exp14_gauge_curve.csv",
+    "nogo_verification": {
+      "hard": {
+        "branches_checked": 0,
+        "branches_infeasible": 0,
+        "details": {
+          "lambda": "2",
+          "world_a": {
+            "bias": "0",
+            "gain": "1",
+            "s_sat": "2",
+            "stiffnesses": [
+              "2",
+              "2"
+            ]
+          },
+          "world_b": {
+            "bias": "0",
+            "gain": "2",
+            "s_sat": "1",
+            "stiffnesses": [
+              "4",
+              "4"
+            ]
+          }
+        },
+        "exact_task_gap": "2",
+        "k1_interval": null,
+        "k1_interval_float": null,
+        "k1_width_float": null,
+        "reason": "Exact Fraction verified V3-T1 extended gauge ACTIVE_NO_GO (sat_mode=hard, gap=2)",
+        "status": "ACTIVE_NO_GO"
+      },
+      "soft_rational": {
+        "branches_checked": 0,
+        "branches_infeasible": 0,
+        "details": {
+          "lambda": "2",
+          "world_a": {
+            "bias": "0",
+            "gain": "1",
+            "s_sat": "2",
+            "stiffnesses": [
+              "2",
+              "2"
+            ]
+          },
+          "world_b": {
+            "bias": "0",
+            "gain": "2",
+            "s_sat": "1",
+            "stiffnesses": [
+              "4",
+              "4"
+            ]
+          }
+        },
+        "exact_task_gap": "2",
+        "k1_interval": null,
+        "k1_interval_float": null,
+        "k1_width_float": null,
+        "reason": "Exact Fraction verified V3-T1 extended gauge ACTIVE_NO_GO (sat_mode=soft_rational, gap=2)",
+        "status": "ACTIVE_NO_GO"
+      }
+    },
+    "scan_curve": [
+      {
+        "S_max_over_S_min": "1.0",
+        "empirical_half_width": 0.10127,
+        "solver_calls": 8,
+        "status": "POSTERIOR_CERTIFIED",
+        "theoretical_gauge_lb": 0.0
+      },
+      {
+        "S_max_over_S_min": "1.25",
+        "empirical_half_width": 0.49023,
+        "solver_calls": 10,
+        "status": "POSTERIOR_CERTIFIED",
+        "theoretical_gauge_lb": 0.4
+      },
+      {
+        "S_max_over_S_min": "1.5",
+        "empirical_half_width": 0.74185,
+        "solver_calls": 10,
+        "status": "AMBIGUOUS_NOW",
+        "theoretical_gauge_lb": 0.66667
+      },
+      {
+        "S_max_over_S_min": "2.0",
+        "empirical_half_width": 1.05639,
+        "solver_calls": 10,
+        "status": "AMBIGUOUS_NOW",
+        "theoretical_gauge_lb": 1.0
+      },
+      {
+        "S_max_over_S_min": "4.0",
+        "empirical_half_width": 1.06015,
+        "solver_calls": 10,
+        "status": "AMBIGUOUS_NOW",
+        "theoretical_gauge_lb": 1.0
+      },
+      {
+        "S_max_over_S_min": "inf",
+        "empirical_half_width": 1.5,
+        "solver_calls": 0,
+        "status": "ACTIVE_NO_GO",
+        "theoretical_gauge_lb": 1.5
+      }
+    ]
+  },
+  "schema_version": "1.0.0",
+  "seed": 20260417,
+  "solver_versions": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1"
+  },
+  "timestamp_utc": "2026-12-20T13:01:39.549003+00:00"
+}

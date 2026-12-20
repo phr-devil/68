@@ -1,0 +1,113 @@
+{
+  "elapsed_seconds": 0.032997,
+  "exp_id": "v3_reg_p0_counterexamples",
+  "gate_checks": [
+    {
+      "check": "v3_verifier_isolation",
+      "detail": "AST audit confirmed src/v3/v3_verifier.py & semantics.py are pure stdlib",
+      "passed": true
+    },
+    {
+      "check": "p0_1_apt07_bcrit_3_over_4_zero_contraction",
+      "detail": "B_crit_new=3/4 (old=5/4), B=1 > B_crit_new; at y=2, (g=1, b=1) and (g=3, b=-1) both valid -> [1,3] zero contraction",
+      "passed": true
+    },
+    {
+      "check": "p0_2_apt02_noise_overflow_ambiguous_now",
+      "detail": "verdict=AMBIGUOUS_NOW, gap=21/20 > 1, |y_a(p1)-y_b(p1)|=315/3392 <= 2*delta=1/10 (x'=53/20 overflows k_sat=5/2)",
+      "passed": true
+    },
+    {
+      "check": "p0_3_apt11_c0_unique_solvability",
+      "detail": "modes=(('S', 'L', 'L', 'L'),) (unique across full prior), det_4x4=3/100, verdict=POSTERIOR_CERTIFIED, k1_interval=(Fraction(2, 1), Fraction(2, 1))",
+      "passed": true
+    }
+  ],
+  "gate_status": "PASS",
+  "inputs": {
+    "seed": 20260414
+  },
+  "lp_calls": 7,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python_version": "3.12.10",
+  "results": {
+    "apt02": {
+      "branches_checked": 0,
+      "branches_infeasible": 0,
+      "details": {
+        "world_a": {
+          "bias": "0",
+          "gain": "1",
+          "s_sat": "1",
+          "stiffnesses": [
+            "8/5",
+            "1"
+          ]
+        },
+        "world_b": {
+          "bias": "0",
+          "gain": "1",
+          "s_sat": "1",
+          "stiffnesses": [
+            "53/20",
+            "1"
+          ]
+        }
+      },
+      "exact_task_gap": "21/20",
+      "k1_interval": null,
+      "k1_interval_float": null,
+      "k1_width_float": null,
+      "reason": "Exact Fraction verification confirmed unknown-S dual-world collision witness",
+      "status": "AMBIGUOUS_NOW"
+    },
+    "apt07": {
+      "b_crit_new": "3/4",
+      "b_crit_old": "5/4",
+      "both_feasible_at_y2": true
+    },
+    "apt11": {
+      "det_4x4": "3/100",
+      "inversion": {
+        "elapsed_seconds": 0.027249,
+        "lp_calls": 7,
+        "milp_calls": 0,
+        "report": {
+          "branches_checked": 1,
+          "branches_infeasible": 0,
+          "details": {},
+          "exact_task_gap": "0",
+          "k1_interval": [
+            "2",
+            "2"
+          ],
+          "k1_interval_float": [
+            2.0,
+            2.0
+          ],
+          "k1_width_float": 0.0,
+          "reason": "Exact Fraction unknown-S dual proof: k1 in [2, 2] (width=0)",
+          "status": "POSTERIOR_CERTIFIED"
+        },
+        "status": "POSTERIOR_CERTIFIED",
+        "timed_out": false
+      },
+      "modes": [
+        [
+          "S",
+          "L",
+          "L",
+          "L"
+        ]
+      ]
+    }
+  },
+  "schema_version": "1.0.0",
+  "seed": 20260414,
+  "solver_versions": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "verifier": "v3 pure_stdlib Fraction"
+  },
+  "timestamp_utc": "2026-12-20T12:59:50.344840+00:00"
+}
