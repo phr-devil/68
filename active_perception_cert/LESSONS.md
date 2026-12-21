@@ -98,3 +98,15 @@ This log records negative results, `UNRESOLVED` boundary cases, solver-vs-theory
     - Under `w=1` banded tridiagonal coupling (`c=1/8`) and localized probing, `ceg_reparam_milp` scaled cleanly to `N=8` (`0.024s`, `w=0.1451`), `N=16` (`0.022s`, `w=0.1440`), and `N=32` (`0.046s`, `w=0.1398`) with `15` solver calls and `0` `UNRESOLVED`. (Honest boundary: dense simultaneous multi-taxel saturation across all `N` channels would grow `num_sat_modes` exponentially without subgraph decomposition.)
     - Under smooth `soft_rational` (`phi_S(z) = S*z/(S+z)`, no hard clip corner), exact-`Fraction` tangent+secant outer envelopes proved `COLLISION` (`w=2.2225`) in the low-force regime (`p_max=1/5`) vs `SEPARATED` (`w=0.7241`) under variable-load pressing (`p_0=(6,0), p_1=(1,0)`, `delta=1/100`).
 - **Root Cause & Action**: Stage 7 complete; all frozen benchmarks (`exp01`–`exp11`) remain intact.
+
+### 2026-12-21 / `v3_exp14_extended_gauge_nogo` (`S_max/S_min = inf` Bug Fix)
+- **Category**: `GATE_FAIL` (Audit Fix)
+- **Observation**: In Stage 8 `v3_exp14_extended_gauge_nogo.py`, the `S_max / S_min = inf` branch erroneously set `lam_cap = 4` (omitting `g_max / g_min = 2` from `Lambda = min(k_max/k_min, g_max/g_min)`), reporting `theo_lb = 1.5` and hardcoded `emp_half_w = 1.5` under `k in [1, 4], g in [1, 2]`.
+- **Root Cause & Action**: Fixed `lam_cap = min(4, 2) = 2` (`theo_lb = 1.0`) and replaced the hardcoded `1.5` with an exact `Fraction` `verify_unknown_s_gauge_nogo` check (`(2, 2, g=1, S=2)` vs `(4, 4, g=2, S=1)`, `gap = 2`, `emp_half_w = 1.0`, `ACTIVE_NO_GO`), explicitly logging `(k, g)` bounds in `exp14_gauge_curve.csv` and `receipt.json`.
+
+
+### [2026-12-21] `Stage 9` — `solve_unknown_s_inversion` Hard-Sat Scope & `E_mech` vs `sum(F_t)` Rank Reversal
+- **Observation**:
+  1. `solve_unknown_s_inversion` encodes piecewise-linear hard saturation `clip(z, 0, g*S) + b`; passing `soft_rational` observations into it triggers `MODEL_INCONSISTENT` or invalid interval bounds (seen during `exp17` Part B initial run), whereas `MinimaxDPPlanner` uses `forward_exact` and supports both `hard` and `soft_rational`.
+  2. In `exp22_mech_work_codesign`, replacing cumulative force proxy `sum(F_t)` with true quasistatic elastic work `E_mech = 0.5 * p^T A(x, c)^{-1} p` produced `36/63` rank-order differences across the `(c, S)` design grid, demonstrating that force sum is not monotone with elastic mechanical work under coupling `c`.
+- **Action**: Restricted `exp17` Part B (which relies on `solve_unknown_s_inversion`) to the `hard` saturation benchmark while retaining both `hard` and `soft_rational` in Part A `MinimaxDPPlanner`, and logged `36/63` rank reversals in `exp22`.

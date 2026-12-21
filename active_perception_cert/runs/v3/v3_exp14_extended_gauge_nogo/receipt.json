@@ -1,5 +1,5 @@
 {
-  "elapsed_seconds": 0.170873,
+  "elapsed_seconds": 0.162022,
   "exp_id": "v3_exp14_extended_gauge_nogo",
   "gate_checks": [
     {
@@ -9,7 +9,7 @@
     },
     {
       "check": "s_ratio_scan_respects_theoretical_gauge_lb",
-      "detail": "S_ratio=1.0: emp_hw=0.10127 >= theo_lb=0.0 (POSTERIOR_CERTIFIED); S_ratio=1.25: emp_hw=0.49023 >= theo_lb=0.4 (POSTERIOR_CERTIFIED); S_ratio=1.5: emp_hw=0.74185 >= theo_lb=0.66667 (AMBIGUOUS_NOW); S_ratio=2.0: emp_hw=1.05639 >= theo_lb=1.0 (AMBIGUOUS_NOW); S_ratio=4.0: emp_hw=1.06015 >= theo_lb=1.0 (AMBIGUOUS_NOW); S_ratio=inf: emp_hw=1.5 >= theo_lb=1.5 (ACTIVE_NO_GO)",
+      "detail": "S_ratio=1.0: emp_hw=0.10127 >= theo_lb=0.0 (POSTERIOR_CERTIFIED); S_ratio=1.25: emp_hw=0.49023 >= theo_lb=0.4 (POSTERIOR_CERTIFIED); S_ratio=1.5: emp_hw=0.74185 >= theo_lb=0.66667 (AMBIGUOUS_NOW); S_ratio=2.0: emp_hw=1.05639 >= theo_lb=1.0 (AMBIGUOUS_NOW); S_ratio=4.0: emp_hw=1.06015 >= theo_lb=1.0 (AMBIGUOUS_NOW); S_ratio=inf: emp_hw=1.0 >= theo_lb=1.0 (ACTIVE_NO_GO)",
       "passed": true
     }
   ],
@@ -105,6 +105,8 @@
       {
         "S_max_over_S_min": "1.0",
         "empirical_half_width": 0.10127,
+        "g_bounds": "[1, 2]",
+        "k_bounds": "[1, 4]",
         "solver_calls": 8,
         "status": "POSTERIOR_CERTIFIED",
         "theoretical_gauge_lb": 0.0
@@ -112,6 +114,8 @@
       {
         "S_max_over_S_min": "1.25",
         "empirical_half_width": 0.49023,
+        "g_bounds": "[1, 2]",
+        "k_bounds": "[1, 4]",
         "solver_calls": 10,
         "status": "POSTERIOR_CERTIFIED",
         "theoretical_gauge_lb": 0.4
@@ -119,6 +123,8 @@
       {
         "S_max_over_S_min": "1.5",
         "empirical_half_width": 0.74185,
+        "g_bounds": "[1, 2]",
+        "k_bounds": "[1, 4]",
         "solver_calls": 10,
         "status": "AMBIGUOUS_NOW",
         "theoretical_gauge_lb": 0.66667
@@ -126,6 +132,8 @@
       {
         "S_max_over_S_min": "2.0",
         "empirical_half_width": 1.05639,
+        "g_bounds": "[1, 2]",
+        "k_bounds": "[1, 4]",
         "solver_calls": 10,
         "status": "AMBIGUOUS_NOW",
         "theoretical_gauge_lb": 1.0
@@ -133,16 +141,20 @@
       {
         "S_max_over_S_min": "4.0",
         "empirical_half_width": 1.06015,
+        "g_bounds": "[1, 2]",
+        "k_bounds": "[1, 4]",
         "solver_calls": 10,
         "status": "AMBIGUOUS_NOW",
         "theoretical_gauge_lb": 1.0
       },
       {
         "S_max_over_S_min": "inf",
-        "empirical_half_width": 1.5,
+        "empirical_half_width": 1.0,
+        "g_bounds": "[1, 2]",
+        "k_bounds": "[1, 4]",
         "solver_calls": 0,
         "status": "ACTIVE_NO_GO",
-        "theoretical_gauge_lb": 1.5
+        "theoretical_gauge_lb": 1.0
       }
     ]
   },
@@ -152,5 +164,5 @@
     "numpy": "2.5.4",
     "scipy": "1.18.1"
   },
-  "timestamp_utc": "2026-12-20T13:01:39.549003+00:00"
+  "timestamp_utc": "2026-12-21T02:03:30.096986+00:00"
 }

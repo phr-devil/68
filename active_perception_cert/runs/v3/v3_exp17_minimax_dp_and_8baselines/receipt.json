@@ -1,0 +1,198 @@
+{
+  "elapsed_seconds": 4.6327,
+  "exp_id": "v3_exp17_minimax_dp_and_8baselines",
+  "gate_checks": [
+    {
+      "name": "partA_N1_Smax_1_ub_ge_lb",
+      "passed": true
+    },
+    {
+      "name": "partA_N1_Smax_3/2_ub_ge_lb",
+      "passed": true
+    },
+    {
+      "name": "partA_N1_Smax_2_ub_ge_lb",
+      "passed": true
+    },
+    {
+      "name": "partA_N2_hard_ub_ge_lb",
+      "passed": true
+    },
+    {
+      "name": "partA_N2_soft_rational_ub_ge_lb",
+      "passed": true
+    },
+    {
+      "name": "partB_ceg_v3_100pct_coverage",
+      "passed": true
+    },
+    {
+      "name": "partB_ceg_v3_beats_or_matches_random_width",
+      "passed": true
+    }
+  ],
+  "gate_status": "PASS",
+  "inputs": {
+    "budget_T": 3,
+    "policies": [
+      "random",
+      "fixed_multilevel",
+      "fisher_oed",
+      "bayesian_bald",
+      "set_membership_oed",
+      "active_model_discrim",
+      "exact_minimax_dp",
+      "ceg_v2",
+      "ceg_v3"
+    ],
+    "work_budget": 50.0
+  },
+  "lp_calls": 609,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python_version": "3.12.10",
+  "results": {
+    "csv_path": "runs/v3/v3_exp17_minimax_dp_and_8baselines/exp17_baselines.csv",
+    "partA_minimax_dp": [
+      {
+        "Gap_T": 0.0,
+        "R_T_LB": 0.0,
+        "R_T_UB": 0.0,
+        "V3_T1_LB": 1.0,
+        "case": "N1_Smax_1.00",
+        "states": 133
+      },
+      {
+        "Gap_T": 0.0,
+        "R_T_LB": 0.5,
+        "R_T_UB": 0.5,
+        "V3_T1_LB": 1.3333333333333335,
+        "case": "N1_Smax_1.50",
+        "states": 196
+      },
+      {
+        "Gap_T": 0.0,
+        "R_T_LB": 1.0,
+        "R_T_UB": 1.0,
+        "V3_T1_LB": 1.5,
+        "case": "N1_Smax_2.00",
+        "states": 188
+      },
+      {
+        "Gap_T": 0.0,
+        "R_T_LB": 0.0,
+        "R_T_UB": 0.0,
+        "V3_T1_LB": 0.0,
+        "case": "N2_hard_T2",
+        "states": 108
+      },
+      {
+        "Gap_T": 0.0,
+        "R_T_LB": 0.0,
+        "R_T_UB": 0.0,
+        "V3_T1_LB": 0.0,
+        "case": "N2_soft_rational_T2",
+        "states": 108
+      }
+    ],
+    "partB_summary": [
+      {
+        "avg_solver_calls": 10.17,
+        "avg_steps": 2.5,
+        "avg_width": 1.03448,
+        "certified_rate": 0.6667,
+        "coverage_rate": 1.0,
+        "max_width": 2.70291,
+        "policy": "random",
+        "total_time_s": 0.5852
+      },
+      {
+        "avg_solver_calls": 6.5,
+        "avg_steps": 2.5,
+        "avg_width": 0.12231,
+        "certified_rate": 1.0,
+        "coverage_rate": 1.0,
+        "max_width": 0.2649,
+        "policy": "fixed_multilevel",
+        "total_time_s": 0.4093
+      },
+      {
+        "avg_solver_calls": 10.83,
+        "avg_steps": 2.167,
+        "avg_width": 0.97464,
+        "certified_rate": 0.5,
+        "coverage_rate": 1.0,
+        "max_width": 1.59985,
+        "policy": "fisher_oed",
+        "total_time_s": 0.4956
+      },
+      {
+        "avg_solver_calls": 10.83,
+        "avg_steps": 2.167,
+        "avg_width": 0.94806,
+        "certified_rate": 0.5,
+        "coverage_rate": 1.0,
+        "max_width": 1.56811,
+        "policy": "bayesian_bald",
+        "total_time_s": 0.5047
+      },
+      {
+        "avg_solver_calls": 11.33,
+        "avg_steps": 2.833,
+        "avg_width": 2.37179,
+        "certified_rate": 0.1667,
+        "coverage_rate": 1.0,
+        "max_width": 3.0,
+        "policy": "set_membership_oed",
+        "total_time_s": 0.7271
+      },
+      {
+        "avg_solver_calls": 10.83,
+        "avg_steps": 2.167,
+        "avg_width": 0.95102,
+        "certified_rate": 0.5,
+        "coverage_rate": 1.0,
+        "max_width": 1.49614,
+        "policy": "active_model_discrim",
+        "total_time_s": 0.5355
+      },
+      {
+        "avg_solver_calls": 0.67,
+        "avg_steps": 3.0,
+        "avg_width": 1.61905,
+        "certified_rate": 0.1667,
+        "coverage_rate": 1.0,
+        "max_width": 2.76708,
+        "policy": "exact_minimax_dp",
+        "total_time_s": 0.2872
+      },
+      {
+        "avg_solver_calls": 11.5,
+        "avg_steps": 1.667,
+        "avg_width": 0.29439,
+        "certified_rate": 1.0,
+        "coverage_rate": 1.0,
+        "max_width": 0.57154,
+        "policy": "ceg_v2",
+        "total_time_s": 0.5247
+      },
+      {
+        "avg_solver_calls": 28.83,
+        "avg_steps": 2.0,
+        "avg_width": 0.29049,
+        "certified_rate": 1.0,
+        "coverage_rate": 1.0,
+        "max_width": 0.5985,
+        "policy": "ceg_v3",
+        "total_time_s": 0.4894
+      }
+    ]
+  },
+  "schema_version": "1.0.0",
+  "seed": 20260418,
+  "solver_versions": {
+    "numpy": "2.5.4",
+    "python": "3.12.10",
+    "scipy": "1.18.1"
+  },
+  "timestamp_utc": "2026-12-21T02:06:54.791685+00:00"
+}

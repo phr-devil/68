@@ -1,0 +1,114 @@
+{
+  "elapsed_seconds": 2.5399,
+  "exp_id": "v3_exp22_mech_work_codesign",
+  "gate_checks": [
+    {
+      "detail": "pareto_4d_count=5/63",
+      "name": "pareto_4d_nonempty",
+      "passed": true
+    },
+    {
+      "detail": "c0_needs_T3=False, c_pos_T2_ok=True",
+      "name": "c_pos_enables_T2_breakthrough_over_c0",
+      "passed": true
+    },
+    {
+      "detail": "rank_order_differences=36/63",
+      "name": "E_mech_differs_from_sum_F_proxy",
+      "passed": true
+    }
+  ],
+  "gate_status": "PASS",
+  "inputs": {
+    "c_vals": [
+      0.0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4
+    ],
+    "p_min": 0.2,
+    "s_vals": [
+      0.5,
+      0.75,
+      1.0,
+      1.25,
+      1.5,
+      2.0,
+      2.5
+    ]
+  },
+  "lp_calls": 0,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python_version": "3.12.10",
+  "results": {
+    "csv_path": "runs/v3/v3_exp22_mech_work_codesign/exp22_mech_work_pareto.csv",
+    "pareto_4d_count": 5,
+    "pareto_4d_front": [
+      {
+        "E_mech": 3.732,
+        "F_max": 2.6,
+        "S": 0.5,
+        "c": 0.0,
+        "pareto_4d": true,
+        "steps_T": 2,
+        "sum_F_proxy": 3.8,
+        "worst_k1_error": 0.5
+      },
+      {
+        "E_mech": 7.117,
+        "F_max": 3.6,
+        "S": 0.75,
+        "c": 0.0,
+        "pareto_4d": true,
+        "steps_T": 2,
+        "sum_F_proxy": 5.1,
+        "worst_k1_error": 0.25
+      },
+      {
+        "E_mech": 13.3905,
+        "F_max": 5.2,
+        "S": 1.0,
+        "c": 0.1,
+        "pareto_4d": true,
+        "steps_T": 2,
+        "sum_F_proxy": 7.0,
+        "worst_k1_error": 0.125
+      },
+      {
+        "E_mech": 4.4858,
+        "F_max": 3.05,
+        "S": 0.5,
+        "c": 0.15,
+        "pareto_4d": true,
+        "steps_T": 2,
+        "sum_F_proxy": 4.25,
+        "worst_k1_error": 0.375
+      },
+      {
+        "E_mech": 29.8983,
+        "F_max": 8.6,
+        "S": 1.25,
+        "c": 0.4,
+        "pareto_4d": true,
+        "steps_T": 2,
+        "sum_F_proxy": 10.7,
+        "worst_k1_error": 0.0
+      }
+    ],
+    "rank_order_differences_E_mech_vs_sum_F": 36,
+    "total_designs": 63
+  },
+  "schema_version": "1.0.0",
+  "seed": 20260421,
+  "solver_versions": {
+    "numpy": "2.5.4",
+    "python": "3.12.10",
+    "scipy": "1.18.1"
+  },
+  "timestamp_utc": "2026-12-21T02:08:27.150631+00:00"
+}

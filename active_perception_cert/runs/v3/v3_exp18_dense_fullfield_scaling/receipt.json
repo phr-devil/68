@@ -1,0 +1,58 @@
+{
+  "elapsed_seconds": 64.5526,
+  "exp_id": "v3_exp18_dense_fullfield_scaling",
+  "gate_checks": [
+    {
+      "detail": "tau=0.5: enum=AMBIGUOUS_NOW bnb=AMBIGUOUS_NOW; tau=0.7: enum=POSTERIOR_CERTIFIED bnb=POSTERIOR_CERTIFIED",
+      "name": "bnb_matches_leaf_enum_zero_false_pruning",
+      "passed": true
+    },
+    {
+      "detail": "total_configs=90, resolved=58, unresolved=32",
+      "name": "scaling_matrix_completed_with_honest_unresolved",
+      "passed": true
+    }
+  ],
+  "gate_status": "PASS",
+  "inputs": {
+    "N_list": [
+      4,
+      8,
+      16,
+      32
+    ],
+    "ambig_ratios": [
+      0.0,
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "bandwidths": [
+      "w1",
+      "w2",
+      "w4",
+      "full"
+    ],
+    "max_nodes": 256,
+    "timeout_s": 1.5
+  },
+  "lp_calls": 15147,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python_version": "3.12.10",
+  "results": {
+    "csv_path": "runs/v3/v3_exp18_dense_fullfield_scaling/exp18_scaling_matrix.csv",
+    "resolved_configs": 58,
+    "total_configs": 90,
+    "unresolved_configs": 32
+  },
+  "schema_version": "1.0.0",
+  "seed": 20260419,
+  "solver_versions": {
+    "numpy": "2.5.4",
+    "python": "3.12.10",
+    "scipy": "1.18.1"
+  },
+  "timestamp_utc": "2026-12-21T02:11:12.399905+00:00"
+}

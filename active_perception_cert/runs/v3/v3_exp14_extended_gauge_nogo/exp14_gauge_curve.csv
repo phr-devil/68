@@ -1,7 +1,7 @@
-S_max_over_S_min,theoretical_gauge_lb,empirical_half_width,status,solver_calls
-1.0,0.0,0.10127,POSTERIOR_CERTIFIED,8
-1.25,0.4,0.49023,POSTERIOR_CERTIFIED,10
-1.5,0.66667,0.74185,AMBIGUOUS_NOW,10
-2.0,1.0,1.05639,AMBIGUOUS_NOW,10
-4.0,1.0,1.06015,AMBIGUOUS_NOW,10
-inf,1.5,1.5,ACTIVE_NO_GO,0
+S_max_over_S_min,k_bounds,g_bounds,theoretical_gauge_lb,empirical_half_width,status,solver_calls
+1.0,"[1, 4]","[1, 2]",0.0,0.10127,POSTERIOR_CERTIFIED,8
+1.25,"[1, 4]","[1, 2]",0.4,0.49023,POSTERIOR_CERTIFIED,10
+1.5,"[1, 4]","[1, 2]",0.66667,0.74185,AMBIGUOUS_NOW,10
+2.0,"[1, 4]","[1, 2]",1.0,1.05639,AMBIGUOUS_NOW,10
+4.0,"[1, 4]","[1, 2]",1.0,1.06015,AMBIGUOUS_NOW,10
+inf,"[1, 4]","[1, 2]",1.0,1.0,ACTIVE_NO_GO,0

@@ -441,3 +441,258 @@ def exact_det_4x4(mat: Sequence[Sequence[Fraction]]) -> Fraction:
         sign = Fraction(1) if c % 2 == 0 else Fraction(-1)
         total += sign * to_fraction(mat[0][c]) * det3(minor)
     return total
+
+
+# ==============================================================================
+# Proof-Carrying B&B DAG Pure-Fraction Verifier (Stage 9)
+# ==============================================================================
+
+
+@dataclass(frozen=True)
+class BnBDAGNode:
+    """One node in a Proof-Carrying B&B DAG over ambiguous saturation slots.
+
+    ``assignment`` maps each slot index (0..T*N-1) to 'Z', 'L', 'S', or '?' (relaxed).
+    - Internal node: ``branch_slot is not None``, ``left_child_id`` ('L') & ``right_child_id`` ('S').
+    - Pruned-infeasible node: ``infeasibility_proof is not None``.
+    - Certified-safe node: ``target_lower_proofs`` & ``target_upper_proofs`` prove
+      g - (k_hat_j + tau)*q_j <= 0 and (k_hat_j - tau)*q_j - g <= 0 for all j in target_indices.
+    """
+
+    node_id: int
+    assignment: tuple[str, ...]
+    branch_slot: int | None = None
+    left_child_id: int | None = None
+    right_child_id: int | None = None
+    infeasibility_proof: DualBoundProof | None = None
+    target_lower_proofs: dict[int, DualBoundProof] = field(default_factory=dict)
+    target_upper_proofs: dict[int, DualBoundProof] = field(default_factory=dict)
+
+
+def build_relaxed_unknown_s_system_exact(
+    model: UnknownSModelSpec,
+    history: Sequence[DriftObservation],
+    assignment: tuple[str, ...],
+) -> ExactLinearSystem:
+    """Build exact linear system in (q_1..q_N, g, a=gS, b) where '?' slots use
+    the sound convex outer relaxation:
+        y_lo - g*rho - b <= a  (since clip(q,0,a) <= a)
+        y_lo - g*rho - b <= K(p*q)_ch (since clip(q,0,a) <= q for q >= 0)
+        y_hi + g*rho - b >= 0  (since clip(q,0,a) >= 0)
+    which is 100% sound for BOTH L and S branches!
+    """
+    n = model.dim
+    zero = Fraction(0)
+    one = Fraction(1)
+    q_lo = model.g_min / model.k_max
+    q_hi = model.g_max / model.k_min
+    a_lo = model.g_min * model.s_min
+    a_hi = model.g_max * model.s_max
+
+    lower = (q_lo,) * n + (model.g_min, a_lo, -model.bias_bound)
+    upper = (q_hi,) * n + (model.g_max, a_hi, model.bias_bound)
+
+    rows: list[tuple[Fraction, ...]] = []
+    rhs: list[Fraction] = []
+
+    inv_kmin = Fraction(1) / model.k_min
+    inv_kmax = Fraction(1) / model.k_max
+    for i in range(n):
+        r_hi = [zero] * (n + 3)
+        r_hi[i] = one
+        r_hi[n] = -inv_kmin
+        rows.append(tuple(r_hi))
+        rhs.append(zero)
+
+        r_lo = [zero] * (n + 3)
+        r_lo[i] = -one
+        r_lo[n] = inv_kmax
+        rows.append(tuple(r_lo))
+        rhs.append(zero)
+
+    r_ahi = [zero] * (n + 3)
+    r_ahi[n] = -model.s_max
+    r_ahi[n + 1] = one
+    rows.append(tuple(r_ahi))
+    rhs.append(zero)
+
+    r_alo = [zero] * (n + 3)
+    r_alo[n] = model.s_min
+    r_alo[n + 1] = -one
+    rows.append(tuple(r_alo))
+    rhs.append(zero)
+
+    slot = 0
+    for obs in history:
+        for ch in range(n):
+            tag = assignment[slot]
+            slot += 1
+            y_lo = obs.y[ch] - model.delta_noise
+            y_hi = obs.y[ch] + model.delta_noise
+            rho_c = obs.rho_for_channel(ch)
+            a_row = tuple(model.coupling_matrix[ch][j] * obs.action.forces[j] for j in range(n))
+            if tag == "Z":
+                rows.append((zero,) * n + (-rho_c, zero, one))
+                rhs.append(y_hi)
+                rows.append((zero,) * n + (-rho_c, zero, -one))
+                rhs.append(-y_lo)
+            elif tag == "S":
+                rows.append(tuple(-v for v in a_row) + (zero, one, zero))
+                rhs.append(zero)
+                rows.append((zero,) * n + (-rho_c, one, one))
+                rhs.append(y_hi)
+                rows.append((zero,) * n + (-rho_c, -one, -one))
+                rhs.append(-y_lo)
+            elif tag == "L":
+                rows.append(a_row + (zero, -one, zero))
+                rhs.append(zero)
+                rows.append(a_row + (-rho_c, zero, one))
+                rhs.append(y_hi)
+                rows.append(tuple(-v for v in a_row) + (-rho_c, zero, -one))
+                rhs.append(-y_lo)
+            elif tag == "?":
+                # Sound outer relaxation for clip(q, 0, a) in [0, min(q, a)]:
+                # 1) clip >= 0 => -b - g*rho <= y_hi
+                rows.append((zero,) * n + (-rho_c, zero, -one))
+                rhs.append(y_hi)
+                # 2) clip <= a => a + b - g*rho >= y_lo  <=>  -a - b - g*rho <= -y_lo
+                rows.append((zero,) * n + (-rho_c, -one, -one))
+                rhs.append(-y_lo)
+                # 3) clip <= q => q + b - g*rho >= y_lo  <=>  -q - b - g*rho <= -y_lo
+                rows.append(tuple(-v for v in a_row) + (-rho_c, zero, -one))
+                rhs.append(-y_lo)
+            else:
+                raise ValueError(f"Unknown B&B assignment tag: {tag!r}")
+
+    return ExactLinearSystem(rows=tuple(rows), rhs=tuple(rhs), lower=lower, upper=upper)
+
+
+def verify_bnb_dag_certificate(
+    model: UnknownSModelSpec,
+    history: Sequence[DriftObservation],
+    nodes: Sequence[BnBDAGNode],
+    k_hats: Sequence[Fraction],
+    tau: Fraction,
+    target_indices: Sequence[int] = (0,),
+) -> V3VerificationReport:
+    """Independently verify a complete Proof-Carrying B&B DAG in pure Fraction.
+
+    Checks:
+    1. Root node (id=0) matches public prior assignment (all non-'?' fixed by
+       classify_saturation_mode_no_oracle, all POSSIBLE_SAT set to '?').
+    2. Every node is either:
+       - an internal node branching on a '?' slot into valid 'L' & 'S' children, OR
+       - a pruned-infeasible leaf with Farkas U(lambda) < 0, OR
+       - a certified-safe leaf proving |k_j - k_hat_j| <= tau for all j in target_indices.
+    3. No cycles or uncovered branches exist.
+    """
+    if not nodes:
+        return V3VerificationReport(V3CertStatus.UNRESOLVED, "Empty B&B DAG")
+
+    node_map = {nd.node_id: nd for nd in nodes}
+    if 0 not in node_map:
+        return V3VerificationReport(V3CertStatus.UNRESOLVED, "Missing root node_id=0")
+
+    # Verify root assignment matches public prior
+    expected_root: list[str] = []
+    for obs in history:
+        for ch in range(model.dim):
+            a_row = tuple(model.coupling_matrix[ch][j] * obs.action.forces[j] for j in range(model.dim))
+            q_min = sum((v * model.s_min_compliance for v in a_row), Fraction(0))
+            q_max = sum((v * model.s_max_compliance for v in a_row), Fraction(0))
+            _, modes = classify_saturation_mode_no_oracle(q_min, q_max, model.s_min, model.s_max)
+            expected_root.append(modes[0] if len(modes) == 1 else "?")
+
+    if list(node_map[0].assignment) != expected_root:
+        return V3VerificationReport(V3CertStatus.UNRESOLVED, "Root assignment mismatches public prior")
+
+    n = model.dim
+    zero = Fraction(0)
+    one = Fraction(1)
+    zero_vec = (zero,) * (n + 3)
+    tau_f = to_fraction(tau)
+    k_hats_f = [to_fraction(v) for v in k_hats]
+
+    visited: set[int] = set()
+    stack = [0]
+    leaves_checked = 0
+    leaves_infeasible = 0
+
+    while stack:
+        nid = stack.pop()
+        if nid in visited:
+            return V3VerificationReport(V3CertStatus.UNRESOLVED, f"Cycle detected at node {nid}")
+        visited.add(nid)
+        nd = node_map.get(nid)
+        if nd is None:
+            return V3VerificationReport(V3CertStatus.UNRESOLVED, f"Dangling child node_id={nid}")
+
+        if nd.branch_slot is not None:
+            slot = nd.branch_slot
+            if not (0 <= slot < len(nd.assignment)) or nd.assignment[slot] != "?":
+                return V3VerificationReport(V3CertStatus.UNRESOLVED, f"Invalid branch slot {slot} at node {nid}")
+            if nd.left_child_id is None or nd.right_child_id is None:
+                return V3VerificationReport(V3CertStatus.UNRESOLVED, f"Missing children at internal node {nid}")
+            lc = node_map.get(nd.left_child_id)
+            rc = node_map.get(nd.right_child_id)
+            if lc is None or rc is None:
+                return V3VerificationReport(V3CertStatus.UNRESOLVED, f"Missing child node at {nid}")
+            exp_l = list(nd.assignment)
+            exp_l[slot] = "L"
+            exp_r = list(nd.assignment)
+            exp_r[slot] = "S"
+            if list(lc.assignment) != exp_l or list(rc.assignment) != exp_r:
+                return V3VerificationReport(V3CertStatus.UNRESOLVED, f"Child assignment mismatch at node {nid}")
+            stack.append(nd.right_child_id)
+            stack.append(nd.left_child_id)
+            continue
+
+        # Leaf node: must have infeasibility proof OR target threshold proofs for all target_indices
+        leaves_checked += 1
+        sys_n = build_relaxed_unknown_s_system_exact(model, history, nd.assignment)
+        if nd.infeasibility_proof is not None:
+            ok, bnd, msg = evaluate_neumaier_dual_bound_exact(sys_n, zero_vec, nd.infeasibility_proof)
+            if not ok or bnd is None or bnd >= 0:
+                return V3VerificationReport(
+                    V3CertStatus.UNRESOLVED,
+                    f"Node {nid} infeasibility proof failed: {msg}, bnd={bnd}",
+                )
+            leaves_infeasible += 1
+            continue
+
+        for j in target_indices:
+            if j not in nd.target_lower_proofs or j not in nd.target_upper_proofs:
+                return V3VerificationReport(
+                    V3CertStatus.UNRESOLVED,
+                    f"Node {nid} missing threshold proofs for taxel {j}",
+                )
+            kh = k_hats_f[j]
+            k_lo_req = max(model.k_min, kh - tau_f)
+            k_hi_req = min(model.k_max, kh + tau_f)
+            # k_j >= k_lo_req <=> k_lo_req * q_j - g <= 0
+            obj_l = tuple(k_lo_req if i == j else (-one if i == n else zero) for i in range(n + 3))
+            # k_j <= k_hi_req <=> g - k_hi_req * q_j <= 0
+            obj_u = tuple(-k_hi_req if i == j else (one if i == n else zero) for i in range(n + 3))
+            ok_l, bl, _ = evaluate_neumaier_dual_bound_exact(sys_n, obj_l, nd.target_lower_proofs[j])
+            ok_u, bu, _ = evaluate_neumaier_dual_bound_exact(sys_n, obj_u, nd.target_upper_proofs[j])
+            if not ok_l or bl is None or bl > 0 or not ok_u or bu is None or bu > 0:
+                return V3VerificationReport(
+                    V3CertStatus.UNRESOLVED,
+                    f"Node {nid} taxel {j} threshold dual failed: bl={bl}, bu={bu}",
+                )
+
+    if leaves_infeasible == leaves_checked:
+        return V3VerificationReport(
+            status=V3CertStatus.MODEL_INCONSISTENT,
+            reason=f"All {leaves_checked} B&B leaves proven infeasible",
+            branches_checked=len(visited),
+            branches_infeasible=leaves_infeasible,
+        )
+
+    return V3VerificationReport(
+        status=V3CertStatus.POSTERIOR_CERTIFIED,
+        reason=f"Exact Fraction B&B DAG verified across {len(visited)} nodes ({leaves_checked} leaves, {leaves_infeasible} pruned infeasible)",
+        branches_checked=len(visited),
+        branches_infeasible=leaves_infeasible,
+    )
+

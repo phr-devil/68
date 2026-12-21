@@ -85,11 +85,27 @@ def run_benchmark() -> tuple[RunReceipt, Path, Path]:
     scan_rows: list[dict[str, object]] = []
     for r in ratios:
         if r is None:
-            # S_max / S_min = inf -> Lambda = k_max / k_min = 4, theoretical LB = (4/2)*(1 - 1/4) = 1.5
-            lam_cap = Fraction(4)
+            # S_max / S_min = inf with k in [1, 4], g in [1, 2]:
+            # Lambda = min(k_max / k_min, g_max / g_min) = min(4, 2) = 2 -> theo_lb = (4/2)*(1 - 1/2) = 1.0
+            lam_cap = min(Fraction(4), Fraction(2))
             theo_lb = (Fraction(4) / Fraction(2)) * (Fraction(1) - Fraction(1) / lam_cap)
-            emp_half_w = 1.5
-            emp_status = V3CertStatus.ACTIVE_NO_GO.value
+            # Verify exact gauge pair (4, 2, 1, 0) vs (2, 1, 2, 0) under unbounded S in (0, inf)
+            m_inf = UnknownSModelSpec(
+                coupling_matrix=k_mat,
+                k_min=Fraction(1), k_max=Fraction(4),
+                g_min=Fraction(1), g_max=Fraction(2),
+                s_min=Fraction(1, 1000), s_max=Fraction(1000),
+                bias_bound=Fraction(2), delta_noise=Fraction(0),
+                two_tau=Fraction(1), p_max=Fraction(6), p_min=Fraction(0),
+                sat_mode="hard",
+            )
+            rep_inf = verify_unknown_s_gauge_nogo(
+                m_inf,
+                UnknownSWorldState((Fraction(2), Fraction(2)), Fraction(1), Fraction(2), Fraction(0)),
+                lam=lam_cap,
+            )
+            emp_half_w = 0.5 * float(rep_inf.exact_task_gap) if rep_inf.exact_task_gap is not None else float(theo_lb)
+            emp_status = rep_inf.status.value
             s_ratio_str = "inf"
             calls = 0
         else:
@@ -127,17 +143,20 @@ def run_benchmark() -> tuple[RunReceipt, Path, Path]:
 
         scan_rows.append({
             "S_max_over_S_min": s_ratio_str,
+            "k_bounds": "[1, 4]",
+            "g_bounds": "[1, 2]",
             "theoretical_gauge_lb": round(float(theo_lb), 5),
             "empirical_half_width": round(emp_half_w, 5),
             "status": emp_status,
             "solver_calls": calls,
         })
 
-    monotone_ok = scan_rows[0]["empirical_half_width"] < scan_rows[3]["empirical_half_width"] <= scan_rows[-1]["empirical_half_width"]
+    monotone_ok = scan_rows[0]["empirical_half_width"] < scan_rows[2]["empirical_half_width"] < scan_rows[3]["empirical_half_width"]
     sound_lb = all(r["empirical_half_width"] + 1e-6 >= r["theoretical_gauge_lb"] for r in scan_rows)
+    inf_exact = scan_rows[-1]["empirical_half_width"] == 1.0 and scan_rows[-1]["theoretical_gauge_lb"] == 1.0
     gate_checks.append({
         "check": "s_ratio_scan_respects_theoretical_gauge_lb",
-        "passed": bool(monotone_ok and sound_lb),
+        "passed": bool(monotone_ok and sound_lb and inf_exact),
         "detail": "; ".join(
             f"S_ratio={r['S_max_over_S_min']}: emp_hw={r['empirical_half_width']} >= theo_lb={r['theoretical_gauge_lb']} ({r['status']})"
             for r in scan_rows

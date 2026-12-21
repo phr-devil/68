@@ -1,0 +1,156 @@
+{
+  "elapsed_seconds": 0.8055,
+  "exp_id": "v3_exp19_reciprocal_force_vs_disp",
+  "gate_checks": [
+    {
+      "detail": "['ACTIVE_NO_GO', 'ACTIVE_NO_GO', 'ACTIVE_NO_GO']",
+      "name": "disp_no_total_f_is_blind_active_nogo",
+      "passed": true
+    },
+    {
+      "detail": "[{'control_mode': 'force_indep', 'c': 0.2, 'certified_rate': 1.0, 'avg_k1_width': 0.0, 'avg_E_mech': 11.4469, 'status': 'POSTERIOR_CERTIFIED'}, {'control_mode': 'force_indep', 'c': 0.4, 'certified_rate': 1.0, 'avg_k1_width': 0.0, 'avg_E_mech': 10.5954, 'status': 'POSTERIOR_CERTIFIED'}]",
+      "name": "force_indep_c_pos_achieves_certification",
+      "passed": true
+    },
+    {
+      "detail": "{'n_trials': 30, 'correlated_cert_rate': 1.0, 'independent_cert_rate': 1.0, 'correlated_false_ambig_rate': 0.0, 'independent_false_ambig_rate': 0.0, 'correlated_coverage': 1.0, 'independent_coverage': 1.0}",
+      "name": "correlated_envelope_reduces_false_ambig_with_full_coverage",
+      "passed": true
+    }
+  ],
+  "gate_status": "PASS",
+  "inputs": {
+    "c_values": [
+      0.0,
+      0.2,
+      0.4
+    ],
+    "modes": [
+      "force_indep",
+      "disp_no_total_f",
+      "disp_with_total_f",
+      "mixed"
+    ]
+  },
+  "lp_calls": 930,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python_version": "3.12.10",
+  "results": {
+    "correlated_vs_independent_residuals": {
+      "correlated_cert_rate": 1.0,
+      "correlated_coverage": 1.0,
+      "correlated_false_ambig_rate": 0.0,
+      "independent_cert_rate": 1.0,
+      "independent_coverage": 1.0,
+      "independent_false_ambig_rate": 0.0,
+      "n_trials": 30
+    },
+    "csv_path": "runs/v3/v3_exp19_reciprocal_force_vs_disp/exp19_reciprocal_modes.csv",
+    "mode_phase_rows": [
+      {
+        "avg_E_mech": 12.8188,
+        "avg_k1_width": 0.0,
+        "c": 0.0,
+        "certified_rate": 1.0,
+        "control_mode": "force_indep",
+        "status": "POSTERIOR_CERTIFIED"
+      },
+      {
+        "avg_E_mech": 6.0375,
+        "avg_k1_width": 3.0,
+        "c": 0.0,
+        "certified_rate": 0.0,
+        "control_mode": "disp_no_total_f",
+        "status": "ACTIVE_NO_GO"
+      },
+      {
+        "avg_E_mech": 6.0375,
+        "avg_k1_width": 1.375,
+        "c": 0.0,
+        "certified_rate": 0.5,
+        "control_mode": "disp_with_total_f",
+        "status": "AMBIGUOUS_NOW"
+      },
+      {
+        "avg_E_mech": 5.7205,
+        "avg_k1_width": 0.0,
+        "c": 0.0,
+        "certified_rate": 1.0,
+        "control_mode": "mixed",
+        "status": "POSTERIOR_CERTIFIED"
+      },
+      {
+        "avg_E_mech": 11.4469,
+        "avg_k1_width": 0.0,
+        "c": 0.2,
+        "certified_rate": 1.0,
+        "control_mode": "force_indep",
+        "status": "POSTERIOR_CERTIFIED"
+      },
+      {
+        "avg_E_mech": 6.0375,
+        "avg_k1_width": 3.0,
+        "c": 0.2,
+        "certified_rate": 0.0,
+        "control_mode": "disp_no_total_f",
+        "status": "ACTIVE_NO_GO"
+      },
+      {
+        "avg_E_mech": 6.0375,
+        "avg_k1_width": 1.375,
+        "c": 0.2,
+        "certified_rate": 0.5,
+        "control_mode": "disp_with_total_f",
+        "status": "AMBIGUOUS_NOW"
+      },
+      {
+        "avg_E_mech": 5.3924,
+        "avg_k1_width": 0.0,
+        "c": 0.2,
+        "certified_rate": 1.0,
+        "control_mode": "mixed",
+        "status": "POSTERIOR_CERTIFIED"
+      },
+      {
+        "avg_E_mech": 10.5954,
+        "avg_k1_width": 0.0,
+        "c": 0.4,
+        "certified_rate": 1.0,
+        "control_mode": "force_indep",
+        "status": "POSTERIOR_CERTIFIED"
+      },
+      {
+        "avg_E_mech": 6.0375,
+        "avg_k1_width": 3.0,
+        "c": 0.4,
+        "certified_rate": 0.0,
+        "control_mode": "disp_no_total_f",
+        "status": "ACTIVE_NO_GO"
+      },
+      {
+        "avg_E_mech": 6.0375,
+        "avg_k1_width": 1.375,
+        "c": 0.4,
+        "certified_rate": 0.5,
+        "control_mode": "disp_with_total_f",
+        "status": "AMBIGUOUS_NOW"
+      },
+      {
+        "avg_E_mech": 5.1605,
+        "avg_k1_width": 0.0,
+        "c": 0.4,
+        "certified_rate": 1.0,
+        "control_mode": "mixed",
+        "status": "POSTERIOR_CERTIFIED"
+      }
+    ]
+  },
+  "schema_version": "1.0.0",
+  "seed": 20260420,
+  "solver_versions": {
+    "numpy": "2.5.4",
+    "python": "3.12.10",
+    "scipy": "1.18.1"
+  },
+  "timestamp_utc": "2026-12-21T02:08:22.269273+00:00"
+}
