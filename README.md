@@ -1,6 +1,6 @@
-# Embodied Active Perception Certification (`AP-v2.0` / `68`)
+# Embodied Active Perception Certification (`AP-v3.0` / `68`)
 
-> **Research Handoff Entry (G13 v2)**: This repository is a self-contained scientific delivery package for **Embodied Active Perception Certification Algorithms (AP-A)**. Start with [`manifest.json`](manifest.json) and [`AGENTS.md`](AGENTS.md).
+> **Research Handoff Entry (G13 v2)**: This repository (`ap-v3.0` branch) is a self-contained scientific delivery package for **Embodied Active Perception Certification Algorithms (AP-A / AP-v3.0)**. Start with [`manifest.json`](manifest.json) and [`AGENTS.md`](AGENTS.md). (The frozen `v2.0-final` baseline remains intact on `main` @ `0fbb8ed7`.)
 
 ## Quick Navigation (7 Core Logical Roles)
 
@@ -8,24 +8,24 @@
 | :--- | :--- | :--- |
 | `readme` | [`README.md`](README.md) | Project overview, core claims, limitations & receive protocol |
 | `agents` | [`AGENTS.md`](AGENTS.md) | Read-only AI/collaborator rules & permission boundaries |
-| `theory` | [`active_perception_cert/handoff/02_THEORY_COMPENDIUM.md`](active_perception_cert/handoff/02_THEORY_COMPENDIUM.md) | Authoritative v2.0 theory (`AP-T-01`–`AP-T-13`, errata-resolved) |
-| `algorithm` | [`ALGORITHM.md`](ALGORITHM.md) | Solver architecture, `Fraction` isolation & module map |
-| `results` | [`active_perception_cert/handoff/03_EXPERIMENTS_EVIDENCE.md`](active_perception_cert/handoff/03_EXPERIMENTS_EVIDENCE.md) | Auto-generated verified metrics from `exp01`–`exp13` |
-| `reproduction` | [`REPRODUCE.md`](REPRODUCE.md) | Environment, SHA-256 check & `exp01`–`exp13` commands |
-| `handoff` | [`HANDOFF.md`](HANDOFF.md) | Continuation tasks, known gaps & [`01_PAPER_WRITING_BRIEF.md`](active_perception_cert/handoff/01_PAPER_WRITING_BRIEF.md) |
+| `theory` | [`active_perception_cert/handoff_v3/02_THEORY_COMPENDIUM_v3.md`](active_perception_cert/handoff_v3/02_THEORY_COMPENDIUM_v3.md) | v3.0 theory compendium (`PENDING_AP_T_SYNC`; v2.0 in `handoff/02_THEORY_COMPENDIUM.md`) |
+| `algorithm` | [`ALGORITHM.md`](ALGORITHM.md) | Solver architecture, `Fraction` isolation & v3.0 module map |
+| `results` | [`active_perception_cert/handoff_v3/03_EXPERIMENTS_EVIDENCE_v3.md`](active_perception_cert/handoff_v3/03_EXPERIMENTS_EVIDENCE_v3.md) | Auto-generated verified metrics from all v3.0 experiments |
+| `reproduction` | [`REPRODUCE.md`](REPRODUCE.md) | Environment, SHA-256 check & reproduction commands |
+| `handoff` | [`HANDOFF.md`](HANDOFF.md) | Continuation tasks, known gaps & [`01_PAPER_WRITING_BRIEF_v3.md`](active_perception_cert/handoff_v3/01_PAPER_WRITING_BRIEF_v3.md) |
 
-Additional governance records: [`active_perception_cert/FREEZE_MANIFEST_v2.0.md`](active_perception_cert/FREEZE_MANIFEST_v2.0.md), [`active_perception_cert/LESSONS.md`](active_perception_cert/LESSONS.md), [`active_perception_cert/manifests/SHA256SUMS.json`](active_perception_cert/manifests/SHA256SUMS.json).
+Additional governance records: [`active_perception_cert/FREEZE_MANIFEST_v3.0.md`](active_perception_cert/FREEZE_MANIFEST_v3.0.md), [`active_perception_cert/LESSONS.md`](active_perception_cert/LESSONS.md), [`active_perception_cert/manifests/SHA256SUMS.json`](active_perception_cert/manifests/SHA256SUMS.json), [`active_perception_cert/manifests/SHA256SUMS_v3.json`](active_perception_cert/manifests/SHA256SUMS_v3.json).
 
 ---
 
 ## Scientific Problem, Contributions & Limitations
 
-- **Problem**: Under unknown static calibration drift $(g, b)$ and bounded noise/mismatch, can an active tactile pressing policy certify regional stiffness $k_1$ within $\tau$ (`SEPARATED`) or prove an unbreakable ambiguity (`COLLISION`), with **zero false safety**?
-- **Core Contributions**:
-  1. **Endogenous Calibration via Saturation & Coupling (`AP-T-01`–`AP-T-13`)**: Proves linear-regime scale-invariance `ACTIVE_NO_GO` (`AP-T-03`) and shows how saturation break-in + mechanical coupling $K(c)$ break $(g, b)$ drift even without a zero-force anchor ($p_{\min} > 0$).
-  2. **Pure-Stdlib `Fraction` Verification Isolation**: Floating-point HiGHS LP/MILP (`q_i = g / k_i` reparameterization) only proposes candidates; every final verdict is independently certified in `fractions.Fraction` via Neumaier-Shcherbina dual bounds.
-  3. **Independent 2D `scikit-fem` Continuum Validation**: Zero-leakage 3-split evaluation (`exp11`: 20 Fit / 60 Hold-Out = `60/60` coverage, 95% Clopper-Pearson LCB = `95.13%` / 20 OOD = `8/20` coverage) and fair shared-solver `wcd_reparam_milp` attribution (`exp10`).
-- **Key Limitations**: No physical hardware experiments; OOD extreme specimens drop to `40.0%` coverage with `7/20` empty abstentions (`exp11`); static $(g, b)$ assumed within an episode; $N=32$ sub-50ms scaling (`exp13`) relies on banded ($w=1$) coupling + localized probing.
+- **Problem**: Under unknown static calibration drift $(g, b)$, unknown/interval saturation threshold $S \in [S_{\min}, S_{\max}]$, mechanical coupling $K(c)$ / reciprocal stiffness $A(x,c)$, and bounded noise/mismatch, can an active tactile exploration policy certify regional or full-field stiffness $x$ within $\tau$ (`POSTERIOR_CERTIFIED`) or prove an unbreakable ambiguity (`ACTIVE_NO_GO`), with a **model-conditional soundness guarantee**?
+- **Core Contributions (v3.0)**:
+  1. **Six-State Certification & Extended Gauge (`V3-T1`–`V3-T6`)**: Distinguishes `POSTERIOR_CERTIFIED`, `AMBIGUOUS_NOW`, `POLICY_CERTIFIED`, `ACTIVE_NO_GO`, `MODEL_INCONSISTENT`, and `UNRESOLVED` with zero oracle mode-prior leakage (`exp14`–`exp19`, `exp22`).
+  2. **Proof-Carrying B&B + Exact Minimax DP + `CEG-v3`**: Replaces leaf enumeration with threshold-driven Proof-Carrying B&B DAGs verified in pure `fractions.Fraction` (`exp18`, `44/90` certified, `42/90` honest `UNRESOLVED`), exact $\pm 2\delta$ Minimax DP (`exp17`, `100%` certified), and robust separation modulus planning (`ceg_v3`).
+  3. **3D Neo-Hookean FEM & Real BioTac Counterfactual Audit**: Independent `scikit-fem` 3D Q1 Neo-Hookean + unilateral spherical contact (`exp20`: `25/25` Hold-Out coverage, `0/0` false certs) and offline `dexrob/BioTac_slide_20_50` real-data replay (`exp21`: 12 verified CSVs).
+- **Key Limitations**: No custom physical hardware trials; `exp21` lacks ground-truth Young's modulus [Pa] and hardware $S$ and is offline replay only (`mat4` triggers `MODEL_INCONSISTENT` due to viscoelastic/sliding hysteresis); `exp18` tight-budget leaves `42/90` `UNRESOLVED` and `N=32` hard case `AMBIGUOUS_NOW`; `exp20` `OOD_10` drops to `8/10` coverage with `1/1` false cert; `pyscipopt` / `febio` not installed.
 
 ---
 

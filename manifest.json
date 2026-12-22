@@ -4,11 +4,11 @@
   "manuscript_id": "NOT_ASSIGNED",
   "mode": "GITHUB_HANDOFF",
   "repository": "https://github.com/phr-devil/68.git",
-  "source_commit": "2149b396012dc95d8c3569c9ed7cb1a370ecfbe6",
-  "source_tag": "v2.0-final",
-  "delivery_id": "ap-v2.0-g13-handoff-20261206",
+  "source_commit": "61d0b1db11a0e97f68949f3d60ea1fc3547e4ff5",
+  "source_tag": "ap-v3.0-pending-tag",
+  "delivery_id": "ap-v3.0-stage11-g13-handoff-20261222",
   "scope": {
-    "goal": "Self-contained engineering implementation, pure-stdlib Fraction verification, and independent 2D continuum FEM benchmarking for Embodied Active Perception Certification Algorithms (AP-A / AP-v2.0).",
+    "goal": "Self-contained AP-v3.0 engineering implementation, Proof-Carrying B&B + Fraction verification, exact Minimax DP, 3D Neo-Hookean FEM, and BioTac counterfactual audit (on branch ap-v3.0; frozen v2.0-final preserved on main @ 0fbb8ed7).",
     "included_claims": [
       "CLM-01",
       "CLM-02",
@@ -18,24 +18,26 @@
       "CLM-06"
     ],
     "included_experiments": [
-      "exp01",
-      "exp02",
-      "exp03",
-      "exp04",
-      "exp05",
-      "exp06",
-      "exp07",
-      "exp08",
-      "exp09",
-      "exp10",
-      "exp11",
-      "exp12",
-      "exp13"
+      "exp01-exp13 (v2.0 frozen reference)",
+      "v3_reg_p0",
+      "v3_exp11r",
+      "v3_exp13r",
+      "v3_exp14",
+      "v3_exp15",
+      "v3_exp16",
+      "v3_exp17",
+      "v3_exp18",
+      "v3_exp19",
+      "v3_exp20",
+      "v3_exp21",
+      "v3_exp22"
     ],
     "included_modules": [
       "active_perception_cert/src/models/",
       "active_perception_cert/src/solvers/",
-      "active_perception_cert/src/verify/"
+      "active_perception_cert/src/verify/",
+      "active_perception_cert/src/v3/",
+      "active_perception_cert/loaders/"
     ],
     "exclusions": [
       "No physical hardware or real-robot sensor experiments",
@@ -46,439 +48,348 @@
   "documents": {
     "readme": "README.md",
     "agents": "AGENTS.md",
-    "theory": "active_perception_cert/handoff/02_THEORY_COMPENDIUM.md",
+    "theory": "active_perception_cert/handoff_v3/02_THEORY_COMPENDIUM_v3.md",
     "algorithm": "ALGORITHM.md",
-    "results": "active_perception_cert/handoff/03_EXPERIMENTS_EVIDENCE.md",
+    "results": "active_perception_cert/handoff_v3/03_EXPERIMENTS_EVIDENCE_v3.md",
     "reproduction": "REPRODUCE.md",
-    "handoff": "HANDOFF.md"
+    "handoff": "active_perception_cert/handoff_v3/01_PAPER_WRITING_BRIEF_v3.md"
   },
   "required_artifacts": [
     {
       "path": ".gitignore",
-      "role": "project_config",
+      "role": "v3_artifact",
       "status": "AVAILABLE",
       "bytes": 107,
       "sha256": "bc6f4451922696bf16987b426000f6ae6ddf47fd9fc94da86db1a5e703851e7e"
     },
     {
+      "path": "AGENTS.md",
+      "role": "v3_artifact",
+      "status": "AVAILABLE",
+      "bytes": 2427,
+      "sha256": "4e7aaa9ee1efd3d5e59a6480003ca006123769b452756c0b7716422c5a0b0081"
+    },
+    {
       "path": "ALGORITHM.md",
-      "role": "algorithm",
+      "role": "v3_artifact",
       "status": "AVAILABLE",
       "bytes": 4206,
       "sha256": "66c8545119ec9ba234d71d0bc068421c7c475c3dd98440568ee3cf99c947c365"
     },
     {
       "path": "HANDOFF.md",
-      "role": "handoff",
+      "role": "v3_artifact",
       "status": "AVAILABLE",
       "bytes": 2213,
       "sha256": "c0a56590241d11c1eb3a9b2c3f6525f64302485688c8a721fc4d2f5c136b5ceb"
     },
     {
       "path": "README.md",
-      "role": "readme",
+      "role": "v3_artifact",
       "status": "AVAILABLE",
-      "bytes": 4434,
-      "sha256": "84723eec2cd9302efadebda014db277406e74d6052804b0976caadd9d365245b"
+      "bytes": 5108,
+      "sha256": "5e5ba1ecd72a0b8dfb2d27c4804d3a4c72cdd482e19c80abab0dc1226c85abce"
     },
     {
       "path": "REPRODUCE.md",
-      "role": "reproduction",
+      "role": "v3_artifact",
       "status": "AVAILABLE",
       "bytes": 1682,
       "sha256": "8f1e1e72f16bcdaeeb4bd69ffb72c773bb3e184b043a3b6c98b166a80acb2702"
     },
     {
-      "path": "active_perception_cert/FREEZE_MANIFEST_v1.0.md",
-      "role": "governance_record",
+      "path": "active_perception_cert/FREEZE_MANIFEST_v3.0.md",
+      "role": "v3_artifact",
       "status": "AVAILABLE",
-      "bytes": 5321,
-      "sha256": "48e8b65e13cbe241db34098f646ce648ee0fb0da996f25b9f6b0f2406bec1a86"
-    },
-    {
-      "path": "active_perception_cert/FREEZE_MANIFEST_v2.0.md",
-      "role": "governance_record",
-      "status": "AVAILABLE",
-      "bytes": 3848,
-      "sha256": "722464c0a6e0425903ac34bb5295544545b644f25da3cbe69c714f6c64a738fd"
+      "bytes": 3895,
+      "sha256": "382eedc400321c87057e58e5dd5d79e49743ff56374ed25b7afb16813b59717a"
     },
     {
       "path": "active_perception_cert/LESSONS.md",
-      "role": "governance_record",
+      "role": "v3_artifact",
       "status": "AVAILABLE",
-      "bytes": 15316,
-      "sha256": "280ed34c32d4c71bfe7e7c3042406f74821be81cdabe0e24727a449d596cebfe"
-    },
-    {
-      "path": "active_perception_cert/README.md",
-      "role": "project_config",
-      "status": "AVAILABLE",
-      "bytes": 3469,
-      "sha256": "01b48183240d63c3d593a94a6d040767293da7ff0073e7648e87e31654170f46"
-    },
-    {
-      "path": "active_perception_cert/handoff/01_PAPER_WRITING_BRIEF.md",
-      "role": "handoff",
-      "status": "AVAILABLE",
-      "bytes": 5405,
-      "sha256": "5c0336cc6a8e6ad80236bf10541b3dcaa90c136eb20b2b61f9b6752d8ee29b23"
-    },
-    {
-      "path": "active_perception_cert/handoff/02_THEORY_COMPENDIUM.md",
-      "role": "theory",
-      "status": "AVAILABLE",
-      "bytes": 26414,
-      "sha256": "6a38ae44ce59cd3230f1dcec704fef304a86a0391445c3544da3426534625a36"
-    },
-    {
-      "path": "active_perception_cert/handoff/03_EXPERIMENTS_EVIDENCE.md",
-      "role": "results",
-      "status": "AVAILABLE",
-      "bytes": 9121,
-      "sha256": "2e85ec945c40e4a5756cb20368e7c4df73f4f54ef8b44141f233bd2a7e594c79"
+      "bytes": 17989,
+      "sha256": "4086209285c5f942e39d240c73b345ff21892c952036d8eafc2775d4e906e101"
     },
     {
       "path": "active_perception_cert/manifests/SHA256SUMS.json",
-      "role": "integrity_manifest",
+      "role": "v3_artifact",
       "status": "AVAILABLE",
       "bytes": 9647,
       "sha256": "21b489e18f1170e6dbe7d862a621035a2891d112756f0c34ce7db3cf51e8f82e"
     },
     {
-      "path": "active_perception_cert/pyproject.toml",
-      "role": "project_config",
+      "path": "active_perception_cert/manifests/SHA256SUMS_v3.json",
+      "role": "v3_artifact",
+      "status": "AVAILABLE",
+      "bytes": 14227,
+      "sha256": "24f7e486dabacd02319bdabcd13809ec5b7119895718a7ac9fe63e918b9f0e1e"
+    },
+    {
+      "path": "active_perception_cert/handoff_v3/01_PAPER_WRITING_BRIEF_v3.md",
+      "role": "v3_artifact",
+      "status": "AVAILABLE",
+      "bytes": 5461,
+      "sha256": "925d6130aeafd4530f0ed9dd54e025c278c2992c4727b21246d4d4959cf7cae7"
+    },
+    {
+      "path": "active_perception_cert/handoff_v3/02_THEORY_COMPENDIUM_v3.md",
+      "role": "v3_artifact",
+      "status": "AVAILABLE",
+      "bytes": 550,
+      "sha256": "e666fff4b89f4f8e3dff583975f95bfa27cbc0b854e01acbc9c85ed12ae680ce"
+    },
+    {
+      "path": "active_perception_cert/handoff_v3/03_EXPERIMENTS_EVIDENCE_v3.md",
+      "role": "v3_artifact",
+      "status": "AVAILABLE",
+      "bytes": 8448,
+      "sha256": "1bdc3989f1c4dd9f0ee9090c55ef6b2aa54cae449069c2969b5239162faeffc4"
+    },
+    {
+      "path": "active_perception_cert/data/public_tactile/METADATA.json",
+      "role": "v3_artifact",
+      "status": "AVAILABLE",
+      "bytes": 3086,
+      "sha256": "018ee30c2db682e04daa7bb6a16bda1bc9d0f9c5a744d15b747f600be27a0f59"
+    },
+    {
+      "path": "active_perception_cert/loaders/public_tactile_adapter.py",
+      "role": "v3_artifact",
+      "status": "AVAILABLE",
+      "bytes": 3816,
+      "sha256": "33a206ed45082c4c4a217d3deb8cfc3a47210070a8ae09101731fa461870dbb9"
+    },
+    {
+      "path": "active_perception_cert/src/v3/__init__.py",
+      "role": "v3_artifact",
+      "status": "AVAILABLE",
+      "bytes": 2481,
+      "sha256": "00f5a85aa7d4dc8a00290855983b8313875131f7f5de65b030c74d0c377c7790"
+    },
+    {
+      "path": "active_perception_cert/src/v3/ceg_v3.py",
+      "role": "v3_artifact",
+      "status": "AVAILABLE",
+      "bytes": 5445,
+      "sha256": "bf7a1947b729ded739b06a39d4535e80cafb8c38efc167226201ad82e7ae45a1"
+    },
+    {
+      "path": "active_perception_cert/src/v3/coupling_sensitivity.py",
+      "role": "v3_artifact",
+      "status": "AVAILABLE",
+      "bytes": 3260,
+      "sha256": "ea71af3e412c5218baf9aab9ad0161a17bd0359db29be4518eb16c1fcfcfd71b"
+    },
+    {
+      "path": "active_perception_cert/src/v3/fem3d_hyperelastic.py",
+      "role": "v3_artifact",
+      "status": "AVAILABLE",
+      "bytes": 14945,
+      "sha256": "7d81ab6d6ef37c835309a3afb1c30d0144a60d29bfbdd0a10b6fe7c524be21d0"
+    },
+    {
+      "path": "active_perception_cert/src/v3/minimax_dp.py",
+      "role": "v3_artifact",
+      "status": "AVAILABLE",
+      "bytes": 8420,
+      "sha256": "38a67f61a08846dcab40c97cdb54de06ce3a1234e664b6466b8e868af8e9cb60"
+    },
+    {
+      "path": "active_perception_cert/src/v3/reciprocal_model.py",
+      "role": "v3_artifact",
+      "status": "AVAILABLE",
+      "bytes": 5731,
+      "sha256": "ad24fb7bbf350ce8f79bd12e28ae40a043a6c519957c5f7f2a24ef656f07d7ec"
+    },
+    {
+      "path": "active_perception_cert/src/v3/semantics.py",
+      "role": "v3_artifact",
+      "status": "AVAILABLE",
+      "bytes": 3109,
+      "sha256": "9634a5b1ea5e8849d3777ad42583885015211be356371da1950abbfcd3f26575"
+    },
+    {
+      "path": "active_perception_cert/src/v3/soft_three_load.py",
+      "role": "v3_artifact",
+      "status": "AVAILABLE",
+      "bytes": 3557,
+      "sha256": "4900886a32bfd8c5d1fa23d4f671deea5d7bff312c93cc3f537716a4aac528ed"
+    },
+    {
+      "path": "active_perception_cert/src/v3/threshold_bnb.py",
+      "role": "v3_artifact",
+      "status": "AVAILABLE",
+      "bytes": 13402,
+      "sha256": "dbb8e65d4f466742e39731e34c1c81c586091a2d94a5f804f7f8f9fecc73f97c"
+    },
+    {
+      "path": "active_perception_cert/src/v3/unknown_s_inversion.py",
+      "role": "v3_artifact",
+      "status": "AVAILABLE",
+      "bytes": 17911,
+      "sha256": "cce44b3403e8ceb4345ce8e6753736a2bde606ddb4fde408a39e6300d42d50fa"
+    },
+    {
+      "path": "active_perception_cert/src/v3/v3_verifier.py",
+      "role": "v3_artifact",
+      "status": "AVAILABLE",
+      "bytes": 28465,
+      "sha256": "cec97998bcae274a07ae18882593610445607ad6caf6283d713ebeea263fb631"
+    },
+    {
+      "path": "active_perception_cert/runs/v3/v3_exp11r_closed_loop_fem/receipt.json",
+      "role": "v3_artifact",
+      "status": "AVAILABLE",
+      "bytes": 3384,
+      "sha256": "d02c9bb6f8a804403ff4391e7d788ed0da15340c17b921f9920d4d260f7d194a"
+    },
+    {
+      "path": "active_perception_cert/runs/v3/v3_exp13r_soft_sat_fair/receipt.json",
+      "role": "v3_artifact",
+      "status": "AVAILABLE",
+      "bytes": 2310,
+      "sha256": "2aa1b9ee6766e2af3117089bd4d44fe031a219753b9f18b246a555fbe3e3d1f9"
+    },
+    {
+      "path": "active_perception_cert/runs/v3/v3_exp14_extended_gauge_nogo/receipt.json",
+      "role": "v3_artifact",
+      "status": "AVAILABLE",
+      "bytes": 4695,
+      "sha256": "4d6132d8def0855f1cb548ef00868a62a95550f58d7fa28d431d82989f840418"
+    },
+    {
+      "path": "active_perception_cert/runs/v3/v3_exp15_min_steps_hard_and_soft/receipt.json",
+      "role": "v3_artifact",
+      "status": "AVAILABLE",
+      "bytes": 4027,
+      "sha256": "930b609ae90ab0fbe5a7bccbeaeecce62d16a21c35c09405a39ec21511eba06a"
+    },
+    {
+      "path": "active_perception_cert/runs/v3/v3_exp16_actuator_coupling_and_Hc/receipt.json",
+      "role": "v3_artifact",
+      "status": "AVAILABLE",
+      "bytes": 5641,
+      "sha256": "535a6545b590e1cdf114e753c5b372d6762659af6e665bd2fd97c74aa63ce0c2"
+    },
+    {
+      "path": "active_perception_cert/runs/v3/v3_exp17_minimax_dp_and_8baselines/receipt.json",
+      "role": "v3_artifact",
+      "status": "AVAILABLE",
+      "bytes": 6045,
+      "sha256": "f0729c6f8081b48dd54c4ab016f732dc28163d4ae74732e9e06a895023028f1b"
+    },
+    {
+      "path": "active_perception_cert/runs/v3/v3_exp18_dense_fullfield_scaling/receipt.json",
+      "role": "v3_artifact",
+      "status": "AVAILABLE",
+      "bytes": 2639,
+      "sha256": "61eb9832f691b05fc8aa652ea382fbb343df6a909d3e23d936bdf633ea0799ea"
+    },
+    {
+      "path": "active_perception_cert/runs/v3/v3_exp19_reciprocal_force_vs_disp/receipt.json",
+      "role": "v3_artifact",
+      "status": "AVAILABLE",
+      "bytes": 5517,
+      "sha256": "f66f686c52116a3ccd810c89233c3122455c5e556d936fb2e5905b33a1f4d8bc"
+    },
+    {
+      "path": "active_perception_cert/runs/v3/v3_exp20_3d_nonlinear_fem/receipt.json",
+      "role": "v3_artifact",
+      "status": "AVAILABLE",
+      "bytes": 4201,
+      "sha256": "e8443a13b6a0b5a7404599fdf682b917f16ed92f73561d8814a47a878d7e92ae"
+    },
+    {
+      "path": "active_perception_cert/runs/v3/v3_exp21_public_tactile_data/receipt.json",
+      "role": "v3_artifact",
+      "status": "AVAILABLE",
+      "bytes": 8960,
+      "sha256": "8f48a92573b9bd0cb04c86c252c1134f4a95b961b1ad5d87b7c2e031fb5892c8"
+    },
+    {
+      "path": "active_perception_cert/runs/v3/v3_exp22_mech_work_codesign/receipt.json",
+      "role": "v3_artifact",
+      "status": "AVAILABLE",
+      "bytes": 2460,
+      "sha256": "a34925fff0ebe848a83986daffb5ceb1ece2b1adcb826381775f984392dee053"
+    },
+    {
+      "path": "active_perception_cert/runs/v3/v3_reg_p0_counterexamples/receipt.json",
+      "role": "v3_artifact",
+      "status": "AVAILABLE",
+      "bytes": 3103,
+      "sha256": "38f194f39bf16cba6fadc4f3497b8ba35daaadffd0c5d2a69b1ffca68638d646"
+    },
+    {
+      "path": "active_perception_cert/runs/v3/v3_exp13r_soft_sat_fair/exp13r_fair_precision.csv",
+      "role": "v3_artifact",
+      "status": "AVAILABLE",
+      "bytes": 363,
+      "sha256": "b489af0ca9df219f1524a27009fb82ce146bb2a705aa16e94e0a9cec6d14ad7a"
+    },
+    {
+      "path": "active_perception_cert/runs/v3/v3_exp14_extended_gauge_nogo/exp14_gauge_curve.csv",
+      "role": "v3_artifact",
+      "status": "AVAILABLE",
+      "bytes": 420,
+      "sha256": "ce14f9f3731f90191a8c13977d1d211ba0e361c7d1a9e1dc4357b68470da7e4c"
+    },
+    {
+      "path": "active_perception_cert/runs/v3/v3_exp15_min_steps_hard_and_soft/exp15_soft_three_load.csv",
+      "role": "v3_artifact",
+      "status": "AVAILABLE",
+      "bytes": 772,
+      "sha256": "b86092d1e9e05ef7366e474f9a25047967f6ae41d3dd85541cf1daa8cd7724b2"
+    },
+    {
+      "path": "active_perception_cert/runs/v3/v3_exp16_actuator_coupling_and_Hc/exp16_hc_coupling_scan.csv",
+      "role": "v3_artifact",
+      "status": "AVAILABLE",
+      "bytes": 689,
+      "sha256": "51a1ba8c6a3e8a5a4dc1e18fd3c6b95c3764eb5fc477caf77d01696ed7039b64"
+    },
+    {
+      "path": "active_perception_cert/runs/v3/v3_exp17_minimax_dp_and_8baselines/exp17_baselines.csv",
+      "role": "v3_artifact",
+      "status": "AVAILABLE",
+      "bytes": 664,
+      "sha256": "90e3b9aa82e9a52ad70d55f7cf22648c5340e07bed980bc4826ac4e46a2698f6"
+    },
+    {
+      "path": "active_perception_cert/runs/v3/v3_exp18_dense_fullfield_scaling/exp18_scaling_matrix.csv",
+      "role": "v3_artifact",
+      "status": "AVAILABLE",
+      "bytes": 8264,
+      "sha256": "41839a44a9060927d1ec1bfc982d7f894479f18bf7d9cf16648a862ba4fe8d9e"
+    },
+    {
+      "path": "active_perception_cert/runs/v3/v3_exp19_reciprocal_force_vs_disp/exp19_reciprocal_modes.csv",
+      "role": "v3_artifact",
+      "status": "AVAILABLE",
+      "bytes": 963,
+      "sha256": "16188c5588b43ecaaa0683af8bb776fb0c1bca90c328e6e000ef6b7af4ff3d5c"
+    },
+    {
+      "path": "active_perception_cert/runs/v3/v3_exp20_3d_nonlinear_fem/exp20_3d_hyperelastic.csv",
+      "role": "v3_artifact",
       "status": "AVAILABLE",
       "bytes": 424,
-      "sha256": "73adf606782345823f6cce98454476d64010b257fd6b4d7615aa5adb2221a9b5"
+      "sha256": "7de912383f1676b475281bdf40a23a3397039e8201373bdfe5ed4f34da9dca2c"
     },
     {
-      "path": "active_perception_cert/runs/exp01_2taxel_analytic_bench.py",
-      "role": "experiment_script",
+      "path": "active_perception_cert/runs/v3/v3_exp21_public_tactile_data/exp21_real_data_audit.csv",
+      "role": "v3_artifact",
       "status": "AVAILABLE",
-      "bytes": 12558,
-      "sha256": "c4f1789f4cb3a0881dcde20182c1b7338f3610410e336e36d61d54f8afc6a940"
+      "bytes": 1179,
+      "sha256": "e68cc4008d4efc65bb4b2e7c5724853c6f791073fb9c82c5f897c5a713085999"
     },
     {
-      "path": "active_perception_cert/runs/exp01_2taxel_analytic_bench/receipt.json",
-      "role": "run_receipt",
+      "path": "active_perception_cert/runs/v3/v3_exp22_mech_work_codesign/exp22_mech_work_pareto.csv",
+      "role": "v3_artifact",
       "status": "AVAILABLE",
-      "bytes": 9238,
-      "sha256": "0ef84a63f902190ec8c1899aa4a96325e3f62a4e438c0afa37410c0f087e46bd"
-    },
-    {
-      "path": "active_perception_cert/runs/exp02_tier0_exact_alignment.py",
-      "role": "experiment_script",
-      "status": "AVAILABLE",
-      "bytes": 15912,
-      "sha256": "f582ab05813fe685cc8c8193a1602aa2d39f0d022e8b983bba5e439aef5f41eb"
-    },
-    {
-      "path": "active_perception_cert/runs/exp02_tier0_exact_alignment/receipt.json",
-      "role": "run_receipt",
-      "status": "AVAILABLE",
-      "bytes": 20208,
-      "sha256": "6e0d6098f3715200a8bcccda84c9a1ffc77b85ff052208afc37c5890850a20ea"
-    },
-    {
-      "path": "active_perception_cert/runs/exp03_stage2_drift_and_sat_break.py",
-      "role": "experiment_script",
-      "status": "AVAILABLE",
-      "bytes": 15594,
-      "sha256": "7d399162afeb380dbe384e13853887b5203badbddfe335ad49e4aca3ea488912"
-    },
-    {
-      "path": "active_perception_cert/runs/exp03_stage2_drift_and_sat_break/receipt.json",
-      "role": "run_receipt",
-      "status": "AVAILABLE",
-      "bytes": 15083,
-      "sha256": "33810c1e1dba9b4bf3a0c4cff8d18c34232ba3e79d918c4a6d3149322f62aacc"
-    },
-    {
-      "path": "active_perception_cert/runs/exp04_drift_ceg_explorer.py",
-      "role": "experiment_script",
-      "status": "AVAILABLE",
-      "bytes": 11917,
-      "sha256": "7f4ebd5b6a44184adddca9e2b596dcc77c8ebd59530ca0cf50499fa985ad4bda"
-    },
-    {
-      "path": "active_perception_cert/runs/exp04_drift_ceg_explorer/receipt.json",
-      "role": "run_receipt",
-      "status": "AVAILABLE",
-      "bytes": 12850,
-      "sha256": "16f24aaf77150861cc8e660748f1b793ebe571169292ce52fac886966d5ded1a"
-    },
-    {
-      "path": "active_perception_cert/runs/exp05_reparam_milp_bench.py",
-      "role": "experiment_script",
-      "status": "AVAILABLE",
-      "bytes": 14507,
-      "sha256": "42eb39952a155674f42dfaffe4b18420d495bef6140f559d01da98896a004d67"
-    },
-    {
-      "path": "active_perception_cert/runs/exp05_reparam_milp_bench/receipt.json",
-      "role": "run_receipt",
-      "status": "AVAILABLE",
-      "bytes": 7188,
-      "sha256": "c851b3aaa7a36fc81de2324e1180977ac52352237c42fba0e29e3b56933b2764"
-    },
-    {
-      "path": "active_perception_cert/runs/exp06_fem_stress_test.py",
-      "role": "experiment_script",
-      "status": "AVAILABLE",
-      "bytes": 19796,
-      "sha256": "7505064ea84a0da5fead1efbf363e50d1063bf0976fc2a9a7da22740b8e90ef4"
-    },
-    {
-      "path": "active_perception_cert/runs/exp06_fem_stress_test/receipt.json",
-      "role": "run_receipt",
-      "status": "AVAILABLE",
-      "bytes": 12353,
-      "sha256": "4cd31e5a6bfb3db1b603a83e9513de4c5f42690f7fbed459eab372d51e2a0734"
-    },
-    {
-      "path": "active_perception_cert/runs/exp07_force_dependent_fem_envelope.py",
-      "role": "experiment_script",
-      "status": "AVAILABLE",
-      "bytes": 15873,
-      "sha256": "a5cdcc9e1de59e3fc82ff9f205f512d1ea4117fd6ed00411ad9b79e14211919b"
-    },
-    {
-      "path": "active_perception_cert/runs/exp07_force_dependent_fem_envelope/receipt.json",
-      "role": "run_receipt",
-      "status": "AVAILABLE",
-      "bytes": 10232,
-      "sha256": "55145472852dd47f7c6aed5d2bebcc4b5e686743a1f33c80211bd724bc3195bf"
-    },
-    {
-      "path": "active_perception_cert/runs/exp08_strong_baselines_comparison.py",
-      "role": "experiment_script",
-      "status": "AVAILABLE",
-      "bytes": 16845,
-      "sha256": "028f4452e180802e935ba3618536961f12234d4a8b05c2cba6b87478a828719e"
-    },
-    {
-      "path": "active_perception_cert/runs/exp08_strong_baselines_comparison/receipt.json",
-      "role": "run_receipt",
-      "status": "AVAILABLE",
-      "bytes": 4586,
-      "sha256": "c9664d63d1ce85b9e2636bd37081181e54cb920d7a8a98f50bfbf3c9588a6efe"
-    },
-    {
-      "path": "active_perception_cert/runs/exp09_phase_map_and_ablation.py",
-      "role": "experiment_script",
-      "status": "AVAILABLE",
-      "bytes": 19639,
-      "sha256": "d68d56dcd5bd648cd21752f641cddda8eb3ca19fbdd1ab74309fc3aab918ee29"
-    },
-    {
-      "path": "active_perception_cert/runs/exp09_phase_map_and_ablation/ablation_summary.csv",
-      "role": "dataset_csv",
-      "status": "AVAILABLE",
-      "bytes": 1504,
-      "sha256": "89a9dce0f0f8952654d764d8a630d9e6a64c14af07ac0f737cd0775f6feba2c7"
-    },
-    {
-      "path": "active_perception_cert/runs/exp09_phase_map_and_ablation/phase_map_c_vs_Fmax.csv",
-      "role": "dataset_csv",
-      "status": "AVAILABLE",
-      "bytes": 6162,
-      "sha256": "6b167a612ff1e6cc929312ac59e5d87990f9305587e3659f54827eb1419666c5"
-    },
-    {
-      "path": "active_perception_cert/runs/exp09_phase_map_and_ablation/receipt.json",
-      "role": "run_receipt",
-      "status": "AVAILABLE",
-      "bytes": 6235,
-      "sha256": "8ed2c095a16e5e3ed68c91eaf6127e8c97b5e1edbf7cef3d1c076ac0d6c7f21d"
-    },
-    {
-      "path": "active_perception_cert/runs/exp10_cert_completeness_and_fair_wcd.py",
-      "role": "experiment_script",
-      "status": "AVAILABLE",
-      "bytes": 20673,
-      "sha256": "c9d0bc88ff4ab450964b033a6049fab805bab86214cc90f1ac295f61686bbf69"
-    },
-    {
-      "path": "active_perception_cert/runs/exp10_cert_completeness_and_fair_wcd/receipt.json",
-      "role": "run_receipt",
-      "status": "AVAILABLE",
-      "bytes": 5189,
-      "sha256": "5ec3c506e54548c843a321ae17f9aa565fdab14a19b5bbbafc323720222d5db5"
-    },
-    {
-      "path": "active_perception_cert/runs/exp11_independent_fem_holdout.py",
-      "role": "experiment_script",
-      "status": "AVAILABLE",
-      "bytes": 16410,
-      "sha256": "d7c3245ea69253fab24df74b79be0c4e37a8f9e84fe550b409bf9ac032e833c3"
-    },
-    {
-      "path": "active_perception_cert/runs/exp11_independent_fem_holdout/receipt.json",
-      "role": "run_receipt",
-      "status": "AVAILABLE",
-      "bytes": 2834,
-      "sha256": "2408fb1fcfd76099042bce24b3233b3cb145ff8889b696e3a8261804e6068f0b"
-    },
-    {
-      "path": "active_perception_cert/runs/exp12_pmin_codesign_pareto.py",
-      "role": "experiment_script",
-      "status": "AVAILABLE",
-      "bytes": 13505,
-      "sha256": "1d397cd011aa2c1dfbe3026776cc6fec1348062366fb007b8ee27dd05b96df51"
-    },
-    {
-      "path": "active_perception_cert/runs/exp12_pmin_codesign_pareto/pareto_c_S_energy.csv",
-      "role": "dataset_csv",
-      "status": "AVAILABLE",
-      "bytes": 3514,
-      "sha256": "bf2eade774e5a36dadca77ec31da98ffb423e0984e975599a4878330706709c8"
-    },
-    {
-      "path": "active_perception_cert/runs/exp12_pmin_codesign_pareto/receipt.json",
-      "role": "run_receipt",
-      "status": "AVAILABLE",
-      "bytes": 4396,
-      "sha256": "4bfabd378657a3654f1beac00ec65b570aa729de8c085174b18ec99c3d43a99f"
-    },
-    {
-      "path": "active_perception_cert/runs/exp13_high_dim_and_soft_sat.py",
-      "role": "experiment_script",
-      "status": "AVAILABLE",
-      "bytes": 11912,
-      "sha256": "a435242a068b0e1a158fd075858cca2459e6c001e597e74eb6f03b69c4f07df5"
-    },
-    {
-      "path": "active_perception_cert/runs/exp13_high_dim_and_soft_sat/receipt.json",
-      "role": "run_receipt",
-      "status": "AVAILABLE",
-      "bytes": 3338,
-      "sha256": "77415e617b969b68e520523d0b603d5469400dcf4a4c0d7a43279f2ddb88802d"
-    },
-    {
-      "path": "active_perception_cert/src/__init__.py",
-      "role": "source_code",
-      "status": "AVAILABLE",
-      "bytes": 59,
-      "sha256": "5be0a06e996877eec6bf7ad70d3064f95f27ff709a41bd43d9ef5b709ef73a81"
-    },
-    {
-      "path": "active_perception_cert/src/models/__init__.py",
-      "role": "source_code",
-      "status": "AVAILABLE",
-      "bytes": 1041,
-      "sha256": "13715a5beb81ff759517e92090d213d525c706d1d9039f8250b9de6986736958"
-    },
-    {
-      "path": "active_perception_cert/src/models/drift_array.py",
-      "role": "source_code",
-      "status": "AVAILABLE",
-      "bytes": 11109,
-      "sha256": "79bdef6419969c48646fb9616af1357742b748084cd113b343b90481378a828e"
-    },
-    {
-      "path": "active_perception_cert/src/models/fem_continuum.py",
-      "role": "source_code",
-      "status": "AVAILABLE",
-      "bytes": 14264,
-      "sha256": "f41b463ff5477448779db861c9d06ad46fb17877c7b8236054a4ce4c320656c7"
-    },
-    {
-      "path": "active_perception_cert/src/models/operators.py",
-      "role": "source_code",
-      "status": "AVAILABLE",
-      "bytes": 7464,
-      "sha256": "7e7b1150835be8ce8d36c07f9cf320ada771345b140a41dd97cf3d2cc3dba3ab"
-    },
-    {
-      "path": "active_perception_cert/src/models/taxel2_press.py",
-      "role": "source_code",
-      "status": "AVAILABLE",
-      "bytes": 11678,
-      "sha256": "9954c902093f172099052f3e41d6326b53f87f554df43cfb2f8ca53da591ad53"
-    },
-    {
-      "path": "active_perception_cert/src/solvers/__init__.py",
-      "role": "source_code",
-      "status": "AVAILABLE",
-      "bytes": 1782,
-      "sha256": "367147f60af7cc2ca07e6371173f9989f457669da902290411a8fe941e270619"
-    },
-    {
-      "path": "active_perception_cert/src/solvers/baselines_drift.py",
-      "role": "source_code",
-      "status": "AVAILABLE",
-      "bytes": 11493,
-      "sha256": "177f148afbabc49cfaeaf4a581aaea5996264cb849a3dbfb9469e085f44644b1"
-    },
-    {
-      "path": "active_perception_cert/src/solvers/ceg_drift_explorer.py",
-      "role": "source_code",
-      "status": "AVAILABLE",
-      "bytes": 11469,
-      "sha256": "ea91a8dc1dc98f59b25a06f41239ede5d59fc1e0e7917da4710cea04f9749aa9"
-    },
-    {
-      "path": "active_perception_cert/src/solvers/ceg_explorer.py",
-      "role": "source_code",
-      "status": "AVAILABLE",
-      "bytes": 9082,
-      "sha256": "82e3a95f227f2a24f9c9e2b4def625f65ffbd4120e311b00dfd3558d0d500aa6"
-    },
-    {
-      "path": "active_perception_cert/src/solvers/reparam_drift_inversion.py",
-      "role": "source_code",
-      "status": "AVAILABLE",
-      "bytes": 20333,
-      "sha256": "db52fe559be083ede3a9aed6a19647cf955ae7e170ab3567b05bfc4722d1dcad"
-    },
-    {
-      "path": "active_perception_cert/src/solvers/seq_drift_inversion.py",
-      "role": "source_code",
-      "status": "AVAILABLE",
-      "bytes": 11987,
-      "sha256": "c3306a1583262df6293a3341f230c3935f4a7fcbdb4913931a1e1e7eb65872ab"
-    },
-    {
-      "path": "active_perception_cert/src/solvers/set_inversion.py",
-      "role": "source_code",
-      "status": "AVAILABLE",
-      "bytes": 15691,
-      "sha256": "823686d55e6bcb86bbcfb77314ed6c2fe22d82460489036ed4a1962217eecce6"
-    },
-    {
-      "path": "active_perception_cert/src/solvers/soft_sat_inversion.py",
-      "role": "source_code",
-      "status": "AVAILABLE",
-      "bytes": 10478,
-      "sha256": "ccbe47b36a4e27f43b3547ddb61a69ddf4936228b671ab29fb5915df01a2a091"
-    },
-    {
-      "path": "active_perception_cert/src/solvers/tier0_interface.py",
-      "role": "source_code",
-      "status": "AVAILABLE",
-      "bytes": 19066,
-      "sha256": "52a4790b6db8a9484806c68e9d90cb53883fd5a672f08a174b53ae08c6d4da44"
-    },
-    {
-      "path": "active_perception_cert/src/verify/__init__.py",
-      "role": "source_code",
-      "status": "AVAILABLE",
-      "bytes": 2282,
-      "sha256": "e52bd318018f31d0543b4cbffc01e00045efdb2390c0c149283af016e8a8e96c"
-    },
-    {
-      "path": "active_perception_cert/src/verify/certificates.py",
-      "role": "source_code",
-      "status": "AVAILABLE",
-      "bytes": 60538,
-      "sha256": "3f572153f8f166a5dafed60e54cf76a9c5081d1eae288c814953961d43582f84"
-    },
-    {
-      "path": "active_perception_cert/src/verify/integrity.py",
-      "role": "source_code",
-      "status": "AVAILABLE",
-      "bytes": 4469,
-      "sha256": "d4870a80c14e03d8a774b8984b05613c8141f328c93dfc7ae2ee0e139b4f8cca"
+      "bytes": 2582,
+      "sha256": "6a08cc532ea8873052345245bbab3d8746948389eb2fdc7e855c3a1058daa3f1"
     }
   ],
   "evidence_indexes": [
@@ -645,46 +556,37 @@
   },
   "known_gaps": [
     {
-      "gap_id": "GAP-01",
-      "description": "Dense simultaneous multi-taxel saturation across large N causes exponential saturation-mode growth without subgraph decomposition.",
-      "affected_scope": "N >= 8 dense-load regimes (exp13)",
-      "severity": "MEDIUM",
-      "resolution_condition": "Implement connected-component / graph-coloring mode decomposition in reparam_drift_inversion.py."
-    },
-    {
-      "gap_id": "GAP-02",
-      "description": "No physical hardware or real tactile sensor experiments have been performed.",
-      "affected_scope": "All claims (exp01-exp13 are exact-rational or 2D scikit-fem simulations)",
+      "id": "GAP-01",
       "severity": "HIGH",
-      "resolution_condition": "Calibrate rho_i(p_t) on physical tactile array hardware under controlled drift and run closed-loop validation."
+      "scope": "hardware",
+      "description": "No custom physical hardware trials; exp21 is offline replay of dexrob/BioTac_slide_20_50 lacking Young's modulus [Pa] and hardware S.",
+      "resolution": "Future real-robot closed-loop test."
     },
     {
-      "gap_id": "GAP-03",
-      "description": "Static calibration drift (g, b) assumed constant within each T-step episode.",
-      "affected_scope": "Stage 2-7 solvers (AP-T-03 to AP-T-13)",
+      "id": "GAP-02",
       "severity": "MEDIUM",
-      "resolution_condition": "Extend constraints to bounded-rate time-varying drift |g_t - g_{t-1}| <= Delta_g."
+      "scope": "theory_sync",
+      "description": "02_THEORY_COMPENDIUM_v3.md is PENDING_AP_T_SYNC; v3.0-final tag deferred until synced.",
+      "resolution": "Sync AP-T Stage 11 compendium and tag v3.0-final."
     },
     {
-      "gap_id": "GAP-04",
-      "description": "Out-of-distribution (OOD) extreme FEM inclusions exceed fit-calibrated rho_i(p_t), yielding 40.0% coverage and 7/20 empty abstentions.",
-      "affected_scope": "exp11 OOD challenge split",
+      "id": "GAP-03",
       "severity": "MEDIUM",
-      "resolution_condition": "Online residual-triggered envelope widening or OOD detector before certification."
+      "scope": "backends",
+      "description": "pyscipopt, scip, soplex, gmpy2, febio, dolfinx, sofa are not installed; exp20 uses self-built scikit-fem 3D Q1 Neo-Hookean FEM.",
+      "resolution": "Optional external solver installation."
+    },
+    {
+      "id": "GAP-04",
+      "severity": "MEDIUM",
+      "scope": "scaling_and_ood",
+      "description": "exp18 tight-budget leaves 42/90 UNRESOLVED; exp20 OOD_10 drops to 8/10 coverage with 1/1 false cert; exp21 mat4 is MODEL_INCONSISTENT.",
+      "resolution": "Larger budgets and viscoelastic/OOD envelopes."
     }
   ],
   "validation": {
-    "local": {
-      "status": "PASS",
-      "details": "43-file SHA256SUMS.json verified (0 missing, 0 mismatches); secret & local-path scan clean (0 hits); exp01-exp13 all GATE=PASS."
-    },
-    "remote": {
-      "status": "NOT_RUN",
-      "details": "Remote push to origin/main executed after this manifest snapshot is committed; verify post-push via git ls-remote origin."
-    },
-    "cold_read": {
-      "status": "NOT_RUN",
-      "details": "Cold-read verification by an independent zero-context reader has not been executed yet."
-    }
+    "local": "PASS (v2 43/43 intact; v3 manifest verified; all v3 Stage 8-10 gates PASS)",
+    "remote": "NOT_RUN",
+    "cold_read": "NOT_RUN"
   }
 }
