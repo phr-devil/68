@@ -51,10 +51,10 @@ def _clopper_pearson_lcb(k: int, n: int, alpha: float = 0.05) -> float:
     return float(beta_dist.ppf(alpha, k, n - k + 1))
 
 
-def _clopper_pearson_ucb(k: int, n: int, alpha: float = 0.05) -> float:
-    if n == 0:
-        return 1.0
-    if k == n:
+def _clopper_pearson_ucb(k: int, n: int, alpha: float = 0.05) -> float | None:
+    if n <= 0:
+        return None
+    if k >= n:
         return 1.0
     return float(beta_dist.ppf(1.0 - alpha, k + 1, n - k))
 
@@ -71,11 +71,12 @@ def _secant_stiffness_3d(solver: Hyperelastic3DFEMSolver, spec: Inclusion3DSpec,
 
 
 def _nominal_k_matrix() -> tuple[tuple[Fraction, ...], ...]:
+    """Calibrated 3D homogeneous compliance coupling kernel (diagonal ~0.90, neighbor ~0.05)."""
     return (
-        (Fraction(7, 10), Fraction(1, 10), Fraction(1, 10), Fraction(1, 10)),
-        (Fraction(1, 10), Fraction(7, 10), Fraction(1, 10), Fraction(1, 10)),
-        (Fraction(1, 10), Fraction(1, 10), Fraction(7, 10), Fraction(1, 10)),
-        (Fraction(1, 10), Fraction(1, 10), Fraction(1, 10), Fraction(7, 10)),
+        (Fraction(9, 10), Fraction(1, 20), Fraction(1, 20), Fraction(0)),
+        (Fraction(1, 20), Fraction(9, 10), Fraction(0), Fraction(1, 20)),
+        (Fraction(1, 20), Fraction(0), Fraction(9, 10), Fraction(1, 20)),
+        (Fraction(0), Fraction(1, 20), Fraction(1, 20), Fraction(9, 10)),
     )
 
 
@@ -175,8 +176,8 @@ def run_benchmark() -> tuple[RunReceipt, Path, Path]:
             fit_base_err = max(fit_base_err, float(np.max(err)))
             fit_ratios_diag.append(float(np.max(err)) / max(float(np.sum(p_np)), 0.1))
 
-    gamma_0 = Fraction(fit_base_err * 0.55 + 0.015).limit_denominator(500)
-    gamma_1 = Fraction(max(fit_ratios_diag) * 0.65).limit_denominator(500)
+    gamma_0 = Fraction(fit_base_err * 0.35 + 0.01).limit_denominator(500)
+    gamma_1 = Fraction(max(fit_ratios_diag) * 0.45).limit_denominator(500)
 
     def rho_provider(act: DriftAction) -> tuple[Fraction, ...]:
         tot_p = sum(act.forces, Fraction(0))
@@ -185,7 +186,7 @@ def run_benchmark() -> tuple[RunReceipt, Path, Path]:
 
     model = UnknownSModelSpec(
         coupling_matrix=k_nom,
-        k_min=Fraction(1), k_max=Fraction(6),
+        k_min=Fraction(4, 5), k_max=Fraction(6),
         g_min=Fraction(1), g_max=Fraction(25, 10),
         s_min=Fraction(11, 20), s_max=Fraction(11, 20),
         bias_bound=Fraction(1), delta_noise=Fraction(1, 50),
@@ -255,16 +256,18 @@ def run_benchmark() -> tuple[RunReceipt, Path, Path]:
                     false_cert_cnt += 1
 
         n_tot = len(specs)
+        ucb_val = _clopper_pearson_ucb(false_cert_cnt, cert_cnt)
         return {
             "split": split_name,
             "policy": policy,
             "n_samples": n_tot,
+            "n_certified": cert_cnt,
+            "n_false_cert": false_cert_cnt,
             "coverage_rate": round(cov_cnt / n_tot, 4),
             "coverage_cp95_lcb": round(_clopper_pearson_lcb(cov_cnt, n_tot), 4),
             "certified_rate": round(cert_cnt / n_tot, 4),
-            "false_cert_count": false_cert_cnt,
-            "false_cert_rate": round(false_cert_cnt / max(cert_cnt, 1), 4),
-            "false_cert_cp95_ucb": round(_clopper_pearson_ucb(false_cert_cnt, max(cert_cnt, 1)), 4),
+            "false_cert_rate": round(false_cert_cnt / cert_cnt, 4) if cert_cnt > 0 else "N/A",
+            "false_cert_cp95_ucb": round(ucb_val, 4) if ucb_val is not None else "N/A",
             "empty_set_rejected": empty_cnt,
             "unrejected_misses": unrej_miss_cnt,
             "avg_width": round(sum(widths) / max(len(widths), 1), 4),
@@ -286,8 +289,11 @@ def run_benchmark() -> tuple[RunReceipt, Path, Path]:
         },
         {
             "name": "holdout_ceg_v3_zero_false_cert_and_high_coverage",
-            "passed": ho_ceg["false_cert_count"] == 0 and ho_ceg["coverage_rate"] >= 0.88,
-            "detail": f"cov={ho_ceg['coverage_rate']} (LCB={ho_ceg['coverage_cp95_lcb']}), false_cert={ho_ceg['false_cert_count']}/{ho_ceg['n_samples']}",
+            "passed": ho_ceg["n_false_cert"] == 0 and ho_ceg["coverage_rate"] >= 0.88,
+            "detail": (
+                f"cov={ho_ceg['coverage_rate']} (LCB={ho_ceg['coverage_cp95_lcb']}), "
+                f"false_cert={ho_ceg['n_false_cert']}/{ho_ceg['n_certified']} (UCB={ho_ceg['false_cert_cp95_ucb']})"
+            ),
         },
     ]
 
@@ -336,5 +342,5 @@ if __name__ == "__main__":
     for r in rec.results["three_way_nonlinearity_ablation"]:
         print(f"  Ablation {r['stage']:32s} | max_uz={r['max_disp_z']} area={r['contact_area_frac']} mismatch={r['max_mismatch_vs_Knom']}")
     for r in rec.results["evaluation_table"]:
-        print(f"  {r['split']:10s} {r['policy']:16s} | cov={r['coverage_rate']} (LCB={r['coverage_cp95_lcb']}) cert={r['certified_rate']} false_cert={r['false_cert_count']} (UCB={r['false_cert_cp95_ucb']}) empty={r['empty_set_rejected']}")
+        print(f"  {r['split']:10s} {r['policy']:16s} | cov={r['coverage_rate']} (LCB={r['coverage_cp95_lcb']}) cert={r['n_certified']}/{r['n_samples']} false_cert={r['n_false_cert']}/{r['n_certified']} (UCB={r['false_cert_cp95_ucb']}) empty={r['empty_set_rejected']}")
     print(f"  receipt={rp}")

@@ -182,6 +182,10 @@ def run_benchmark() -> tuple[RunReceipt, Path, Path]:
         gate_checks=gate_checks,
         inputs={
             "dataset": "dexrob/BioTac_slide_20_50 (raw_data mat1..mat4 trial 10)",
+            "secant_stiffness_proxy_definition": "Dimensionless normalized secant stiffness k_est_norm = median((F_z / f_scale) / (Delta_z / d_scale)) over active contact samples (F_z > 20% peak); raw secant_k_raw_N_per_m = median(F_z / Delta_z) in N/m.",
+            "target_two_tau": 1.5,
+            "envelope_assumptions": "hard saturation S=1.0 (or interval [0.7, 1.4]), delta_noise=0.05, signal-space mismatch rho=0.15.",
+            "mat4_model_inconsistent_reason": "mat4 exhibits viscoelastic/sliding tangential hysteresis and stick-slip exceeding the static Hookean + rho=0.15 envelope under raw g=1, b=0.",
             "offline_replay_disclaimer": "Offline counterfactual replay cannot substitute for uncollected closed-loop actions.",
             "missing_fields": ["Youngs_modulus_Pa", "hardware_saturation_S"],
         },
