@@ -8,7 +8,7 @@
 | :--- | :--- | :--- |
 | `readme` | [`README.md`](README.md) | Project overview, core claims, limitations & receive protocol |
 | `agents` | [`AGENTS.md`](AGENTS.md) | Read-only AI/collaborator rules & permission boundaries |
-| `theory` | [`active_perception_cert/handoff_v3/02_THEORY_COMPENDIUM_v3.md`](active_perception_cert/handoff_v3/02_THEORY_COMPENDIUM_v3.md) | v3.0 theory compendium (`PENDING_AP_T_SYNC`; v2.0 in `handoff/02_THEORY_COMPENDIUM.md`) |
+| `theory` | [`active_perception_cert/handoff_v3/02_THEORY_COMPENDIUM_v3.md`](active_perception_cert/handoff_v3/02_THEORY_COMPENDIUM_v3.md) | Authoritative AP-T v3.0 theory compendium (`V3-T1`–`V3-T6`, `V3-L1`–`V3-L2`, Ch. 1–6) |
 | `algorithm` | [`ALGORITHM.md`](ALGORITHM.md) | Solver architecture, `Fraction` isolation & v3.0 module map |
 | `results` | [`active_perception_cert/handoff_v3/03_EXPERIMENTS_EVIDENCE_v3.md`](active_perception_cert/handoff_v3/03_EXPERIMENTS_EVIDENCE_v3.md) | Auto-generated verified metrics from all v3.0 experiments |
 | `reproduction` | [`REPRODUCE.md`](REPRODUCE.md) | Environment, SHA-256 check & reproduction commands |

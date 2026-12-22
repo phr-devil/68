@@ -4,9 +4,9 @@
   "manuscript_id": "NOT_ASSIGNED",
   "mode": "GITHUB_HANDOFF",
   "repository": "https://github.com/phr-devil/68.git",
-  "source_commit": "61d0b1db11a0e97f68949f3d60ea1fc3547e4ff5",
-  "source_tag": "ap-v3.0-pending-tag",
-  "delivery_id": "ap-v3.0-stage11-g13-handoff-20261222",
+  "source_commit": "f1c5f690aedf368e10b99612bd0f62d6485f594e",
+  "source_tag": "v3.0-final",
+  "delivery_id": "ap-v3.0-final-g13-handoff-20261222",
   "scope": {
     "goal": "Self-contained AP-v3.0 engineering implementation, Proof-Carrying B&B + Fraction verification, exact Minimax DP, 3D Neo-Hookean FEM, and BioTac counterfactual audit (on branch ap-v3.0; frozen v2.0-final preserved on main @ 0fbb8ed7).",
     "included_claims": [
@@ -87,8 +87,8 @@
       "path": "README.md",
       "role": "v3_artifact",
       "status": "AVAILABLE",
-      "bytes": 5108,
-      "sha256": "5e5ba1ecd72a0b8dfb2d27c4804d3a4c72cdd482e19c80abab0dc1226c85abce"
+      "bytes": 5112,
+      "sha256": "6e0ffff352df859ad034efcc82eade9f471cf0c494b749cbb86b426759c81409"
     },
     {
       "path": "REPRODUCE.md",
@@ -122,8 +122,8 @@
       "path": "active_perception_cert/manifests/SHA256SUMS_v3.json",
       "role": "v3_artifact",
       "status": "AVAILABLE",
-      "bytes": 14227,
-      "sha256": "24f7e486dabacd02319bdabcd13809ec5b7119895718a7ac9fe63e918b9f0e1e"
+      "bytes": 14229,
+      "sha256": "dd77d41bb4cdeaf8243ee8240fcf249de50782cd9b6a172ff9483303dc932475"
     },
     {
       "path": "active_perception_cert/handoff_v3/01_PAPER_WRITING_BRIEF_v3.md",
@@ -136,8 +136,8 @@
       "path": "active_perception_cert/handoff_v3/02_THEORY_COMPENDIUM_v3.md",
       "role": "v3_artifact",
       "status": "AVAILABLE",
-      "bytes": 550,
-      "sha256": "e666fff4b89f4f8e3dff583975f95bfa27cbc0b854e01acbc9c85ed12ae680ce"
+      "bytes": 49474,
+      "sha256": "e29d8349da4d1da1c784d0b4e2e671961680941e5d4c134d3a0d3fd5bacddd47"
     },
     {
       "path": "active_perception_cert/handoff_v3/03_EXPERIMENTS_EVIDENCE_v3.md",
@@ -561,13 +561,6 @@
       "scope": "hardware",
       "description": "No custom physical hardware trials; exp21 is offline replay of dexrob/BioTac_slide_20_50 lacking Young's modulus [Pa] and hardware S.",
       "resolution": "Future real-robot closed-loop test."
-    },
-    {
-      "id": "GAP-02",
-      "severity": "MEDIUM",
-      "scope": "theory_sync",
-      "description": "02_THEORY_COMPENDIUM_v3.md is PENDING_AP_T_SYNC; v3.0-final tag deferred until synced.",
-      "resolution": "Sync AP-T Stage 11 compendium and tag v3.0-final."
     },
     {
       "id": "GAP-03",
