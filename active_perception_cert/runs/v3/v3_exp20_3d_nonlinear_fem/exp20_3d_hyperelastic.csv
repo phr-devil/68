@@ -1,0 +1,5 @@
+split,policy,n_samples,coverage_rate,coverage_cp95_lcb,certified_rate,false_cert_count,false_cert_rate,false_cert_cp95_ucb,empty_set_rejected,unrejected_misses,avg_width
+HoldOut_25,ceg_v3,25,0.88,0.7183,0.0,0,0.0,0.95,0,3,5.0
+HoldOut_25,fixed_multilevel,25,0.88,0.7183,0.0,0,0.0,0.95,0,3,5.0
+HoldOut_25,random,25,0.88,0.7183,0.0,0,0.0,0.95,0,3,5.0
+OOD_10,ceg_v3,10,0.7,0.3934,0.0,0,0.0,0.95,0,3,5.0

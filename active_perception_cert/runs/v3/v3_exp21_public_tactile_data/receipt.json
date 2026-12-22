@@ -1,0 +1,243 @@
+{
+  "elapsed_seconds": 0.6721,
+  "exp_id": "v3_exp21_public_tactile_data",
+  "gate_checks": [
+    {
+      "detail": "files=12, total_bytes=862730",
+      "name": "public_real_tactile_data_verified_with_sha256",
+      "passed": true
+    },
+    {
+      "detail": "audit_rows=16",
+      "name": "four_counterfactual_audits_completed",
+      "passed": true
+    }
+  ],
+  "gate_status": "PASS",
+  "inputs": {
+    "dataset": "dexrob/BioTac_slide_20_50 (raw_data mat1..mat4 trial 10)",
+    "missing_fields": [
+      "Youngs_modulus_Pa",
+      "hardware_saturation_S"
+    ],
+    "offline_replay_disclaimer": "Offline counterfactual replay cannot substitute for uncollected closed-loop actions."
+  },
+  "lp_calls": 0,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python_version": "3.12.10",
+  "results": {
+    "audit_rows": [
+      {
+        "experiment": "1_raw_signal_identifiability",
+        "k1_width": 1.5295,
+        "k_est_norm": 2.8805,
+        "material": "mat1",
+        "secant_k_raw_N_per_m": 23600.64,
+        "status": "AMBIGUOUS_NOW"
+      },
+      {
+        "experiment": "2_controlled_gb_intervention",
+        "k1_width": 6.5576,
+        "k_est_norm": 2.8805,
+        "material": "mat1",
+        "secant_k_raw_N_per_m": 23600.64,
+        "status": "AMBIGUOUS_NOW"
+      },
+      {
+        "experiment": "3_unknown_S_interval",
+        "k1_width": 9.5,
+        "k_est_norm": 2.8805,
+        "material": "mat1",
+        "secant_k_raw_N_per_m": 23600.64,
+        "status": "AMBIGUOUS_NOW"
+      },
+      {
+        "experiment": "4_single_load_offline_replay",
+        "k1_width": 9.5,
+        "k_est_norm": 2.8805,
+        "material": "mat1",
+        "secant_k_raw_N_per_m": 23600.64,
+        "status": "AMBIGUOUS_NOW"
+      },
+      {
+        "experiment": "1_raw_signal_identifiability",
+        "k1_width": 0.8536,
+        "k_est_norm": 1.9184,
+        "material": "mat2",
+        "secant_k_raw_N_per_m": 17250.31,
+        "status": "POSTERIOR_CERTIFIED"
+      },
+      {
+        "experiment": "2_controlled_gb_intervention",
+        "k1_width": 3.1744,
+        "k_est_norm": 1.9184,
+        "material": "mat2",
+        "secant_k_raw_N_per_m": 17250.31,
+        "status": "AMBIGUOUS_NOW"
+      },
+      {
+        "experiment": "3_unknown_S_interval",
+        "k1_width": 3.9837,
+        "k_est_norm": 1.9184,
+        "material": "mat2",
+        "secant_k_raw_N_per_m": 17250.31,
+        "status": "AMBIGUOUS_NOW"
+      },
+      {
+        "experiment": "4_single_load_offline_replay",
+        "k1_width": 9.5,
+        "k_est_norm": 1.9184,
+        "material": "mat2",
+        "secant_k_raw_N_per_m": 17250.31,
+        "status": "AMBIGUOUS_NOW"
+      },
+      {
+        "experiment": "1_raw_signal_identifiability",
+        "k1_width": 1.1862,
+        "k_est_norm": 2.68,
+        "material": "mat3",
+        "secant_k_raw_N_per_m": 23340.99,
+        "status": "POSTERIOR_CERTIFIED"
+      },
+      {
+        "experiment": "2_controlled_gb_intervention",
+        "k1_width": 4.8244,
+        "k_est_norm": 2.68,
+        "material": "mat3",
+        "secant_k_raw_N_per_m": 23340.99,
+        "status": "AMBIGUOUS_NOW"
+      },
+      {
+        "experiment": "3_unknown_S_interval",
+        "k1_width": 5.8597,
+        "k_est_norm": 2.68,
+        "material": "mat3",
+        "secant_k_raw_N_per_m": 23340.99,
+        "status": "AMBIGUOUS_NOW"
+      },
+      {
+        "experiment": "4_single_load_offline_replay",
+        "k1_width": 9.5,
+        "k_est_norm": 2.68,
+        "material": "mat3",
+        "secant_k_raw_N_per_m": 23340.99,
+        "status": "AMBIGUOUS_NOW"
+      },
+      {
+        "experiment": "1_raw_signal_identifiability",
+        "k1_width": "NA",
+        "k_est_norm": 3.3819,
+        "material": "mat4",
+        "secant_k_raw_N_per_m": 32529.91,
+        "status": "MODEL_INCONSISTENT"
+      },
+      {
+        "experiment": "2_controlled_gb_intervention",
+        "k1_width": 1.9644,
+        "k_est_norm": 3.3819,
+        "material": "mat4",
+        "secant_k_raw_N_per_m": 32529.91,
+        "status": "AMBIGUOUS_NOW"
+      },
+      {
+        "experiment": "3_unknown_S_interval",
+        "k1_width": 1.9644,
+        "k_est_norm": 3.3819,
+        "material": "mat4",
+        "secant_k_raw_N_per_m": 32529.91,
+        "status": "AMBIGUOUS_NOW"
+      },
+      {
+        "experiment": "4_single_load_offline_replay",
+        "k1_width": 9.5,
+        "k_est_norm": 3.3819,
+        "material": "mat4",
+        "secant_k_raw_N_per_m": 32529.91,
+        "status": "AMBIGUOUS_NOW"
+      }
+    ],
+    "csv_path": "runs/v3/v3_exp21_public_tactile_data/exp21_real_data_audit.csv",
+    "dataset_files": [
+      {
+        "bytes": 86141,
+        "file": "mat1_10_bio.csv",
+        "sha256": "a72f02bd79cb82c16a0e17ff360f36d3e629870b270fa8756046c6c541f493fc",
+        "url": "https://raw.githubusercontent.com/dexrob/BioTac_slide_20_50/master/raw_data/mat1/mat1_10_bio.csv"
+      },
+      {
+        "bytes": 48549,
+        "file": "mat1_10_cp.csv",
+        "sha256": "898ad0df9c2d7d267a8265b5fdefcd67c7a8ce48e66267795bd2f5eb58e0952b",
+        "url": "https://raw.githubusercontent.com/dexrob/BioTac_slide_20_50/master/raw_data/mat1/mat1_10_cp.csv"
+      },
+      {
+        "bytes": 37346,
+        "file": "mat1_10_cw.csv",
+        "sha256": "a1fb5637eb9e421bf30e727a1a00a1bca793385841b634501ec0b62191bd740e",
+        "url": "https://raw.githubusercontent.com/dexrob/BioTac_slide_20_50/master/raw_data/mat1/mat1_10_cw.csv"
+      },
+      {
+        "bytes": 118209,
+        "file": "mat2_10_bio.csv",
+        "sha256": "5a50599474f593d965e57291f6695cba2ab998d2f2fa48282555c68c875f9ba7",
+        "url": "https://raw.githubusercontent.com/dexrob/BioTac_slide_20_50/master/raw_data/mat2/mat2_10_bio.csv"
+      },
+      {
+        "bytes": 64448,
+        "file": "mat2_10_cp.csv",
+        "sha256": "1d69c8252d9579e16b7f14a661195b18a2436c3a684475ae4999327723733bdb",
+        "url": "https://raw.githubusercontent.com/dexrob/BioTac_slide_20_50/master/raw_data/mat2/mat2_10_cp.csv"
+      },
+      {
+        "bytes": 49584,
+        "file": "mat2_10_cw.csv",
+        "sha256": "2d72d6cc704f52300aea8f4bab23951f7108c97ed0ebe2ee3027823390d227c0",
+        "url": "https://raw.githubusercontent.com/dexrob/BioTac_slide_20_50/master/raw_data/mat2/mat2_10_cw.csv"
+      },
+      {
+        "bytes": 115826,
+        "file": "mat3_10_bio.csv",
+        "sha256": "43975c64c86448e28e732942cc0f024167aa1fdc742e2d537470a330092e6955",
+        "url": "https://raw.githubusercontent.com/dexrob/BioTac_slide_20_50/master/raw_data/mat3/mat3_10_bio.csv"
+      },
+      {
+        "bytes": 63617,
+        "file": "mat3_10_cp.csv",
+        "sha256": "582a8beac1f5524396aa814035886e7942f7ac75418e7fb71843d1e690c9cee7",
+        "url": "https://raw.githubusercontent.com/dexrob/BioTac_slide_20_50/master/raw_data/mat3/mat3_10_cp.csv"
+      },
+      {
+        "bytes": 48989,
+        "file": "mat3_10_cw.csv",
+        "sha256": "b5ecbcb72fbd706fe4527cdef4fdefb971e9ca2344744c564340aa961a92caad",
+        "url": "https://raw.githubusercontent.com/dexrob/BioTac_slide_20_50/master/raw_data/mat3/mat3_10_cw.csv"
+      },
+      {
+        "bytes": 115528,
+        "file": "mat4_10_bio.csv",
+        "sha256": "1a6185d8de142fa14b62a2a7973b0edb48282b8aa9c8f2f59a731b08552f2f2e",
+        "url": "https://raw.githubusercontent.com/dexrob/BioTac_slide_20_50/master/raw_data/mat4/mat4_10_bio.csv"
+      },
+      {
+        "bytes": 64698,
+        "file": "mat4_10_cp.csv",
+        "sha256": "af5c6a0d47be06d95c34fcd39c3e62a5c8361c1ff7f0b4bc0c3f1328750ccf21",
+        "url": "https://raw.githubusercontent.com/dexrob/BioTac_slide_20_50/master/raw_data/mat4/mat4_10_cp.csv"
+      },
+      {
+        "bytes": 49795,
+        "file": "mat4_10_cw.csv",
+        "sha256": "899c2aec1c1b3346f38a90c328d41795f3bcfd901234b06ee1b3732e81b81c22",
+        "url": "https://raw.githubusercontent.com/dexrob/BioTac_slide_20_50/master/raw_data/mat4/mat4_10_cw.csv"
+      }
+    ]
+  },
+  "schema_version": "1.0.0",
+  "seed": 20260423,
+  "solver_versions": {
+    "numpy": "2.5.4",
+    "python": "3.12.10",
+    "scipy": "1.18.1"
+  },
+  "timestamp_utc": "2026-12-22T06:03:42.689251+00:00"
+}

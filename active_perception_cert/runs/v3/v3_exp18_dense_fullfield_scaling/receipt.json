@@ -1,15 +1,15 @@
 {
-  "elapsed_seconds": 64.5526,
+  "elapsed_seconds": 86.4901,
   "exp_id": "v3_exp18_dense_fullfield_scaling",
   "gate_checks": [
     {
-      "detail": "tau=0.5: enum=AMBIGUOUS_NOW bnb=AMBIGUOUS_NOW; tau=0.7: enum=POSTERIOR_CERTIFIED bnb=POSTERIOR_CERTIFIED",
+      "detail": "tau=0.5: enum=POSTERIOR_CERTIFIED bnb=POSTERIOR_CERTIFIED; tau=0.025: enum=AMBIGUOUS_NOW bnb=AMBIGUOUS_NOW",
       "name": "bnb_matches_leaf_enum_zero_false_pruning",
       "passed": true
     },
     {
-      "detail": "total_configs=90, resolved=58, unresolved=32",
-      "name": "scaling_matrix_completed_with_honest_unresolved",
+      "detail": "total=90, cert=44, ambig=4, unres=42, avg_ver_cert=0.010629s, avg_ver_unres=0.000000s",
+      "name": "scaling_matrix_completed_with_verified_certificates",
       "passed": true
     }
   ],
@@ -38,14 +38,64 @@
     "max_nodes": 256,
     "timeout_s": 1.5
   },
-  "lp_calls": 15147,
+  "lp_calls": 21694,
   "platform": "Windows-11-10.0.26300-SP0",
   "python_version": "3.12.10",
   "results": {
+    "ambiguous_configs": 4,
+    "avg_verifier_seconds_certified": 0.010629,
+    "avg_verifier_seconds_unresolved": 0.0,
+    "certified_configs": 44,
     "csv_path": "runs/v3/v3_exp18_dense_fullfield_scaling/exp18_scaling_matrix.csv",
-    "resolved_configs": 58,
+    "fraction_vs_flint_benchmark": [
+      {
+        "N": 8,
+        "flint_s": 8.3e-05,
+        "fraction_s": 0.000306,
+        "speedup_x": 3.69
+      },
+      {
+        "N": 16,
+        "flint_s": 0.000247,
+        "fraction_s": 0.000959,
+        "speedup_x": 3.89
+      },
+      {
+        "N": 32,
+        "flint_s": 0.000844,
+        "fraction_s": 0.003383,
+        "speedup_x": 4.01
+      }
+    ],
+    "relaxed_budget_hard_subset": [
+      {
+        "N": 8,
+        "nodes_expanded": 19,
+        "solve_seconds": 0.103359,
+        "status": "POSTERIOR_CERTIFIED",
+        "timed_out": false,
+        "verifier_seconds": 0.005002
+      },
+      {
+        "N": 16,
+        "nodes_expanded": 35,
+        "solve_seconds": 0.365923,
+        "status": "POSTERIOR_CERTIFIED",
+        "timed_out": false,
+        "verifier_seconds": 0.024601
+      },
+      {
+        "N": 32,
+        "nodes_expanded": 129,
+        "solve_seconds": 2.781265,
+        "status": "AMBIGUOUS_NOW",
+        "timed_out": false,
+        "verifier_seconds": 0.0
+      }
+    ],
+    "resolved_configs": 48,
     "total_configs": 90,
-    "unresolved_configs": 32
+    "unresolved_configs": 42
   },
   "schema_version": "1.0.0",
   "seed": 20260419,
@@ -54,5 +104,5 @@
     "python": "3.12.10",
     "scipy": "1.18.1"
   },
-  "timestamp_utc": "2026-12-21T02:11:12.399905+00:00"
+  "timestamp_utc": "2026-12-22T06:02:23.080419+00:00"
 }

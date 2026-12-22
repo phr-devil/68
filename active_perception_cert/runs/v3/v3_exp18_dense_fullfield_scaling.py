@@ -71,13 +71,60 @@ def _make_ambiguous_case(
     )
     true_w = UnknownSWorldState((Fraction(2),) * n, Fraction(3, 2), Fraction(1), Fraction(0))
     m_ambig = int(round(ambig_ratio * n))
-    # For ambiguous channels, p_j = 2 so z_j ~ 1.0 = S (on the L/U boundary!);
-    # for non-ambiguous channels, p_j = 1 so z_j ~ 0.5 < S (strictly L).
-    f0 = tuple(Fraction(2) if j < m_ambig else Fraction(1) for j in range(n))
-    f1 = tuple(Fraction(1, 2) for _ in range(n))
+    # For ambiguous channels, p_j = 2 so z_j ~ 1.0 = S (on the L/S boundary!);
+    # for non-ambiguous channels, p_j = 4 so z_j ~ 2.0 > S (strictly S).
+    f0 = tuple(Fraction(2) if j < m_ambig else Fraction(4) for j in range(n))
+    f1 = tuple(Fraction(3, 2) for _ in range(n))
+    f2 = tuple(Fraction(0) for _ in range(n))
     obs0 = DriftObservation(DriftAction(f0), model.forward_exact(true_w, DriftAction(f0)))
     obs1 = DriftObservation(DriftAction(f1), model.forward_exact(true_w, DriftAction(f1)))
-    return model, [obs0, obs1], m_ambig
+    obs2 = DriftObservation(DriftAction(f2), model.forward_exact(true_w, DriftAction(f2)))
+    return model, [obs0, obs1, obs2], m_ambig
+
+
+def _benchmark_fraction_vs_flint(n_dims: tuple[int, ...] = (8, 16, 32)) -> list[dict[str, object]]:
+    """Compare pure stdlib Fraction vs python-flint fmpq exact rational dot-product verification."""
+    try:
+        from flint import fmpq
+        has_flint = True
+    except ImportError:
+        has_flint = False
+
+    out: list[dict[str, object]] = []
+    for n in n_dims:
+        m = 4 * n + 6
+        cols = n + 3
+        rows_frac = [[Fraction((i + j) % 7 + 1, 5) for j in range(cols)] for i in range(m)]
+        lam_frac = [Fraction((i % 5) + 1, 10) for i in range(m)]
+        rhs_frac = [Fraction((i % 3) + 1, 2) for i in range(m)]
+
+        t_f0 = time.perf_counter()
+        for _ in range(20):
+            _ = sum((lam_frac[i] * rhs_frac[i] for i in range(m)), Fraction(0))
+            _ = [sum((lam_frac[i] * rows_frac[i][j] for i in range(m)), Fraction(0)) for j in range(cols)]
+        t_frac = (time.perf_counter() - t_f0) / 20.0
+
+        if has_flint:
+            rows_fl = [[fmpq(v.numerator, v.denominator) for v in r] for r in rows_frac]
+            lam_fl = [fmpq(v.numerator, v.denominator) for v in lam_frac]
+            rhs_fl = [fmpq(v.numerator, v.denominator) for v in rhs_frac]
+            t_l0 = time.perf_counter()
+            for _ in range(20):
+                _ = sum((lam_fl[i] * rhs_fl[i] for i in range(m)), fmpq(0))
+                _ = [sum((lam_fl[i] * rows_fl[i][j] for i in range(m)), fmpq(0)) for j in range(cols)]
+            t_flint = (time.perf_counter() - t_l0) / 20.0
+            speedup = round(t_frac / max(t_flint, 1e-9), 2)
+        else:
+            t_flint = None
+            speedup = None
+
+        out.append({
+            "N": n,
+            "fraction_s": round(t_frac, 6),
+            "flint_s": round(t_flint, 6) if t_flint is not None else "NA",
+            "speedup_x": speedup if speedup is not None else "NA",
+        })
+    return out
 
 
 def run_benchmark() -> tuple[RunReceipt, Path, Path]:
@@ -87,37 +134,37 @@ def run_benchmark() -> tuple[RunReceipt, Path, Path]:
     # 1. Small-scale equivalence check (N=2): B&B vs full leaf enumeration
     m_eq, hist_eq, _ = _make_ambiguous_case(2, 1, 0.5)
     res_enum = solve_unknown_s_inversion(m_eq, hist_eq, timeout_seconds=5.0)
-    res_bnb_amb = solve_threshold_bnb(
+    res_bnb_cert = solve_threshold_bnb(
         m_eq, hist_eq, target_indices=(0,),
         k_hats=(Fraction(2), Fraction(2)), tau=Fraction(1, 2),
         timeout_seconds=5.0, max_nodes=256,
     )
-    m_eq_wide = UnknownSModelSpec(
+    m_eq_tight = UnknownSModelSpec(
         coupling_matrix=m_eq.coupling_matrix,
         k_min=m_eq.k_min, k_max=m_eq.k_max,
         g_min=m_eq.g_min, g_max=m_eq.g_max,
         s_min=m_eq.s_min, s_max=m_eq.s_max,
         bias_bound=m_eq.bias_bound, delta_noise=m_eq.delta_noise,
-        two_tau=Fraction(7, 5), p_max=m_eq.p_max, sat_mode="hard",
+        two_tau=Fraction(1, 20), p_max=m_eq.p_max, sat_mode="hard",
     )
-    res_enum_wide = solve_unknown_s_inversion(m_eq_wide, hist_eq, timeout_seconds=5.0)
-    res_bnb_cert = solve_threshold_bnb(
-        m_eq_wide, hist_eq, target_indices=(0,),
-        k_hats=(Fraction(216, 100), Fraction(216, 100)), tau=Fraction(7, 10),
+    res_enum_tight = solve_unknown_s_inversion(m_eq_tight, hist_eq, timeout_seconds=5.0)
+    res_bnb_amb = solve_threshold_bnb(
+        m_eq_tight, hist_eq, target_indices=(0,),
+        k_hats=(Fraction(2), Fraction(2)), tau=Fraction(1, 40),
         timeout_seconds=5.0, max_nodes=256,
     )
     eq_ok = (
-        res_enum.status == V3CertStatus.AMBIGUOUS_NOW
-        and res_bnb_amb.status == V3CertStatus.AMBIGUOUS_NOW
-        and res_enum_wide.status == V3CertStatus.POSTERIOR_CERTIFIED
+        res_enum.status == V3CertStatus.POSTERIOR_CERTIFIED
         and res_bnb_cert.status == V3CertStatus.POSTERIOR_CERTIFIED
+        and res_enum_tight.status == V3CertStatus.AMBIGUOUS_NOW
+        and res_bnb_amb.status == V3CertStatus.AMBIGUOUS_NOW
     )
     gate_checks.append({
         "name": "bnb_matches_leaf_enum_zero_false_pruning",
         "passed": eq_ok,
         "detail": (
-            f"tau=0.5: enum={res_enum.status.value} bnb={res_bnb_amb.status.value}; "
-            f"tau=0.7: enum={res_enum_wide.status.value} bnb={res_bnb_cert.status.value}"
+            f"tau=0.5: enum={res_enum.status.value} bnb={res_bnb_cert.status.value}; "
+            f"tau=0.025: enum={res_enum_tight.status.value} bnb={res_bnb_amb.status.value}"
         ),
     })
 
@@ -142,7 +189,7 @@ def run_benchmark() -> tuple[RunReceipt, Path, Path]:
                     history=hist,
                     target_indices=tuple(range(n)),
                     k_hats=k_hats,
-                    tau=Fraction(1, 2),
+                    tau=Fraction(7, 10),
                     timeout_seconds=1.5,
                     max_nodes=256,
                 )
@@ -155,7 +202,7 @@ def run_benchmark() -> tuple[RunReceipt, Path, Path]:
                     te0 = time.perf_counter()
                     modes = enumerate_unknown_s_sat_modes(model, hist)
                     enum_leaves = len(modes)
-                    enum_time_s = round(time.perf_counter() - te0, 5)
+                    enum_time_s = round(time.perf_counter() - te0, 6)
 
                 rows.append({
                     "N": n,
@@ -166,8 +213,8 @@ def run_benchmark() -> tuple[RunReceipt, Path, Path]:
                     "bnb_nodes_expanded": res.nodes_expanded,
                     "bnb_leaves_total": res.leaves_total,
                     "bnb_leaves_infeasible": res.leaves_infeasible,
-                    "solve_seconds": round(res.solve_seconds, 5),
-                    "verifier_seconds": round(res.verifier_seconds, 5),
+                    "solve_seconds": round(res.solve_seconds, 6),
+                    "verifier_seconds": round(res.verifier_seconds, 6),
                     "lp_calls": res.lp_calls,
                     "fullfield_diam": round(res.fullfield_diameter_float, 5) if res.fullfield_diameter_float is not None else "NA",
                     "status": res.status.value,
@@ -176,13 +223,43 @@ def run_benchmark() -> tuple[RunReceipt, Path, Path]:
                     "enum_seconds": enum_time_s,
                 })
 
-    unresolved_cnt = sum(1 for r in rows if r["status"] == "UNRESOLVED")
+    cert_rows = [r for r in rows if r["status"] == "POSTERIOR_CERTIFIED"]
+    ambig_rows = [r for r in rows if r["status"] == "AMBIGUOUS_NOW"]
+    unres_rows = [r for r in rows if r["status"] == "UNRESOLVED"]
+    avg_ver_cert = round(sum(float(r["verifier_seconds"]) for r in cert_rows) / max(len(cert_rows), 1), 6)
+    avg_ver_unres = round(sum(float(r["verifier_seconds"]) for r in unres_rows) / max(len(unres_rows), 1), 6)
+
+    # Relaxed-budget hard subset (timeout=10.0s, max_nodes=2048) on N in {8, 16, 32}
+    relaxed_subset: list[dict[str, object]] = []
+    for n_hard in (8, 16, 32):
+        mh, hh, _ = _make_ambiguous_case(n_hard, n_hard - 1, 0.5)
+        rh = solve_threshold_bnb(
+            model=mh,
+            history=hh,
+            target_indices=tuple(range(n_hard)),
+            k_hats=tuple(Fraction(2) for _ in range(n_hard)),
+            tau=Fraction(7, 10),
+            timeout_seconds=10.0,
+            max_nodes=2048,
+        )
+        relaxed_subset.append({
+            "N": n_hard,
+            "status": rh.status.value,
+            "nodes_expanded": rh.nodes_expanded,
+            "solve_seconds": round(rh.solve_seconds, 6),
+            "verifier_seconds": round(rh.verifier_seconds, 6),
+            "timed_out": rh.timed_out,
+        })
+
+    flint_bench = _benchmark_fraction_vs_flint((8, 16, 32))
+
+    unresolved_cnt = len(unres_rows)
     resolved_cnt = len(rows) - unresolved_cnt
-    # Gate: equivalence passed, both resolved fast cases and honest UNRESOLVED boundary observed
+    # Gate: equivalence passed, certified cases actually exercised verifier (> 0s), and honest UNRESOLVED logged
     gate_checks.append({
-        "name": "scaling_matrix_completed_with_honest_unresolved",
-        "passed": len(rows) > 0 and resolved_cnt > 0,
-        "detail": f"total_configs={len(rows)}, resolved={resolved_cnt}, unresolved={unresolved_cnt}",
+        "name": "scaling_matrix_completed_with_verified_certificates",
+        "passed": len(rows) > 0 and len(cert_rows) > 0 and avg_ver_cert > 0.0,
+        "detail": f"total={len(rows)}, cert={len(cert_rows)}, ambig={len(ambig_rows)}, unres={unresolved_cnt}, avg_ver_cert={avg_ver_cert:.6f}s, avg_ver_unres={avg_ver_unres:.6f}s",
     })
 
     out_dir = PROJECT_ROOT / "runs" / "v3" / EXP_ID
@@ -209,8 +286,14 @@ def run_benchmark() -> tuple[RunReceipt, Path, Path]:
         inputs={"N_list": n_list, "bandwidths": [b[0] for b in bw_labels], "ambig_ratios": ratios, "max_nodes": 256, "timeout_s": 1.5},
         results={
             "total_configs": len(rows),
+            "certified_configs": len(cert_rows),
+            "ambiguous_configs": len(ambig_rows),
             "resolved_configs": resolved_cnt,
             "unresolved_configs": unresolved_cnt,
+            "avg_verifier_seconds_certified": avg_ver_cert,
+            "avg_verifier_seconds_unresolved": avg_ver_unres,
+            "relaxed_budget_hard_subset": relaxed_subset,
+            "fraction_vs_flint_benchmark": flint_bench,
             "csv_path": str(csv_path.relative_to(PROJECT_ROOT)).replace("\\", "/"),
         },
     )

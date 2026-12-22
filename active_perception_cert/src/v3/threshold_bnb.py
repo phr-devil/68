@@ -258,14 +258,23 @@ def solve_threshold_bnb(
             )
             return nid
 
-        # Pick first unassigned '?' slot to branch
-        branch_slot = next((idx for idx, tag in enumerate(assign) if tag == "?"), None)
-        if branch_slot is None:
+        # Pick most-ambiguous '?' slot (straddling [s_min, s_max] most symmetrically)
+        ambig_candidates = [idx for idx, tag in enumerate(assign) if tag == "?"]
+        if not ambig_candidates:
             # Leaf reached and threshold failed -> genuine AMBIGUOUS_NOW / UNRESOLVED
             leaves_total += 1
             failed_threshold = True
             nodes.append(BnBDAGNode(node_id=nid, assignment=assign))
             return nid
+
+        def _slot_ambiguity_score(slot_idx: int) -> float:
+            obs_i = history[slot_idx // n]
+            ch_i = slot_idx % n
+            q_lo = sum(float(model.coupling_matrix[ch_i][j] * obs_i.action.forces[j]) * float(model.s_min_compliance) for j in range(n))
+            q_hi = sum(float(model.coupling_matrix[ch_i][j] * obs_i.action.forces[j]) * float(model.s_max_compliance) for j in range(n))
+            return min(q_hi - float(model.s_min), float(model.s_max) - q_lo)
+
+        branch_slot = max(ambig_candidates, key=_slot_ambiguity_score)
 
         al = list(assign)
         al[branch_slot] = "L"

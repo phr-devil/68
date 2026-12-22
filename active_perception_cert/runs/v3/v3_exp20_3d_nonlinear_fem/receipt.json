@@ -1,0 +1,151 @@
+{
+  "elapsed_seconds": 175.5049,
+  "exp_id": "v3_exp20_3d_nonlinear_fem",
+  "gate_checks": [
+    {
+      "detail": "ablations=4, depths=4",
+      "name": "3d_neohookean_contact_ablations_completed",
+      "passed": true
+    },
+    {
+      "detail": "cov=0.88 (LCB=0.7183), false_cert=0/25",
+      "name": "holdout_ceg_v3_zero_false_cert_and_high_coverage",
+      "passed": true
+    }
+  ],
+  "gate_status": "PASS",
+  "inputs": {
+    "fit_n": 10,
+    "holdout_n": 25,
+    "mesh": "6x6x3 Q1 Hex Neo-Hookean (skfem)",
+    "ood_n": 10
+  },
+  "lp_calls": 0,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python_version": "3.12.10",
+  "results": {
+    "calibrated_envelope": {
+      "gamma_0": "51/328",
+      "gamma_1": "15/173"
+    },
+    "csv_path": "runs/v3/v3_exp20_3d_nonlinear_fem/exp20_3d_hyperelastic.csv",
+    "depth_mismatch_curve": [
+      {
+        "contact_area_frac": 0.0816,
+        "depth": 0.04,
+        "max_mismatch": 0.02317,
+        "total_force": 0.1212
+      },
+      {
+        "contact_area_frac": 0.1837,
+        "depth": 0.08,
+        "max_mismatch": 0.05082,
+        "total_force": 0.3702
+      },
+      {
+        "contact_area_frac": 0.2653,
+        "depth": 0.12,
+        "max_mismatch": 0.08622,
+        "total_force": 0.6899
+      },
+      {
+        "contact_area_frac": 0.449,
+        "depth": 0.16,
+        "max_mismatch": 0.13563,
+        "total_force": 1.1602
+      }
+    ],
+    "evaluation_table": [
+      {
+        "avg_width": 5.0,
+        "certified_rate": 0.0,
+        "coverage_cp95_lcb": 0.7183,
+        "coverage_rate": 0.88,
+        "empty_set_rejected": 0,
+        "false_cert_count": 0,
+        "false_cert_cp95_ucb": 0.95,
+        "false_cert_rate": 0.0,
+        "n_samples": 25,
+        "policy": "ceg_v3",
+        "split": "HoldOut_25",
+        "unrejected_misses": 3
+      },
+      {
+        "avg_width": 5.0,
+        "certified_rate": 0.0,
+        "coverage_cp95_lcb": 0.7183,
+        "coverage_rate": 0.88,
+        "empty_set_rejected": 0,
+        "false_cert_count": 0,
+        "false_cert_cp95_ucb": 0.95,
+        "false_cert_rate": 0.0,
+        "n_samples": 25,
+        "policy": "fixed_multilevel",
+        "split": "HoldOut_25",
+        "unrejected_misses": 3
+      },
+      {
+        "avg_width": 5.0,
+        "certified_rate": 0.0,
+        "coverage_cp95_lcb": 0.7183,
+        "coverage_rate": 0.88,
+        "empty_set_rejected": 0,
+        "false_cert_count": 0,
+        "false_cert_cp95_ucb": 0.95,
+        "false_cert_rate": 0.0,
+        "n_samples": 25,
+        "policy": "random",
+        "split": "HoldOut_25",
+        "unrejected_misses": 3
+      },
+      {
+        "avg_width": 5.0,
+        "certified_rate": 0.0,
+        "coverage_cp95_lcb": 0.3934,
+        "coverage_rate": 0.7,
+        "empty_set_rejected": 0,
+        "false_cert_count": 0,
+        "false_cert_cp95_ucb": 0.95,
+        "false_cert_rate": 0.0,
+        "n_samples": 10,
+        "policy": "ceg_v3",
+        "split": "OOD_10",
+        "unrejected_misses": 3
+      }
+    ],
+    "three_way_nonlinearity_ablation": [
+      {
+        "contact_area_frac": 1.0,
+        "max_disp_z": 0.58447,
+        "max_mismatch_vs_Knom": 0.13393,
+        "stage": "1_linear_elastic_flat"
+      },
+      {
+        "contact_area_frac": 1.0,
+        "max_disp_z": 0.94862,
+        "max_mismatch_vs_Knom": 0.39405,
+        "stage": "2_neohookean_flat_material_nl"
+      },
+      {
+        "contact_area_frac": 0.1837,
+        "max_disp_z": 0.06213,
+        "max_mismatch_vs_Knom": 0.05879,
+        "stage": "3a_neohookean_sphere_mu0.0"
+      },
+      {
+        "contact_area_frac": 0.1837,
+        "max_disp_z": 0.05856,
+        "max_mismatch_vs_Knom": 0.06893,
+        "stage": "3b_neohookean_sphere_mu0.3"
+      }
+    ]
+  },
+  "schema_version": "1.0.0",
+  "seed": 20260422,
+  "solver_versions": {
+    "numpy": "2.5.4",
+    "python": "3.12.10",
+    "scipy": "1.18.1"
+  },
+  "timestamp_utc": "2026-12-22T06:05:36.925163+00:00"
+}

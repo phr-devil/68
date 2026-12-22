@@ -1,0 +1,17 @@
+material,experiment,status,k1_width,k_est_norm,secant_k_raw_N_per_m
+mat1,1_raw_signal_identifiability,AMBIGUOUS_NOW,1.5295,2.8805,23600.64
+mat1,2_controlled_gb_intervention,AMBIGUOUS_NOW,6.5576,2.8805,23600.64
+mat1,3_unknown_S_interval,AMBIGUOUS_NOW,9.5,2.8805,23600.64
+mat1,4_single_load_offline_replay,AMBIGUOUS_NOW,9.5,2.8805,23600.64
+mat2,1_raw_signal_identifiability,POSTERIOR_CERTIFIED,0.8536,1.9184,17250.31
+mat2,2_controlled_gb_intervention,AMBIGUOUS_NOW,3.1744,1.9184,17250.31
+mat2,3_unknown_S_interval,AMBIGUOUS_NOW,3.9837,1.9184,17250.31
+mat2,4_single_load_offline_replay,AMBIGUOUS_NOW,9.5,1.9184,17250.31
+mat3,1_raw_signal_identifiability,POSTERIOR_CERTIFIED,1.1862,2.68,23340.99
+mat3,2_controlled_gb_intervention,AMBIGUOUS_NOW,4.8244,2.68,23340.99
+mat3,3_unknown_S_interval,AMBIGUOUS_NOW,5.8597,2.68,23340.99
+mat3,4_single_load_offline_replay,AMBIGUOUS_NOW,9.5,2.68,23340.99
+mat4,1_raw_signal_identifiability,MODEL_INCONSISTENT,NA,3.3819,32529.91
+mat4,2_controlled_gb_intervention,AMBIGUOUS_NOW,1.9644,3.3819,32529.91
+mat4,3_unknown_S_interval,AMBIGUOUS_NOW,1.9644,3.3819,32529.91
+mat4,4_single_load_offline_replay,AMBIGUOUS_NOW,9.5,3.3819,32529.91

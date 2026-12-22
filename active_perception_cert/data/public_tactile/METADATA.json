@@ -1,0 +1,74 @@
+[
+  {
+    "file": "mat1_10_bio.csv",
+    "url": "https://raw.githubusercontent.com/dexrob/BioTac_slide_20_50/master/raw_data/mat1/mat1_10_bio.csv",
+    "bytes": 86141,
+    "sha256": "a72f02bd79cb82c16a0e17ff360f36d3e629870b270fa8756046c6c541f493fc"
+  },
+  {
+    "file": "mat1_10_cp.csv",
+    "url": "https://raw.githubusercontent.com/dexrob/BioTac_slide_20_50/master/raw_data/mat1/mat1_10_cp.csv",
+    "bytes": 48549,
+    "sha256": "898ad0df9c2d7d267a8265b5fdefcd67c7a8ce48e66267795bd2f5eb58e0952b"
+  },
+  {
+    "file": "mat1_10_cw.csv",
+    "url": "https://raw.githubusercontent.com/dexrob/BioTac_slide_20_50/master/raw_data/mat1/mat1_10_cw.csv",
+    "bytes": 37346,
+    "sha256": "a1fb5637eb9e421bf30e727a1a00a1bca793385841b634501ec0b62191bd740e"
+  },
+  {
+    "file": "mat2_10_bio.csv",
+    "url": "https://raw.githubusercontent.com/dexrob/BioTac_slide_20_50/master/raw_data/mat2/mat2_10_bio.csv",
+    "bytes": 118209,
+    "sha256": "5a50599474f593d965e57291f6695cba2ab998d2f2fa48282555c68c875f9ba7"
+  },
+  {
+    "file": "mat2_10_cp.csv",
+    "url": "https://raw.githubusercontent.com/dexrob/BioTac_slide_20_50/master/raw_data/mat2/mat2_10_cp.csv",
+    "bytes": 64448,
+    "sha256": "1d69c8252d9579e16b7f14a661195b18a2436c3a684475ae4999327723733bdb"
+  },
+  {
+    "file": "mat2_10_cw.csv",
+    "url": "https://raw.githubusercontent.com/dexrob/BioTac_slide_20_50/master/raw_data/mat2/mat2_10_cw.csv",
+    "bytes": 49584,
+    "sha256": "2d72d6cc704f52300aea8f4bab23951f7108c97ed0ebe2ee3027823390d227c0"
+  },
+  {
+    "file": "mat3_10_bio.csv",
+    "url": "https://raw.githubusercontent.com/dexrob/BioTac_slide_20_50/master/raw_data/mat3/mat3_10_bio.csv",
+    "bytes": 115826,
+    "sha256": "43975c64c86448e28e732942cc0f024167aa1fdc742e2d537470a330092e6955"
+  },
+  {
+    "file": "mat3_10_cp.csv",
+    "url": "https://raw.githubusercontent.com/dexrob/BioTac_slide_20_50/master/raw_data/mat3/mat3_10_cp.csv",
+    "bytes": 63617,
+    "sha256": "582a8beac1f5524396aa814035886e7942f7ac75418e7fb71843d1e690c9cee7"
+  },
+  {
+    "file": "mat3_10_cw.csv",
+    "url": "https://raw.githubusercontent.com/dexrob/BioTac_slide_20_50/master/raw_data/mat3/mat3_10_cw.csv",
+    "bytes": 48989,
+    "sha256": "b5ecbcb72fbd706fe4527cdef4fdefb971e9ca2344744c564340aa961a92caad"
+  },
+  {
+    "file": "mat4_10_bio.csv",
+    "url": "https://raw.githubusercontent.com/dexrob/BioTac_slide_20_50/master/raw_data/mat4/mat4_10_bio.csv",
+    "bytes": 115528,
+    "sha256": "1a6185d8de142fa14b62a2a7973b0edb48282b8aa9c8f2f59a731b08552f2f2e"
+  },
+  {
+    "file": "mat4_10_cp.csv",
+    "url": "https://raw.githubusercontent.com/dexrob/BioTac_slide_20_50/master/raw_data/mat4/mat4_10_cp.csv",
+    "bytes": 64698,
+    "sha256": "af5c6a0d47be06d95c34fcd39c3e62a5c8361c1ff7f0b4bc0c3f1328750ccf21"
+  },
+  {
+    "file": "mat4_10_cw.csv",
+    "url": "https://raw.githubusercontent.com/dexrob/BioTac_slide_20_50/master/raw_data/mat4/mat4_10_cw.csv",
+    "bytes": 49795,
+    "sha256": "899c2aec1c1b3346f38a90c328d41795f3bcfd901234b06ee1b3732e81b81c22"
+  }
+]

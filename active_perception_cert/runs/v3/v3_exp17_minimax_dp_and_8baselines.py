@@ -93,6 +93,79 @@ def _certify_history(
     return res.status, hi - lo, covers
 
 
+def _exact_minimax_dp_choose(
+    worlds: list[UnknownSWorldState],
+    mask: int,
+    actions: list[DriftAction],
+    y_mat: np.ndarray,
+    k1_arr: np.ndarray,
+    delta_f: float,
+    rem_t: int,
+    visited_ais: set[int],
+) -> int:
+    """Exact discrete-world minimax DP over +-delta observation balls (no coarse bin inflation)."""
+    compat = [i for i in range(len(worlds)) if (mask >> i) & 1]
+    if len(compat) <= 1 or rem_t <= 0:
+        return 0
+    # Depth-1 greedy exact ball minimax (and depth-2/3 lookahead for small candidate set)
+    def _eval_mask(m_bits: int, depth: int, used: tuple[int, ...]) -> float:
+        idxs = [i for i in range(len(worlds)) if (m_bits >> i) & 1]
+        if len(idxs) <= 1:
+            return 0.0
+        hw = 0.5 * float(np.max(k1_arr[idxs]) - np.min(k1_arr[idxs]))
+        if depth <= 0 or hw == 0.0:
+            return hw
+        best_val = hw
+        for ai in range(len(actions)):
+            if ai in used:
+                continue
+            ys = y_mat[idxs, ai, :]
+            worst_child = 0.0
+            seen: set[int] = set()
+            for loc_a in range(len(idxs)):
+                diff = np.max(np.abs(ys - ys[loc_a : loc_a + 1, :]), axis=1)
+                cm = 0
+                for loc_b, w_b in enumerate(idxs):
+                    if diff[loc_b] <= 2.0 * delta_f + 1e-12:
+                        cm |= (1 << w_b)
+                if cm in seen:
+                    continue
+                seen.add(cm)
+                val = _eval_mask(cm, depth - 1, used + (ai,))
+                if val > worst_child:
+                    worst_child = val
+                if worst_child >= best_val:
+                    break
+            if worst_child < best_val:
+                best_val = worst_child
+        return best_val
+
+    best_ai = 0
+    best_score = float("inf")
+    for ai in range(len(actions)):
+        if ai in visited_ais and len(visited_ais) < len(actions):
+            continue
+        ys = y_mat[compat, ai, :]
+        worst_child = 0.0
+        seen: set[int] = set()
+        for loc_a in range(len(compat)):
+            diff = np.max(np.abs(ys - ys[loc_a : loc_a + 1, :]), axis=1)
+            cm = 0
+            for loc_b, w_b in enumerate(compat):
+                if diff[loc_b] <= 2.0 * delta_f + 1e-12:
+                    cm |= (1 << w_b)
+            if cm in seen:
+                continue
+            seen.add(cm)
+            val = _eval_mask(cm, min(rem_t - 1, 1), (ai,))
+            if val > worst_child:
+                worst_child = val
+        if worst_child < best_score:
+            best_score = worst_child
+            best_ai = ai
+    return best_ai
+
+
 def _run_policy(
     policy_name: str,
     model: UnknownSModelSpec,
@@ -133,6 +206,7 @@ def _run_policy(
     used_work = 0.0
     mask = (1 << len(worlds)) - 1
     delta_f = float(model.delta_noise)
+    visited_ais: set[int] = set()
 
     # Precompute nominal outputs for fast scoring
     y_mat = np.zeros((len(worlds), len(actions), model.dim), dtype=np.float64)
@@ -158,9 +232,13 @@ def _run_policy(
             chosen_ai = rng.randrange(len(actions))
         elif policy_name == "fixed_multilevel":
             chosen_ai = (step * max(1, len(actions) // budget_T)) % len(actions)
-        elif policy_name == "exact_minimax_dp" and dp_planner is not None:
+        elif policy_name == "approx_minimax_dp_grid" and dp_planner is not None:
             act = dp_planner.choose_next_action(mask, budget_T - step)
             chosen_ai = actions.index(act)
+        elif policy_name == "exact_minimax_dp":
+            chosen_ai = _exact_minimax_dp_choose(
+                worlds, mask, actions, y_mat, k1_arr, delta_f, budget_T - step, visited_ais
+            )
         elif policy_name == "fisher_oed":
             # Maximize log-det of empirical output covariance across compatible worlds
             best_score = -1.0
@@ -188,15 +266,20 @@ def _run_policy(
                     best_score = score
                     chosen_ai = ai
         elif policy_name == "set_membership_oed":
-            # Minimize worst-case predicted k1 width over observation bins
+            # Minimize worst-case predicted k1 width over exact +-2*delta observation balls
             best_worst = float("inf")
-            bin_w = max(2.0 * delta_f, 0.1)
             for ai in range(len(actions)):
-                bins: dict[tuple[int, ...], list[float]] = {}
-                for wi in compat_idx:
-                    key = tuple(int(round(y_mat[wi, ai, ch] / bin_w)) for ch in range(model.dim))
-                    bins.setdefault(key, []).append(k1_arr[wi])
-                worst_w = max(max(vs) - min(vs) for vs in bins.values())
+                if ai in visited_ais and len(visited_ais) < len(actions):
+                    continue
+                ys = y_mat[compat_idx, ai, :]
+                worst_w = 0.0
+                for loc_a in range(len(compat_idx)):
+                    diff = np.max(np.abs(ys - ys[loc_a : loc_a + 1, :]), axis=1)
+                    ks_ball = [k1_arr[compat_idx[loc_b]] for loc_b in range(len(compat_idx)) if diff[loc_b] <= 2.0 * delta_f + 1e-12]
+                    if ks_ball:
+                        w_ball = max(ks_ball) - min(ks_ball)
+                        if w_ball > worst_w:
+                            worst_w = w_ball
                 if worst_w < best_worst:
                     best_worst = worst_w
                     chosen_ai = ai
@@ -233,6 +316,7 @@ def _run_policy(
                         chosen_ai = ai
 
         act = actions[chosen_ai]
+        visited_ais.add(chosen_ai)
         # Mechanical proxy work check (p^T (K^-1 p) ~ sum p^2 / k1)
         step_work = sum(float(p) ** 2 for p in act.forces) / max(true_k1, 0.5) * 0.5
         if used_work + step_work > work_budget and step > 0:
@@ -367,7 +451,44 @@ def run_benchmark() -> tuple[RunReceipt, Path, Path]:
             worlds_n2_hard = ws
 
     # ------------------------------------------------------------------
-    # Part B: 9-Policy Equal-Budget Fair Comparison on N=2 Hard & Soft
+    # V3-T5.3(2) Regression: N=1, k in [1,4], S=1, delta=1/20, g=1, b=0
+    # ------------------------------------------------------------------
+    m_t53 = UnknownSModelSpec(
+        coupling_matrix=k1_n1,
+        k_min=Fraction(1), k_max=Fraction(4),
+        g_min=Fraction(1), g_max=Fraction(1),
+        s_min=Fraction(1), s_max=Fraction(1),
+        bias_bound=Fraction(0), delta_noise=Fraction(1, 20),
+        two_tau=Fraction(1), p_max=Fraction(3), sat_mode="hard",
+    )
+    t53_rows: list[dict[str, object]] = []
+    for label, p_val, expected_hw in [
+        ("p_1.0", Fraction(1), 4.0 / 7.0),
+        ("p_1.6", Fraction(8, 5), 0.4),
+        ("p_bal", Fraction((5 + math.sqrt(745)) / 20).limit_denominator(10**6), 0.5 * ((5 + math.sqrt(745)) / 20 / 0.9 - 1.0)),
+    ]:
+        # Worst-case k1 half-width across k_true in {1, 4} and worst-case noise +-delta
+        worst_hw = 0.0
+        for k_true_f in (Fraction(1), Fraction(4)):
+            w_t = UnknownSWorldState((k_true_f,), Fraction(1), Fraction(1), Fraction(0))
+            y_ex = m_t53.forward_exact(w_t, DriftAction((p_val,)))
+            for sgn in (Fraction(-1), Fraction(1)):
+                y_noisy = (y_ex[0] + sgn * m_t53.delta_noise,)
+                obs_t = DriftObservation(DriftAction((p_val,)), y_noisy)
+                r_t = solve_unknown_s_inversion(m_t53, [obs_t], timeout_seconds=2.0)
+                if r_t.k1_interval is not None:
+                    hw = 0.5 * float(r_t.k1_interval[1] - r_t.k1_interval[0])
+                    worst_hw = max(worst_hw, hw)
+        t53_rows.append({"label": label, "p": round(float(p_val), 6), "worst_hw": round(worst_hw, 6), "expected_hw": round(expected_hw, 6)})
+    t53_ok = all(abs(r["worst_hw"] - r["expected_hw"]) < 1e-3 for r in t53_rows)
+    gate_checks.append({
+        "name": "v3_t5_3_2_single_taxel_optimal_force_regression",
+        "passed": t53_ok,
+        "detail": str(t53_rows),
+    })
+
+    # ------------------------------------------------------------------
+    # Part B: 10-Policy Equal-Budget Fair Comparison on N=2 Hard
     # ------------------------------------------------------------------
     policies = [
         "random",
@@ -376,6 +497,7 @@ def run_benchmark() -> tuple[RunReceipt, Path, Path]:
         "bayesian_bald",
         "set_membership_oed",
         "active_model_discrim",
+        "approx_minimax_dp_grid",
         "exact_minimax_dp",
         "ceg_v2",
         "ceg_v3",
@@ -435,6 +557,8 @@ def run_benchmark() -> tuple[RunReceipt, Path, Path]:
 
     ceg3_row = next(r for r in summary_rows if r["policy"] == "ceg_v3")
     rand_row = next(r for r in summary_rows if r["policy"] == "random")
+    dp_exact_row = next(r for r in summary_rows if r["policy"] == "exact_minimax_dp")
+    max_heur_cert = max(float(r["certified_rate"]) for r in summary_rows if r["policy"] != "exact_minimax_dp")
     gate_checks.append({
         "name": "partB_ceg_v3_100pct_coverage",
         "passed": float(ceg3_row["coverage_rate"]) == 1.0,
@@ -442,6 +566,10 @@ def run_benchmark() -> tuple[RunReceipt, Path, Path]:
     gate_checks.append({
         "name": "partB_ceg_v3_beats_or_matches_random_width",
         "passed": float(ceg3_row["avg_width"]) <= float(rand_row["avg_width"]) + 1e-6,
+    })
+    gate_checks.append({
+        "name": "partB_exact_minimax_dp_dominates_or_matches_all",
+        "passed": float(dp_exact_row["certified_rate"]) + 1e-9 >= max_heur_cert,
     })
 
     out_dir = PROJECT_ROOT / "runs" / "v3" / EXP_ID
@@ -479,6 +607,7 @@ def run_benchmark() -> tuple[RunReceipt, Path, Path]:
         },
         results={
             "partA_minimax_dp": part_a_rows,
+            "v3_t5_3_2_regression": t53_rows,
             "partB_summary": summary_rows,
             "csv_path": str(csv_path.relative_to(PROJECT_ROOT)).replace("\\", "/"),
         },

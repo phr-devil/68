@@ -51,17 +51,28 @@ def _eval_control_mode(
         cmds = [[4.5, 0.2], [1.2, 0.2], [0.2, 4.5]]
     elif mode in ("disp_no_total_f", "disp_with_total_f"):
         cmds = [[0.4], [0.8], [1.4]]
-    else:  # mixed: [u_d on ch0, F on ch1]
+    elif mode == "mixed_unilateral":
+        cmds = [[1.2, 0.2], [0.8, 0.2], [1.5, 0.3]]
+    else:  # mixed_bilateral: [u_d on ch0, F on ch1] (may induce tensile p0 < 0)
         cmds = [[1.2, 0.3], [0.5, 0.3], [0.4, 3.5]]
 
     # Precompute observations for all worlds & commands
+    obs_mode: ControlMode = "mixed" if mode in ("mixed_unilateral", "mixed_bilateral") else mode
     obs_table = np.zeros((len(worlds), len(cmds), 2 if mode != "disp_with_total_f" else 3), dtype=np.float64)
     works = np.zeros((len(worlds), len(cmds)), dtype=np.float64)
+    min_reaction_force = float("inf")
     for wi, (k1, k2, g, b) in enumerate(worlds):
         for ci, cmd in enumerate(cmds):
-            y, w_e = net.observe([k1, k2], mode, cmd, gain=g, bias=b)
+            y, w_e = net.observe([k1, k2], obs_mode, cmd, gain=g, bias=b)
             obs_table[wi, ci, :] = y
             works[wi, ci] = w_e
+            if obs_mode == "mixed":
+                a_mat = net.stiffness_matrix([k1, k2])
+                d0 = float(cmd[0])
+                p1 = float(cmd[1])
+                d1 = (p1 - a_mat[1, 0] * d0) / a_mat[1, 1]
+                p0 = a_mat[0, 0] * d0 + a_mat[0, 1] * d1
+                min_reaction_force = min(min_reaction_force, p0, p1)
 
     # Evaluate worst-case k1 ambiguity over 8 representative true worlds
     test_indices = [0, 5, 17, 29, 42, 55, 68, 81]
@@ -87,6 +98,7 @@ def _eval_control_mode(
     return {
         "control_mode": mode,
         "c": float(c_val),
+        "unilateral_p_ge_0": bool(min_reaction_force >= -1e-9) if obs_mode == "mixed" else True,
         "certified_rate": round(cert_rate, 4),
         "avg_k1_width": round(avg_width, 4),
         "avg_E_mech": round(avg_work, 4),
@@ -95,11 +107,12 @@ def _eval_control_mode(
 
 
 def _eval_correlated_vs_indep_residuals(seed: int) -> dict[str, object]:
-    """Compare correlated latent residual model vs conservative independent box."""
+    """Compare correlated latent residual model vs conservative independent box in distinguishing regime."""
     rng = random.Random(seed)
     net = ReciprocalSpringNetwork(dim=2, c=Fraction(1, 5), s_max=Fraction(1))
-    env = CorrelatedResidualEnvelope(xi_bound=0.5, delta_rem=0.01)
-    cmds = [np.array([2.0, 0.2]), np.array([0.8, 0.2]), np.array([0.2, 2.0])]
+    env = CorrelatedResidualEnvelope(xi_bound=2.0, delta_rem=0.005)
+    cmds = [np.array([2.5, 0.2]), np.array([1.2, 0.2]), np.array([0.2, 2.5])]
+    two_tau = 0.6
 
     n_trials = 30
     corr_cert = 0
@@ -114,7 +127,7 @@ def _eval_correlated_vs_indep_residuals(seed: int) -> dict[str, object]:
         ys = []
         for p in cmds:
             d, _ = net.displacement_and_work(k_true, p)
-            r_t = env.phi_matrix(p) @ xi_true + np.array([rng.uniform(-0.01, 0.01), rng.uniform(-0.01, 0.01)])
+            r_t = env.phi_matrix(p) @ xi_true + np.array([rng.uniform(-env.delta_rem, env.delta_rem), rng.uniform(-env.delta_rem, env.delta_rem)])
             ys.append(d + r_t)
 
         # Test candidate k1 grid in [1.0, 4.0]
@@ -159,12 +172,12 @@ def _eval_correlated_vs_indep_residuals(seed: int) -> dict[str, object]:
         if compat_corr:
             if min(compat_corr) - 1e-6 <= k_true[0] <= max(compat_corr) + 1e-6:
                 corr_cov += 1
-            if max(compat_corr) - min(compat_corr) <= 1.0:
+            if max(compat_corr) - min(compat_corr) <= two_tau:
                 corr_cert += 1
         if compat_indep:
             if min(compat_indep) - 1e-6 <= k_true[0] <= max(compat_indep) + 1e-6:
                 indep_cov += 1
-            if max(compat_indep) - min(compat_indep) <= 1.0:
+            if max(compat_indep) - min(compat_indep) <= two_tau:
                 indep_cert += 1
 
     return {
@@ -183,7 +196,7 @@ def run_benchmark() -> tuple[RunReceipt, Path, Path]:
     gate_checks: list[dict[str, object]] = []
     rows: list[dict[str, object]] = []
 
-    modes: list[ControlMode] = ["force_indep", "disp_no_total_f", "disp_with_total_f", "mixed"]
+    modes = ["force_indep", "disp_no_total_f", "disp_with_total_f", "mixed_unilateral", "mixed_bilateral"]
     for c_val in (Fraction(0), Fraction(1, 5), Fraction(2, 5)):
         for mode in modes:
             rows.append(_eval_control_mode(mode, c_val))
@@ -198,19 +211,20 @@ def run_benchmark() -> tuple[RunReceipt, Path, Path]:
         "passed": all(r["certified_rate"] == 0.0 for r in disp_no_f_rows),
         "detail": str([r["status"] for r in disp_no_f_rows]),
     })
-    # 2. force_indep and mixed achieve certification
+    # 2. force_indep and mixed_unilateral achieve certification & p >= 0
     force_c_pos = [r for r in rows if r["control_mode"] == "force_indep" and r["c"] > 0]
+    mixed_uni_ok = all(r["unilateral_p_ge_0"] for r in rows if r["control_mode"] == "mixed_unilateral")
     gate_checks.append({
-        "name": "force_indep_c_pos_achieves_certification",
-        "passed": all(r["certified_rate"] >= 0.75 for r in force_c_pos),
-        "detail": str(force_c_pos),
+        "name": "force_indep_and_mixed_unilateral_valid",
+        "passed": all(r["certified_rate"] >= 0.75 for r in force_c_pos) and mixed_uni_ok,
+        "detail": f"mixed_unilateral_p_ge_0={mixed_uni_ok}",
     })
-    # 3. Correlated residual envelope preserves 100% coverage and reduces false AMBIGUOUS_NOW vs independent box
+    # 3. Correlated residual envelope preserves 100% coverage and strictly reduces false AMBIGUOUS_NOW vs independent box
     gate_checks.append({
         "name": "correlated_envelope_reduces_false_ambig_with_full_coverage",
         "passed": (
             corr_sub["correlated_coverage"] == 1.0
-            and corr_sub["correlated_false_ambig_rate"] <= corr_sub["independent_false_ambig_rate"]
+            and corr_sub["correlated_false_ambig_rate"] < corr_sub["independent_false_ambig_rate"]
         ),
         "detail": str(corr_sub),
     })

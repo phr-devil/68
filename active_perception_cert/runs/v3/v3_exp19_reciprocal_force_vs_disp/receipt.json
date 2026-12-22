@@ -1,5 +1,5 @@
 {
-  "elapsed_seconds": 0.8055,
+  "elapsed_seconds": 0.8613,
   "exp_id": "v3_exp19_reciprocal_force_vs_disp",
   "gate_checks": [
     {
@@ -8,12 +8,12 @@
       "passed": true
     },
     {
-      "detail": "[{'control_mode': 'force_indep', 'c': 0.2, 'certified_rate': 1.0, 'avg_k1_width': 0.0, 'avg_E_mech': 11.4469, 'status': 'POSTERIOR_CERTIFIED'}, {'control_mode': 'force_indep', 'c': 0.4, 'certified_rate': 1.0, 'avg_k1_width': 0.0, 'avg_E_mech': 10.5954, 'status': 'POSTERIOR_CERTIFIED'}]",
-      "name": "force_indep_c_pos_achieves_certification",
+      "detail": "mixed_unilateral_p_ge_0=True",
+      "name": "force_indep_and_mixed_unilateral_valid",
       "passed": true
     },
     {
-      "detail": "{'n_trials': 30, 'correlated_cert_rate': 1.0, 'independent_cert_rate': 1.0, 'correlated_false_ambig_rate': 0.0, 'independent_false_ambig_rate': 0.0, 'correlated_coverage': 1.0, 'independent_coverage': 1.0}",
+      "detail": "{'n_trials': 30, 'correlated_cert_rate': 1.0, 'independent_cert_rate': 0.4, 'correlated_false_ambig_rate': 0.0, 'independent_false_ambig_rate': 0.6, 'correlated_coverage': 1.0, 'independent_coverage': 1.0}",
       "name": "correlated_envelope_reduces_false_ambig_with_full_coverage",
       "passed": true
     }
@@ -29,7 +29,8 @@
       "force_indep",
       "disp_no_total_f",
       "disp_with_total_f",
-      "mixed"
+      "mixed_unilateral",
+      "mixed_bilateral"
     ]
   },
   "lp_calls": 930,
@@ -40,9 +41,9 @@
       "correlated_cert_rate": 1.0,
       "correlated_coverage": 1.0,
       "correlated_false_ambig_rate": 0.0,
-      "independent_cert_rate": 1.0,
+      "independent_cert_rate": 0.4,
       "independent_coverage": 1.0,
-      "independent_false_ambig_rate": 0.0,
+      "independent_false_ambig_rate": 0.6,
       "n_trials": 30
     },
     "csv_path": "runs/v3/v3_exp19_reciprocal_force_vs_disp/exp19_reciprocal_modes.csv",
@@ -53,7 +54,8 @@
         "c": 0.0,
         "certified_rate": 1.0,
         "control_mode": "force_indep",
-        "status": "POSTERIOR_CERTIFIED"
+        "status": "POSTERIOR_CERTIFIED",
+        "unilateral_p_ge_0": true
       },
       {
         "avg_E_mech": 6.0375,
@@ -61,7 +63,8 @@
         "c": 0.0,
         "certified_rate": 0.0,
         "control_mode": "disp_no_total_f",
-        "status": "ACTIVE_NO_GO"
+        "status": "ACTIVE_NO_GO",
+        "unilateral_p_ge_0": true
       },
       {
         "avg_E_mech": 6.0375,
@@ -69,15 +72,26 @@
         "c": 0.0,
         "certified_rate": 0.5,
         "control_mode": "disp_with_total_f",
-        "status": "AMBIGUOUS_NOW"
+        "status": "AMBIGUOUS_NOW",
+        "unilateral_p_ge_0": true
+      },
+      {
+        "avg_E_mech": 4.652,
+        "avg_k1_width": 0.0,
+        "c": 0.0,
+        "certified_rate": 1.0,
+        "control_mode": "mixed_unilateral",
+        "status": "POSTERIOR_CERTIFIED",
+        "unilateral_p_ge_0": true
       },
       {
         "avg_E_mech": 5.7205,
         "avg_k1_width": 0.0,
         "c": 0.0,
         "certified_rate": 1.0,
-        "control_mode": "mixed",
-        "status": "POSTERIOR_CERTIFIED"
+        "control_mode": "mixed_bilateral",
+        "status": "POSTERIOR_CERTIFIED",
+        "unilateral_p_ge_0": true
       },
       {
         "avg_E_mech": 11.4469,
@@ -85,7 +99,8 @@
         "c": 0.2,
         "certified_rate": 1.0,
         "control_mode": "force_indep",
-        "status": "POSTERIOR_CERTIFIED"
+        "status": "POSTERIOR_CERTIFIED",
+        "unilateral_p_ge_0": true
       },
       {
         "avg_E_mech": 6.0375,
@@ -93,7 +108,8 @@
         "c": 0.2,
         "certified_rate": 0.0,
         "control_mode": "disp_no_total_f",
-        "status": "ACTIVE_NO_GO"
+        "status": "ACTIVE_NO_GO",
+        "unilateral_p_ge_0": true
       },
       {
         "avg_E_mech": 6.0375,
@@ -101,15 +117,26 @@
         "c": 0.2,
         "certified_rate": 0.5,
         "control_mode": "disp_with_total_f",
-        "status": "AMBIGUOUS_NOW"
+        "status": "AMBIGUOUS_NOW",
+        "unilateral_p_ge_0": true
+      },
+      {
+        "avg_E_mech": 5.0328,
+        "avg_k1_width": 0.0,
+        "c": 0.2,
+        "certified_rate": 1.0,
+        "control_mode": "mixed_unilateral",
+        "status": "POSTERIOR_CERTIFIED",
+        "unilateral_p_ge_0": true
       },
       {
         "avg_E_mech": 5.3924,
         "avg_k1_width": 0.0,
         "c": 0.2,
         "certified_rate": 1.0,
-        "control_mode": "mixed",
-        "status": "POSTERIOR_CERTIFIED"
+        "control_mode": "mixed_bilateral",
+        "status": "POSTERIOR_CERTIFIED",
+        "unilateral_p_ge_0": false
       },
       {
         "avg_E_mech": 10.5954,
@@ -117,7 +144,8 @@
         "c": 0.4,
         "certified_rate": 1.0,
         "control_mode": "force_indep",
-        "status": "POSTERIOR_CERTIFIED"
+        "status": "POSTERIOR_CERTIFIED",
+        "unilateral_p_ge_0": true
       },
       {
         "avg_E_mech": 6.0375,
@@ -125,7 +153,8 @@
         "c": 0.4,
         "certified_rate": 0.0,
         "control_mode": "disp_no_total_f",
-        "status": "ACTIVE_NO_GO"
+        "status": "ACTIVE_NO_GO",
+        "unilateral_p_ge_0": true
       },
       {
         "avg_E_mech": 6.0375,
@@ -133,15 +162,26 @@
         "c": 0.4,
         "certified_rate": 0.5,
         "control_mode": "disp_with_total_f",
-        "status": "AMBIGUOUS_NOW"
+        "status": "AMBIGUOUS_NOW",
+        "unilateral_p_ge_0": true
+      },
+      {
+        "avg_E_mech": 5.3449,
+        "avg_k1_width": 0.0,
+        "c": 0.4,
+        "certified_rate": 1.0,
+        "control_mode": "mixed_unilateral",
+        "status": "POSTERIOR_CERTIFIED",
+        "unilateral_p_ge_0": true
       },
       {
         "avg_E_mech": 5.1605,
         "avg_k1_width": 0.0,
         "c": 0.4,
         "certified_rate": 1.0,
-        "control_mode": "mixed",
-        "status": "POSTERIOR_CERTIFIED"
+        "control_mode": "mixed_bilateral",
+        "status": "POSTERIOR_CERTIFIED",
+        "unilateral_p_ge_0": false
       }
     ]
   },
@@ -152,5 +192,5 @@
     "python": "3.12.10",
     "scipy": "1.18.1"
   },
-  "timestamp_utc": "2026-12-21T02:08:22.269273+00:00"
+  "timestamp_utc": "2026-12-22T05:58:44.524888+00:00"
 }
